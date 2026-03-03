@@ -8,12 +8,16 @@ const THEME_KEY = 'xininx-theme';
 function getTheme() {
   return localStorage.getItem(THEME_KEY) || 'light';
 }
-
+let visit = 0;
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   const btn = document.getElementById('theme-toggle');
   if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
   localStorage.setItem(THEME_KEY, theme);
+  if(visit > 0){
+    window.location.reload();
+  }
+  visit += 1;
 }
 
 function toggleTheme() {
