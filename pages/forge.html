@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forge — Xininx Package Manager</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d7a5f'/><text x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='monospace'>X</text></svg>" />
+  <style>
+    .search-bar-lg {
+      display: flex; gap: 10px; max-width: 640px; margin: 24px 0 0;
+    }
+    .search-bar-lg input {
+      flex: 1; padding: 13px 18px; border-radius: 10px;
+      border: 1.5px solid var(--border2); background: var(--bg2);
+      font-family: inherit; font-size: .95rem; color: var(--text);
+      outline: none; transition: border-color .2s;
+    }
+    .search-bar-lg input:focus { border-color: var(--accent); }
+    .search-bar-lg button {
+      padding: 13px 24px; border-radius: 10px;
+      background: var(--accent); color: #fff; border: none;
+      font-weight: 700; font-size: .9rem; cursor: pointer;
+      transition: all .2s;
+    }
+    .search-bar-lg button:hover { opacity: .9; }
+    .forge-stats { display: flex; gap: 32px; margin-top: 20px; flex-wrap: wrap; }
+    .forge-stat { font-size: .84rem; color: var(--text3); }
+    .forge-stat strong { color: var(--accent); font-family: 'Fraunces', serif; font-size: 1.3rem; display: block; }
+    .pkg-grid { display: flex; flex-direction: column; gap: 14px; }
+    .category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-bottom: 40px; }
+    .cat-card {
+      background: var(--card-bg); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 18px 16px; text-align: center;
+      cursor: pointer; transition: all .2s;
+    }
+    .cat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .cat-card .cat-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+    .cat-card h4 { font-size: .88rem; font-weight: 700; margin-bottom: 3px; }
+    .cat-card span { font-size: .75rem; color: var(--text3); }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">X</div><span class="nav-logo-text">xininx<span class="nav-logo-dot">.</span></span></a>
+  <ul class="nav-links">
+    <li><a href="download.html">Downloads</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="forge.html" class="active">Forge</a></li>
+    <li><a href="learn.html">Learn Xininx</a></li>
+    <li><a href="community.html">Community</a></li>
+  </ul>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <a href="download.html" class="btn-nav-dl">⬇ Download</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="download.html" class="mob-dl-btn">⬇ Download Xininx</a>
+  <a href="../index.html">🏠 Home</a>
+  <a href="docs.html">📖 Docs</a>
+  <a href="forge.html">🔨 Forge</a>
+  <a href="learn.html">🎓 Learn</a>
+  <a href="community.html">💬 Community</a>
+</div>
+
+<!-- Hero -->
+<div class="page-hero" style="background: linear-gradient(135deg, var(--orange-bg), var(--accent-bg));">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><span>Forge</span></div>
+    <h1>🔨 Forge</h1>
+    <p>The official Xininx package manager. Find, install, and publish packages. 12,000+ community packages ready to use.</p>
+    <div class="search-bar-lg">
+      <input type="text" placeholder="Search packages… e.g. http, json, sqlx" id="pkg-search" oninput="filterPackages()" />
+      <button onclick="filterPackages()">Search</button>
+    </div>
+    <div class="forge-stats">
+      <div class="forge-stat"><strong>12,847</strong>Total Packages</div>
+      <div class="forge-stat"><strong>3.2M</strong>Downloads/day</div>
+      <div class="forge-stat"><strong>48K</strong>Contributors</div>
+      <div class="forge-stat"><strong>v2.4.0</strong>Forge CLI</div>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Install Forge CLI -->
+    <div class="callout callout-info" style="margin-bottom:48px;">
+      <strong>📦 Forge is included with Xininx.</strong> When you install Xininx, Forge is already available as <code>forge</code> in your terminal. No separate installation needed.
+    </div>
+
+    <!-- Categories -->
+    <div class="section-header">
+      <p class="section-eyebrow">Browse</p>
+      <h2 class="section-title" style="font-size:2rem">Package Categories</h2>
+    </div>
+    <div class="category-grid reveal" id="registry">
+      <div class="cat-card"><span class="cat-icon">🌐</span><h4>Web</h4><span>1,240 packages</span></div>
+      <div class="cat-card"><span class="cat-icon">🗄️</span><h4>Database</h4><span>820 packages</span></div>
+      <div class="cat-card"><span class="cat-icon">🔐</span><h4>Security</h4><span>430 packages</span></div>
+      <div class="cat-card"><span class="cat-icon">🤖</span><h4>AI / ML</h4><span>610 packages</span></div>
+      <div class="cat-card"><span class="cat-icon">📊</span><h4>Data &amp; Viz</h4><span>380 packages</span></div>
+      <div class="cat-card"><span class="cat-icon">🎮</span><h4>Game Dev</h4><span>290 packages</span></div>
+      <div class="cat-card"><span class="cat-icon">🌍</span><h4>Networking</h4><span>510 packages</span></div>
+      <div class="cat-card"><span class="cat-icon">🛠️</span><h4>CLI Tools</h4><span>720 packages</span></div>
+      <div class="cat-card"><span class="cat-icon">📁</span><h4>File I/O</h4><span>330 packages</span></div>
+      <div class="cat-card"><span class="cat-icon">⏱️</span><h4>Async / Concurrency</h4><span>280 packages</span></div>
+      <div class="cat-card"><span class="cat-icon">🔧</span><h4>Build Tools</h4><span>190 packages</span></div>
+      <div class="cat-card"><span class="cat-icon">📦</span><h4>Serialization</h4><span>410 packages</span></div>
+    </div>
+
+    <!-- Popular packages -->
+    <div class="section-header" style="margin-top:56px;">
+      <p class="section-eyebrow">Popular Packages</p>
+      <h2 class="section-title" style="font-size:2rem">Most Downloaded</h2>
+    </div>
+    <div class="tags-row">
+      <button class="tag-btn active" onclick="setTag(this,'all')">All</button>
+      <button class="tag-btn" onclick="setTag(this,'web')">Web</button>
+      <button class="tag-btn" onclick="setTag(this,'db')">Database</button>
+      <button class="tag-btn" onclick="setTag(this,'async')">Async</button>
+      <button class="tag-btn" onclick="setTag(this,'ml')">AI/ML</button>
+      <button class="tag-btn" onclick="setTag(this,'security')">Security</button>
+    </div>
+    <div class="pkg-grid reveal" id="pkg-list">
+      <div class="pkg-card" data-tags="web async">
+        <div class="pkg-card-icon" style="background:var(--accent-bg)">🌐</div>
+        <div class="pkg-card-body">
+          <div class="pkg-card-name">http <span class="pkg-card-version">v2.1.0</span></div>
+          <div class="pkg-card-desc">Full-featured HTTP/1.1 and HTTP/2 client and server. Supports connection pooling, TLS, compression, and WebSockets.</div>
+          <div class="pkg-card-meta">
+            <span>⬇ 840K/week</span>
+            <span>⭐ 2.4K</span>
+            <span>📄 MIT</span>
+            <span>🕐 3 days ago</span>
+          </div>
+        </div>
+        <button class="pkg-install-btn" onclick="copyText('forge add http', this)">forge add http</button>
+      </div>
+      <div class="pkg-card" data-tags="db async">
+        <div class="pkg-card-icon" style="background:var(--blue-bg)">🗄️</div>
+        <div class="pkg-card-body">
+          <div class="pkg-card-name">sqlx <span class="pkg-card-version">v1.8.0</span></div>
+          <div class="pkg-card-desc">Async SQL with compile-time query verification. Supports PostgreSQL, MySQL, SQLite, and MSSQL.</div>
+          <div class="pkg-card-meta">
+            <span>⬇ 590K/week</span>
+            <span>⭐ 3.1K</span>
+            <span>📄 Apache-2.0</span>
+            <span>🕐 1 week ago</span>
+          </div>
+        </div>
+        <button class="pkg-install-btn" onclick="copyText('forge add sqlx', this)">forge add sqlx</button>
+      </div>
+      <div class="pkg-card" data-tags="web">
+        <div class="pkg-card-icon" style="background:var(--orange-bg)">⚡</div>
+        <div class="pkg-card-body">
+          <div class="pkg-card-name">xpress <span class="pkg-card-version">v3.5.1</span></div>
+          <div class="pkg-card-desc">Blazing-fast, minimal web framework inspired by Express and Axum. 800K req/s on a single thread. Type-safe routing.</div>
+          <div class="pkg-card-meta">
+            <span>⬇ 480K/week</span>
+            <span>⭐ 4.2K</span>
+            <span>📄 MIT</span>
+            <span>🕐 5 days ago</span>
+          </div>
+        </div>
+        <button class="pkg-install-btn" onclick="copyText('forge add xpress', this)">forge add xpress</button>
+      </div>
+      <div class="pkg-card" data-tags="security">
+        <div class="pkg-card-icon" style="background:var(--red-bg)">🔐</div>
+        <div class="pkg-card-body">
+          <div class="pkg-card-name">crypto <span class="pkg-card-version">v2.0.4</span></div>
+          <div class="pkg-card-desc">Cryptographic primitives: AES-GCM, ChaCha20-Poly1305, RSA, ECDSA, SHA-2/3, Argon2, and JWT.</div>
+          <div class="pkg-card-meta">
+            <span>⬇ 420K/week</span>
+            <span>⭐ 1.8K</span>
+            <span>📄 MIT</span>
+            <span>🕐 2 weeks ago</span>
+          </div>
+        </div>
+        <button class="pkg-install-btn" onclick="copyText('forge add crypto', this)">forge add crypto</button>
+      </div>
+      <div class="pkg-card" data-tags="ml">
+        <div class="pkg-card-icon" style="background:var(--purple-bg)">🤖</div>
+        <div class="pkg-card-body">
+          <div class="pkg-card-name">ml-core <span class="pkg-card-version">v0.9.2</span></div>
+          <div class="pkg-card-desc">Machine learning primitives: tensors, autodiff, CUDA/Metal GPU backend. Faster than PyTorch for inference workloads.</div>
+          <div class="pkg-card-meta">
+            <span>⬇ 320K/week</span>
+            <span>⭐ 5.7K</span>
+            <span>📄 Apache-2.0</span>
+            <span>🕐 1 month ago</span>
+          </div>
+        </div>
+        <button class="pkg-install-btn" onclick="copyText('forge add ml-core', this)">forge add ml-core</button>
+      </div>
+      <div class="pkg-card" data-tags="db">
+        <div class="pkg-card-icon" style="background:var(--accent-bg)">🔴</div>
+        <div class="pkg-card-body">
+          <div class="pkg-card-name">redis <span class="pkg-card-version">v1.3.0</span></div>
+          <div class="pkg-card-desc">Async Redis client with connection pooling, pipelines, pub/sub, and Lua scripting support.</div>
+          <div class="pkg-card-meta">
+            <span>⬇ 290K/week</span>
+            <span>⭐ 1.1K</span>
+            <span>📄 MIT</span>
+            <span>🕐 3 weeks ago</span>
+          </div>
+        </div>
+        <button class="pkg-install-btn" onclick="copyText('forge add redis', this)">forge add redis</button>
+      </div>
+    </div>
+
+    <!-- CLI Reference -->
+    <div class="section-header" style="margin-top:72px;" id="cli">
+      <p class="section-eyebrow">CLI Reference</p>
+      <h2 class="section-title" style="font-size:2rem">Forge Commands</h2>
+    </div>
+    <div class="doc-code-block reveal">
+      <div class="dcb-header">
+        <div class="dcb-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+        <span class="dcb-title">forge CLI — all commands</span>
+      </div>
+      <div class="dcb-body">
+        <div><span class="tok-comment"># Add dependencies</span></div>
+        <div><span class="tok-fn">forge add</span> <span class="tok-plain">http json sqlx</span></div>
+        <div><span class="tok-fn">forge add</span> <span class="tok-plain">tokio@1.0.0</span>          <span class="tok-comment"># specific version</span></div>
+        <div><span class="tok-fn">forge add</span> <span class="tok-plain">--dev mockery</span>          <span class="tok-comment"># dev dependency</span></div>
+        <div>&nbsp;</div>
+        <div><span class="tok-comment"># Remove a dependency</span></div>
+        <div><span class="tok-fn">forge remove</span> <span class="tok-plain">tokio</span></div>
+        <div>&nbsp;</div>
+        <div><span class="tok-comment"># Install all deps from forge.toml</span></div>
+        <div><span class="tok-fn">forge install</span></div>
+        <div>&nbsp;</div>
+        <div><span class="tok-comment"># Update dependencies</span></div>
+        <div><span class="tok-fn">forge update</span>                     <span class="tok-comment"># update all</span></div>
+        <div><span class="tok-fn">forge update</span> <span class="tok-plain">http</span>               <span class="tok-comment"># update specific</span></div>
+        <div>&nbsp;</div>
+        <div><span class="tok-comment"># Search the registry</span></div>
+        <div><span class="tok-fn">forge search</span> <span class="tok-plain">web framework</span></div>
+        <div>&nbsp;</div>
+        <div><span class="tok-comment"># Security audit</span></div>
+        <div><span class="tok-fn">forge audit</span></div>
+        <div>&nbsp;</div>
+        <div><span class="tok-comment"># Publish to registry (requires login)</span></div>
+        <div><span class="tok-fn">forge login</span></div>
+        <div><span class="tok-fn">forge publish</span></div>
+      </div>
+    </div>
+
+    <!-- Publish section -->
+    <div id="publish" style="margin-top:72px;">
+      <div class="section-header">
+        <p class="section-eyebrow">Publishing</p>
+        <h2 class="section-title" style="font-size:2rem">Share Your Work</h2>
+        <p class="section-sub">Publishing a Forge package takes less than 5 minutes. Here's how:</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;" class="reveal">
+        <div style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:14px;padding:24px;">
+          <div style="width:36px;height:36px;border-radius:99px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1rem;margin-bottom:14px;">1</div>
+          <h3 style="font-weight:700;margin-bottom:8px;">Create forge.toml</h3>
+          <p style="font-size:.85rem;color:var(--text2);line-height:1.65;">Add package metadata, version, description, and your dependencies. Run <code>forge init</code> to get a template.</p>
+        </div>
+        <div style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:14px;padding:24px;">
+          <div style="width:36px;height:36px;border-radius:99px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1rem;margin-bottom:14px;">2</div>
+          <h3 style="font-weight:700;margin-bottom:8px;">Authenticate</h3>
+          <p style="font-size:.85rem;color:var(--text2);line-height:1.65;">Run <code>forge login</code> and enter your Xininx account credentials or GitHub OAuth. Free registration at forge.xininx.dev.</p>
+        </div>
+        <div style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:14px;padding:24px;">
+          <div style="width:36px;height:36px;border-radius:99px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1rem;margin-bottom:14px;">3</div>
+          <h3 style="font-weight:700;margin-bottom:8px;">Publish</h3>
+          <p style="font-size:.85rem;color:var(--text2);line-height:1.65;">Run <code>forge publish</code>. Your package is live immediately, indexed in the registry, and available for <code>forge add</code>.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer style="background:var(--bg2);border-top:1px solid var(--border);padding:28px clamp(16px,5vw,80px);">
+  <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <p style="font-size:.8rem;color:var(--text4)">© 2026 The Xininx Project · MIT License</p>
+    <div style="display:flex;gap:20px;">
+      <a href="../index.html" style="font-size:.8rem;color:var(--text4)">Home</a>
+      <a href="docs.html" style="font-size:.8rem;color:var(--text4)">Docs</a>
+      <a href="community.html" style="font-size:.8rem;color:var(--text4)">Community</a>
+    </div>
+  </div>
+</footer>
+
+<div id="dl-toast"><div class="toast-head"><span class="toast-icon">📋</span><div><div class="toast-title">Copied!</div><div class="toast-filename" id="toast-filename"></div></div><button class="toast-close" onclick="closeToast()">✕</button></div><div class="toast-progress-track"><div class="toast-progress-bar" id="toast-bar"></div></div></div>
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="../js/main.js"></script>
+<script>
+function setTag(btn, tag) {
+  document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pkg-card').forEach(card => {
+    card.style.display = (tag === 'all' || card.dataset.tags.includes(tag)) ? 'flex' : 'none';
+  });
+}
+function filterPackages() {
+  const q = document.getElementById('pkg-search').value.toLowerCase();
+  document.querySelectorAll('.pkg-card').forEach(card => {
+    const text = card.innerText.toLowerCase();
+    card.style.display = text.includes(q) ? 'flex' : 'none';
+  });
+}
+</script>
+</body>
+</html>

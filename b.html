@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xininx — The Language of Tomorrow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ────────────────────────────────────────────────────── */
+    :root {
+      --accent: #00e5a0;
+      --accent2: #7c6fff;
+      --accent3: #ff6b6b;
+      --accent-glow: rgba(0,229,160,.25);
+      --radius: 14px;
+      --nav-h: 68px;
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+    [data-theme="dark"] {
+      --bg:       #0b0e14;
+      --bg2:      #111620;
+      --bg3:      #181e2e;
+      --bg4:      #1e2638;
+      --border:   rgba(255,255,255,.07);
+      --text:     #e8eaf0;
+      --text2:    #8b93a8;
+      --text3:    #545e74;
+      --card-bg:  rgba(255,255,255,.03);
+      --nav-bg:   rgba(11,14,20,.85);
+      --code-bg:  #090c12;
+    }
+    [data-theme="light"] {
+      --bg:       #f5f7fc;
+      --bg2:      #ffffff;
+      --bg3:      #eef1f8;
+      --bg4:      #e4e9f4;
+      --border:   rgba(0,0,0,.08);
+      --text:     #1a1e2e;
+      --text2:    #4a5068;
+      --text3:    #8892aa;
+      --card-bg:  rgba(255,255,255,.8);
+      --nav-bg:   rgba(245,247,252,.9);
+      --code-bg:  #1a1e2e;
+    }
+
+    /* ─── RESET & BASE ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Figtree', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+
+    /* ─── SCROLLBAR ─────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ─── NAV ───────────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      height: var(--nav-h);
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      padding: 0 clamp(16px,4vw,48px);
+      gap: 12px;
+      transition: background var(--transition);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+    .nav-logo .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      display: grid; place-items: center;
+      font-size: .85rem; font-weight: 700; color: #000;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2px;
+      margin-left: 28px;
+      list-style: none;
+    }
+    .nav-links li { position: relative; }
+    .nav-links a {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: .88rem; font-weight: 500;
+      color: var(--text2);
+      transition: color var(--transition), background var(--transition);
+      display: flex; align-items: center; gap: 5px;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--card-bg); }
+    .nav-links .has-drop > a::after { content: '▾'; font-size: .7rem; opacity: .5; }
+
+    /* Dropdowns */
+    .nav-drop {
+      position: absolute; top: calc(100% + 10px); left: 0;
+      min-width: 220px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      opacity: 0; pointer-events: none; transform: translateY(-6px);
+      transition: opacity .2s, transform .2s;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      z-index: 99;
+    }
+    .has-drop:hover .nav-drop { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .nav-drop a {
+      display: flex; align-items: flex-start; flex-direction: column;
+      padding: 10px 14px; border-radius: 8px;
+      color: var(--text2); font-size: .85rem;
+      gap: 2px;
+    }
+    .nav-drop a span { font-size: .75rem; color: var(--text3); font-weight: 400; }
+    .nav-drop a:hover { color: var(--accent); background: var(--bg3); }
+
+    .nav-spacer { flex: 1; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* Theme toggle */
+    .theme-btn {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--card-bg); border: 1px solid var(--border);
+      cursor: pointer; display: grid; place-items: center;
+      font-size: 1.1rem; transition: background var(--transition);
+    }
+    .theme-btn:hover { background: var(--bg3); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 20px; border-radius: 10px;
+      font-family: 'Figtree', sans-serif;
+      font-size: .88rem; font-weight: 600;
+      cursor: pointer; border: none;
+      transition: all var(--transition);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 30px var(--accent-glow); }
+    .btn-ghost {
+      background: transparent; color: var(--text2);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: var(--card-bg); color: var(--text); }
+
+    /* Hamburger */
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--text2); margin: 5px 0;
+      border-radius: 2px;
+      transition: all .3s;
+    }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none; flex-direction: column;
+      position: fixed; top: var(--nav-h); left: 0; right: 0;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+      gap: 4px;
+      z-index: 998;
+      max-height: calc(100vh - var(--nav-h));
+      overflow-y: auto;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      padding: 12px 16px; border-radius: 8px;
+      font-size: .9rem; font-weight: 500; color: var(--text2);
+    }
+    .mobile-nav a:hover { background: var(--bg3); color: var(--text); }
+    .mobile-nav .mobile-section { font-size: .75rem; color: var(--text3); padding: 8px 16px 4px; text-transform: uppercase; letter-spacing: .1em; }
+
+    /* ─── HERO ──────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid; place-items: center;
+      padding: calc(var(--nav-h) + 60px) clamp(16px,5vw,80px) 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 40%, rgba(0,229,160,.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(124,111,255,.07) 0%, transparent 55%),
+        radial-gradient(ellipse 30% 30% at 85% 85%, rgba(255,107,107,.05) 0%, transparent 50%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 900px;
+      text-align: center;
+      animation: fadeUp .9s cubic-bezier(.4,0,.2,1) both;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 99px;
+      background: rgba(0,229,160,.1);
+      border: 1px solid rgba(0,229,160,.25);
+      font-size: .8rem; font-weight: 600; color: var(--accent);
+      margin-bottom: 28px;
+      letter-spacing: .04em;
+    }
+    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      margin-bottom: 24px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero h1 .purple { color: var(--accent2); }
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--text2); max-width: 640px;
+      margin: 0 auto 40px; line-height: 1.7;
+      font-weight: 300;
+    }
+    .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 56px; }
+    .btn-hero {
+      padding: 14px 32px; font-size: 1rem;
+      border-radius: 12px;
+    }
+    .hero-version {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem; color: var(--text3);
+    }
+    .hero-version strong { color: var(--accent); }
+
+    /* Terminal preview */
+    .hero-terminal {
+      margin: 0 auto;
+      max-width: 680px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,.4), 0 0 60px rgba(0,229,160,.05);
+      animation: fadeUp .9s .2s cubic-bezier(.4,0,.2,1) both;
+    }
+    .terminal-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 14px 18px;
+      background: rgba(255,255,255,.03);
+      border-bottom: 1px solid var(--border);
+    }
+    .t-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .t-red { background: #ff5f57; } .t-yellow { background: #febc2e; } .t-green { background: #28c840; }
+    .t-title { flex: 1; text-align: center; font-size: .78rem; color: var(--text3); font-family: 'JetBrains Mono', monospace; }
+    .terminal-body {
+      padding: 24px 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .85rem; line-height: 1.8;
+    }
+    .t-comment { color: #4a5568; }
+    .t-kw { color: var(--accent2); }
+    .t-fn { color: var(--accent); }
+    .t-str { color: #ffd580; }
+    .t-num { color: #ff6b6b; }
+    .t-type { color: #82cfff; }
+    .t-op { color: var(--text2); }
+    .t-out { color: var(--accent); margin-top: 4px; }
+    .t-prompt { color: var(--text3); }
+
+    /* ─── DOWNLOAD SECTION ──────────────────────────────────────────── */
+    .section { padding: 100px clamp(16px,5vw,80px); }
+    .section-label {
+      font-size: .78rem; font-weight: 700; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -.02em;
+      line-height: 1.1; margin-bottom: 16px;
+    }
+    .section-sub { color: var(--text2); font-size: 1.05rem; max-width: 580px; line-height: 1.7; }
+
+    .download-section { background: var(--bg2); }
+    .download-header { text-align: center; margin-bottom: 60px; }
+    .download-header .section-sub { margin: 0 auto; }
+
+    /* OS selector */
+    .os-tabs {
+      display: flex; justify-content: center; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 48px;
+    }
+    .os-tab {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 24px; border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      cursor: pointer; font-family: 'Figtree', sans-serif;
+      font-size: .9rem; font-weight: 600; color: var(--text2);
+      transition: all var(--transition);
+    }
+    .os-tab svg { width: 20px; height: 20px; }
+    .os-tab.active { background: var(--accent); color: #000; border-color: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
+    .os-tab:not(.active):hover { background: var(--bg3); color: var(--text); }
+
+    /* Download cards */
+    .download-panel { display: none; }
+    .download-panel.active { display: block; }
+
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px; max-width: 1100px; margin: 0 auto;
+    }
+
+    .dl-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: relative; overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .dl-card:hover { border-color: rgba(0,229,160,.3); transform: translateY(-4px); }
+    .dl-card.featured { border-color: rgba(0,229,160,.4); }
+    .dl-card.featured::before {
+      content: 'RECOMMENDED';
+      position: absolute; top: 16px; right: 16px;
+      background: var(--accent); color: #000;
+      font-size: .65rem; font-weight: 800; letter-spacing: .1em;
+      padding: 4px 10px; border-radius: 6px;
+    }
+    .dl-card-icon { font-size: 2.2rem; margin-bottom: 16px; }
+    .dl-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 6px;
+    }
+    .dl-card-version {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem; color: var(--accent); margin-bottom: 10px;
+    }
+    .dl-card p { font-size: .88rem; color: var(--text2); line-height: 1.6; margin-bottom: 20px; }
+    .dl-card-meta { display: flex; gap: 16px; margin-bottom: 20px; }
+    .dl-meta-item { font-size: .78rem; color: var(--text3); }
+    .dl-meta-item strong { color: var(--text2); display: block; font-size: .82rem; }
+    .dl-btn {
+      width: 100%; padding: 12px;
+      background: var(--accent); color: #000;
+      border: none; border-radius: 10px;
+      font-family: 'Figtree', sans-serif;
+      font-size: .9rem; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all var(--transition);
+    }
+    .dl-btn:hover { box-shadow: 0 0 25px var(--accent-glow); transform: translateY(-1px); }
+    .dl-btn-ghost {
+      background: transparent; color: var(--text2);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .dl-btn-ghost:hover { background: var(--bg3); color: var(--text); transform: none; box-shadow: none; }
+
+    /* Install command */
+    .install-cmd {
+      max-width: 640px; margin: 48px auto 0;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .install-cmd code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .88rem; color: var(--accent);
+      flex: 1;
+    }
+    .copy-btn {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 14px;
+      font-size: .8rem; color: var(--text2);
+      cursor: pointer; font-family: 'Figtree', sans-serif;
+      transition: all var(--transition); white-space: nowrap;
+    }
+    .copy-btn:hover { background: var(--bg4); color: var(--text); }
+    .copy-btn.copied { color: var(--accent); border-color: var(--accent); }
+
+    /* ─── FEATURES ──────────────────────────────────────────────────── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px; max-width: 1200px; margin: 60px auto 0;
+    }
+    .feat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: border-color var(--transition), transform var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .feat-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0; transition: opacity var(--transition);
+    }
+    .feat-card:hover { border-color: var(--border); transform: translateY(-4px); }
+    .feat-card:hover::after { opacity: 1; }
+    .feat-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: grid; place-items: center;
+      font-size: 1.4rem; margin-bottom: 20px;
+    }
+    .feat-card h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .feat-card p { font-size: .88rem; color: var(--text2); line-height: 1.7; }
+
+    /* ─── CODE EXAMPLES ─────────────────────────────────────────────── */
+    .examples-section { background: var(--bg); }
+    .examples-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1200px; margin: 60px auto 0; }
+    .code-card {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+    }
+    .code-card-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 20px;
+      background: rgba(255,255,255,.03);
+      border-bottom: 1px solid var(--border);
+    }
+    .code-card-header span { font-size: .82rem; color: var(--text2); font-family: 'JetBrains Mono', monospace; }
+    .code-card-header .lang-badge {
+      margin-left: auto; background: var(--bg3); color: var(--accent);
+      padding: 3px 10px; border-radius: 6px;
+      font-size: .72rem; font-weight: 600;
+    }
+    .code-body {
+      padding: 24px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .82rem; line-height: 1.85;
+    }
+
+    /* ─── STATS ─────────────────────────────────────────────────────── */
+    .stats-section {
+      background: var(--bg2);
+      padding: 80px clamp(16px,5vw,80px);
+    }
+    .stats-inner {
+      max-width: 1000px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+    .stat h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -.03em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat p { font-size: .88rem; color: var(--text2); }
+
+    /* ─── FORGE (Package Manager) ───────────────────────────────────── */
+    .forge-section { background: var(--bg); }
+    .forge-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+    .forge-visual {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+    }
+    .forge-pkg-list { padding: 20px; }
+    .pkg-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 14px; border-radius: 10px;
+      transition: background var(--transition);
+      cursor: pointer;
+    }
+    .pkg-item:hover { background: rgba(255,255,255,.04); }
+    .pkg-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: grid; place-items: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .pkg-info { flex: 1; }
+    .pkg-name { font-size: .88rem; font-weight: 600; color: var(--text); }
+    .pkg-desc { font-size: .78rem; color: var(--text3); }
+    .pkg-version { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--accent); }
+    .pkg-dl { font-size: .75rem; color: var(--text3); }
+
+    /* ─── LEARN SECTION ─────────────────────────────────────────────── */
+    .learn-section { background: var(--bg2); }
+    .learn-cards {
+      max-width: 1200px; margin: 60px auto 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .learn-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: all var(--transition);
+    }
+    .learn-card:hover { border-color: rgba(124,111,255,.35); transform: translateY(-3px); }
+    .learn-card .lc-top { display: flex; align-items: center; gap: 12px; }
+    .lc-icon { font-size: 1.5rem; }
+    .lc-level {
+      margin-left: auto; font-size: .72rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 99px;
+      text-transform: uppercase; letter-spacing: .05em;
+    }
+    .lc-bg-1 { background: rgba(0,229,160,.12); color: var(--accent); }
+    .lc-bg-2 { background: rgba(124,111,255,.12); color: var(--accent2); }
+    .lc-bg-3 { background: rgba(255,107,107,.12); color: var(--accent3); }
+    .learn-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; }
+    .learn-card p { font-size: .85rem; color: var(--text2); line-height: 1.6; flex: 1; }
+    .learn-card .lc-link { font-size: .83rem; color: var(--accent); font-weight: 600; }
+    .learn-card .lc-link:hover { text-decoration: underline; }
+
+    /* ─── COMMUNITY ─────────────────────────────────────────────────── */
+    .community-section { background: var(--bg); }
+    .community-grid {
+      max-width: 1100px; margin: 60px auto 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .comm-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      transition: all var(--transition);
+    }
+    .comm-card:hover { transform: translateY(-4px); border-color: rgba(0,229,160,.2); }
+    .comm-icon { font-size: 2.4rem; margin-bottom: 14px; }
+    .comm-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+    .comm-card p { font-size: .83rem; color: var(--text2); line-height: 1.6; margin-bottom: 16px; }
+    .comm-card a {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .83rem; font-weight: 600; color: var(--accent);
+    }
+    .comm-card a:hover { text-decoration: underline; }
+
+    /* ─── CTA BAND ───────────────────────────────────────────────────── */
+    .cta-band {
+      background: linear-gradient(135deg, rgba(0,229,160,.08), rgba(124,111,255,.08));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px clamp(16px,5vw,80px);
+      text-align: center;
+    }
+    .cta-band h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800; letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .cta-band p { color: var(--text2); margin-bottom: 36px; font-size: 1.05rem; }
+    .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ─── NEWS / BLOG ───────────────────────────────────────────────── */
+    .news-section { background: var(--bg2); }
+    .news-grid {
+      max-width: 1100px; margin: 60px auto 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+    .news-card:hover { transform: translateY(-4px); border-color: rgba(0,229,160,.2); }
+    .news-thumb {
+      height: 140px;
+      background: linear-gradient(135deg, var(--bg3), var(--bg4));
+      display: grid; place-items: center;
+      font-size: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .news-body { padding: 22px; }
+    .news-tag { font-size: .72rem; font-weight: 700; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+    .news-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .98rem; margin-bottom: 10px; line-height: 1.4; }
+    .news-card p { font-size: .83rem; color: var(--text2); line-height: 1.6; margin-bottom: 14px; }
+    .news-date { font-size: .77rem; color: var(--text3); }
+
+    /* ─── FOOTER ────────────────────────────────────────────────────── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 64px clamp(16px,5vw,80px) 32px;
+    }
+    .footer-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr repeat(4, 1fr);
+      gap: 40px;
+    }
+    .footer-brand .nav-logo { margin-bottom: 14px; }
+    .footer-brand p { font-size: .85rem; color: var(--text2); line-height: 1.7; margin-bottom: 20px; max-width: 260px; }
+    .footer-social { display: flex; gap: 10px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: var(--bg3); border: 1px solid var(--border);
+      display: grid; place-items: center;
+      font-size: .9rem; color: var(--text2);
+      cursor: pointer; transition: all var(--transition);
+    }
+    .social-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+    .footer-col h4 { font-family: 'Syne', sans-serif; font-size: .88rem; font-weight: 700; margin-bottom: 16px; color: var(--text); }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { font-size: .83rem; color: var(--text2); transition: color var(--transition); }
+    .footer-col ul li a:hover { color: var(--accent); }
+    .footer-bottom {
+      max-width: 1200px; margin: 48px auto 0;
+      padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: .8rem; color: var(--text3); }
+    .footer-bottom span { color: var(--accent); }
+
+    /* ─── VERSION TABLE ─────────────────────────────────────────────── */
+    .version-table {
+      max-width: 900px; margin: 48px auto 0;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: var(--bg3); }
+    th { padding: 14px 20px; text-align: left; font-size: .82rem; font-weight: 700; color: var(--text2); letter-spacing: .05em; }
+    td { padding: 14px 20px; font-size: .84rem; color: var(--text2); border-top: 1px solid var(--border); }
+    tr:hover td { background: rgba(255,255,255,.02); }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 10px; border-radius: 99px; font-size: .75rem; font-weight: 600;
+    }
+    .status-stable { background: rgba(0,229,160,.12); color: var(--accent); }
+    .status-lts { background: rgba(124,111,255,.12); color: var(--accent2); }
+    .status-pre { background: rgba(255,107,107,.12); color: var(--accent3); }
+    .status-eol { background: rgba(255,255,255,.06); color: var(--text3); }
+
+    /* ─── ANIMATIONS ────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(.8); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .forge-inner { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .examples-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1/-1; }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .install-cmd { flex-direction: column; align-items: flex-start; }
+      .hero-cta { flex-direction: column; align-items: center; }
+    }
+
+    /* ─── TOOLTIP ───────────────────────────────────────────────────── */
+    [data-tooltip] { position: relative; }
+    [data-tooltip]:hover::after {
+      content: attr(data-tooltip);
+      position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 10px;
+      font-size: .75rem; white-space: nowrap; color: var(--text);
+      pointer-events: none; z-index: 99;
+    }
+
+    /* ─── ALERT BAR ─────────────────────────────────────────────────── */
+    .alert-bar {
+      background: linear-gradient(90deg, rgba(0,229,160,.12), rgba(124,111,255,.12));
+      border-bottom: 1px solid var(--border);
+      padding: 10px clamp(16px,5vw,80px);
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; font-size: .83rem; color: var(--text2);
+      position: relative; top: var(--nav-h);
+    }
+    .alert-bar strong { color: var(--text); }
+    .alert-bar .alert-link { color: var(--accent); font-weight: 600; }
+    .alert-bar .alert-close {
+      position: absolute; right: 20px;
+      background: none; border: none; color: var(--text3);
+      cursor: pointer; font-size: 1rem; line-height: 1;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ╔══ NAV ══╗ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">X</div>
+    Xininx<span>.</span>
+  </a>
+
+  <ul class="nav-links">
+    <!-- Downloads -->
+    <li class="has-drop">
+      <a href="#download">Downloads ▾</a>
+      <div class="nav-drop">
+        <a href="#download">⬇️ Get Xininx <span>Latest stable release</span></a>
+        <a href="#versions">📋 All Versions <span>Release history & changelogs</span></a>
+        <a href="#download">🐧 Linux / macOS / Windows <span>Platform-specific builds</span></a>
+        <a href="#download">🐳 Docker Image <span>Official container</span></a>
+      </div>
+    </li>
+    <!-- Docs -->
+    <li class="has-drop">
+      <a href="#docs">Docs ▾</a>
+      <div class="nav-drop">
+        <a href="#docs">📖 Language Reference <span>Complete syntax guide</span></a>
+        <a href="#docs">⚙️ Compiler Docs <span>xninc CLI options & flags</span></a>
+        <a href="#docs">🔌 Standard Library <span>Built-in modules & APIs</span></a>
+        <a href="#docs">🔄 Migration Guide <span>Upgrade from older versions</span></a>
+      </div>
+    </li>
+    <!-- Forge -->
+    <li class="has-drop">
+      <a href="#forge">Forge ▾</a>
+      <div class="nav-drop">
+        <a href="#forge">🔨 Forge Overview <span>Package manager for Xininx</span></a>
+        <a href="#forge">📦 Package Registry <span>Browse 12,000+ packages</span></a>
+        <a href="#forge">🚀 Publish a Package <span>Share your work</span></a>
+        <a href="#forge">⚡ Forge CLI <span>Command reference</span></a>
+      </div>
+    </li>
+    <!-- Learn -->
+    <li class="has-drop">
+      <a href="#learn">Learn Xininx ▾</a>
+      <div class="nav-drop">
+        <a href="#learn">🎓 Beginner Tutorial <span>Start from scratch</span></a>
+        <a href="#learn">⚡ Quick Reference <span>Cheatsheet</span></a>
+        <a href="#learn">🧪 Playground <span>Run Xininx in browser</span></a>
+        <a href="#learn">📹 Video Courses <span>Community video series</span></a>
+      </div>
+    </li>
+    <!-- Community -->
+    <li class="has-drop">
+      <a href="#community">Community ▾</a>
+      <div class="nav-drop">
+        <a href="#community">💬 Forum <span>Ask questions, share ideas</span></a>
+        <a href="#community">🤝 Contribute <span>Open source on GitHub</span></a>
+        <a href="#community">📰 Blog <span>News, releases, tutorials</span></a>
+        <a href="#community">🗺️ Roadmap <span>What's coming next</span></a>
+      </div>
+    </li>
+    <!-- More -->
+    <li class="has-drop">
+      <a href="#">More ▾</a>
+      <div class="nav-drop">
+        <a href="#">🛠️ Extensions & Plugins <span>IDE integrations</span></a>
+        <a href="#">🧩 Showcase <span>Projects built with Xininx</span></a>
+        <a href="#">📊 Benchmarks <span>Performance comparisons</span></a>
+        <a href="#">🔒 Security <span>Vulnerability reporting</span></a>
+        <a href="#">💼 Jobs Board <span>Xininx career opportunities</span></a>
+      </div>
+    </li>
+  </ul>
+
+  <div class="nav-spacer"></div>
+  <div class="nav-actions">
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+    <a href="#download" class="btn btn-primary btn-hero" style="padding:9px 18px;font-size:.85rem;">⬇ Download</a>
+    <button class="hamburger" onclick="toggleMobile()" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobileNav">
+  <span class="mobile-section">Downloads</span>
+  <a href="#download">⬇️ Get Xininx</a>
+  <a href="#versions">📋 All Versions</a>
+  <span class="mobile-section">Documentation</span>
+  <a href="#docs">📖 Language Reference</a>
+  <a href="#docs">⚙️ Compiler Docs</a>
+  <a href="#docs">🔌 Standard Library</a>
+  <span class="mobile-section">Forge</span>
+  <a href="#forge">📦 Package Registry</a>
+  <a href="#forge">⚡ Forge CLI</a>
+  <span class="mobile-section">Learn</span>
+  <a href="#learn">🎓 Beginner Tutorial</a>
+  <a href="#learn">🧪 Playground</a>
+  <span class="mobile-section">Community</span>
+  <a href="#community">💬 Forum</a>
+  <a href="#community">🤝 Contribute</a>
+  <a href="#">📰 Blog</a>
+</div>
+
+<!-- ╔══ ALERT BAR ══╗ -->
+<div class="alert-bar" id="alertBar">
+  🎉 <strong>Xininx 3.2.0</strong> is now available! New async runtime, 40% faster compile times.
+  <a href="#download" class="alert-link">Download now →</a>
+  <button class="alert-close" onclick="closeAlert()">✕</button>
+</div>
+
+<!-- ╔══ HERO ══╗ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> Xininx v3.2.0 Released</div>
+    <h1>
+      The Language<br/>
+      Built for <em>Speed</em>,<br/>
+      Designed for <span class="purple">Humans</span>
+    </h1>
+    <p>Xininx is a blazing-fast, statically-typed programming language with expressive syntax, powerful concurrency, and a world-class toolchain. Write less. Build more. Deploy anywhere.</p>
+    <div class="hero-cta">
+      <a href="#download" class="btn btn-primary btn-hero">⬇ Download Xininx 3.2.0</a>
+      <a href="#learn" class="btn btn-ghost btn-hero">Learn the language →</a>
+    </div>
+    <p class="hero-version">Latest: <strong>v3.2.0</strong> &nbsp;|&nbsp; LTS: <strong>v3.0.5</strong> &nbsp;|&nbsp; Released: <strong>Feb 28, 2026</strong></p>
+
+    <div class="hero-terminal">
+      <div class="terminal-bar">
+        <span class="t-dot t-red"></span>
+        <span class="t-dot t-yellow"></span>
+        <span class="t-dot t-green"></span>
+        <span class="t-title">hello.xnx — Xininx 3.2.0</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="t-comment">// Xininx: expressive, fast, safe</span></div>
+        <div><span class="t-kw">import</span> <span class="t-str">"std/web"</span></div>
+        <div><span class="t-kw">import</span> <span class="t-str">"std/async"</span></div>
+        <br/>
+        <div><span class="t-kw">fn</span> <span class="t-fn">fetchUsers</span>(<span class="t-type">page</span>: <span class="t-type">Int</span>) <span class="t-op">→</span> <span class="t-type">Async&lt;List&lt;User&gt;&gt;</span> {</div>
+        <div>&nbsp;&nbsp;<span class="t-kw">let</span> res <span class="t-op">=</span> <span class="t-kw">await</span> <span class="t-fn">web.get</span>(<span class="t-str">"/api/users?page=\{page}"</span>)</div>
+        <div>&nbsp;&nbsp;<span class="t-kw">return</span> res.<span class="t-fn">json</span>&lt;<span class="t-type">List&lt;User&gt;</span>&gt;()</div>
+        <div>}</div>
+        <br/>
+        <div><span class="t-kw">fn</span> <span class="t-fn">main</span>() {</div>
+        <div>&nbsp;&nbsp;<span class="t-kw">let</span> users <span class="t-op">=</span> <span class="t-kw">await</span> <span class="t-fn">fetchUsers</span>(<span class="t-num">1</span>)</div>
+        <div>&nbsp;&nbsp;users.<span class="t-fn">each</span> |u| <span class="t-op">→</span> <span class="t-fn">println</span>(<span class="t-str">"Hello, \{u.name}!"</span>)</div>
+        <div>}</div>
+        <br/>
+        <div><span class="t-prompt">$ xninc run hello.xnx</span></div>
+        <div class="t-out">Hello, Alice! Hello, Bob! Hello, Carol!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ STATS ══╗ -->
+<section class="stats-section reveal">
+  <div class="stats-inner">
+    <div class="stat"><h2>3.2M+</h2><p>Active Developers</p></div>
+    <div class="stat"><h2>12K+</h2><p>Forge Packages</p></div>
+    <div class="stat"><h2>98%</h2><p>Benchmark Score</p></div>
+    <div class="stat"><h2>40×</h2><p>Faster Than Interpreted</p></div>
+    <div class="stat"><h2>180+</h2><p>Countries</p></div>
+  </div>
+</section>
+
+<!-- ╔══ FEATURES ══╗ -->
+<section class="section" id="docs">
+  <div style="max-width:1200px;margin:0 auto;">
+    <p class="section-label">Why Xininx</p>
+    <h2 class="section-title">Everything you need.<br/>Nothing you don't.</h2>
+    <p class="section-sub">Xininx delivers a modern developer experience without sacrificing performance or safety.</p>
+    <div class="features-grid reveal">
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(0,229,160,.1);">⚡</div>
+        <h3>Blazing Compilation</h3>
+        <p>The xninc compiler uses parallel LLVM codegen to produce native binaries 40× faster than Python and 3× faster than Go. Full AOT and JIT modes supported.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(124,111,255,.1);">🔒</div>
+        <h3>Memory Safety</h3>
+        <p>Borrow checker + affine types eliminate use-after-free, dangling pointers, and data races at compile time—with zero garbage collector overhead.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(255,107,107,.1);">🌊</div>
+        <h3>First-class Async</h3>
+        <p>Async/await is not bolted on — it's woven into the type system. Green threads, channels, and structured concurrency out of the box.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(0,229,160,.1);">🎯</div>
+        <h3>Expressive Types</h3>
+        <p>Algebraic data types, exhaustive pattern matching, generics with variance annotations, and type inference that actually works in complex scenarios.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(124,111,255,.1);">🧩</div>
+        <h3>Interoperability</h3>
+        <p>Native FFI with C/C++, import Python wheels, call Rust crates, and emit WebAssembly. Use what exists. Build what doesn't.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(255,107,107,.1);">🛠️</div>
+        <h3>Unified Toolchain</h3>
+        <p>xninc, Forge (package manager), xfmt (formatter), xdoc (docs gen), and xtest (testing) — one install, everything included.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ DOWNLOAD ══╗ -->
+<section class="section download-section" id="download">
+  <div class="download-header">
+    <p class="section-label">Download</p>
+    <h2 class="section-title">Get Xininx</h2>
+    <p class="section-sub">Choose the right build for your platform. All releases are GPG-signed and checksummed.</p>
+  </div>
+
+  <!-- OS Tabs -->
+  <div class="os-tabs">
+    <button class="os-tab active" onclick="switchOS('windows',this)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.557L10.526 4.5v7.5H3zM11.474 4.363L21 3v9h-9.526zM3 12.5h7.526V20L3 18.443zM11.474 12.5H21v9l-9.526-1.363z"/></svg>
+      Windows
+    </button>
+    <button class="os-tab" onclick="switchOS('mac',this)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      macOS
+    </button>
+    <button class="os-tab" onclick="switchOS('linux',this)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 2c1.06 0 2.07.2 3 .56L12 7l-3-.44c.93-.36 1.94-.56 3-.56zm-5.5 2.5A8 8 0 0112 4c.5 0 1 .05 1.5.13L12 6l-1.5 2.5-3-1L7.5 9H6a8 8 0 01.5-2.5zm-.5 4h1.5L9 11l3 1.5 3-1.5 1.5-2.5H18A8 8 0 0112 20a8 8 0 01-8-8c0-.34.02-.67.05-1H6z"/></svg>
+      Linux
+    </button>
+    <button class="os-tab" onclick="switchOS('docker',this)">🐳 Docker</button>
+    <button class="os-tab" onclick="switchOS('source',this)">🔧 Source</button>
+  </div>
+
+  <!-- Windows -->
+  <div class="download-panel active" id="panel-windows">
+    <div class="dl-grid">
+      <div class="dl-card featured">
+        <div class="dl-card-icon">🪟</div>
+        <h3>Windows Installer</h3>
+        <div class="dl-card-version">v3.2.0 — 64-bit</div>
+        <p>Full installer with PATH setup, Shell integration, and optional VS Code extension. Recommended for most users.</p>
+        <div class="dl-card-meta">
+          <div class="dl-meta-item"><strong>64.2 MB</strong>Size</div>
+          <div class="dl-meta-item"><strong>x86_64</strong>Arch</div>
+          <div class="dl-meta-item"><strong>Win 10+</strong>Requires</div>
+        </div>
+        <button class="dl-btn" onclick="simulateDownload('xininx-3.2.0-windows-x64.exe')">⬇ Download Installer</button>
+        <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-windows-x64.zip')">📦 Portable ZIP</button>
+      </div>
+      <div class="dl-card">
+        <div class="dl-card-icon">🪟</div>
+        <h3>Windows ARM64</h3>
+        <div class="dl-card-version">v3.2.0 — ARM64</div>
+        <p>Native build for Surface Pro X, Snapdragon-powered laptops, and Windows on ARM devices.</p>
+        <div class="dl-card-meta">
+          <div class="dl-meta-item"><strong>58.7 MB</strong>Size</div>
+          <div class="dl-meta-item"><strong>ARM64</strong>Arch</div>
+          <div class="dl-meta-item"><strong>Win 11+</strong>Requires</div>
+        </div>
+        <button class="dl-btn" onclick="simulateDownload('xininx-3.2.0-windows-arm64.exe')">⬇ Download ARM64</button>
+        <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-windows-arm64.zip')">📦 Portable ZIP</button>
+      </div>
+      <div class="dl-card">
+        <div class="dl-card-icon">⊞</div>
+        <h3>winget / Scoop</h3>
+        <div class="dl-card-version">Package Manager Install</div>
+        <p>Install via Windows package managers for easy updates and team environment consistency.</p>
+        <div class="dl-card-meta">
+          <div class="dl-meta-item"><strong>CLI</strong>Method</div>
+          <div class="dl-meta-item"><strong>Auto</strong>Updates</div>
+        </div>
+        <div style="background:var(--code-bg);border-radius:8px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:.78rem;margin-bottom:12px;">
+          <div style="color:var(--text3);margin-bottom:6px;"># winget</div>
+          <div style="color:var(--accent);">winget install Xininx.Xininx</div>
+          <div style="color:var(--text3);margin:8px 0 6px;"># Scoop</div>
+          <div style="color:var(--accent);">scoop install xininx</div>
+        </div>
+        <button class="dl-btn dl-btn-ghost" onclick="copyText('winget install Xininx.Xininx')">📋 Copy winget command</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- macOS -->
+  <div class="download-panel" id="panel-mac">
+    <div class="dl-grid">
+      <div class="dl-card featured">
+        <div class="dl-card-icon">🍎</div>
+        <h3>macOS Apple Silicon</h3>
+        <div class="dl-card-version">v3.2.0 — arm64</div>
+        <p>Native M1/M2/M3/M4 build. Dramatically faster compilation than Rosetta. Recommended for all Apple Silicon Macs.</p>
+        <div class="dl-card-meta">
+          <div class="dl-meta-item"><strong>51.3 MB</strong>Size</div>
+          <div class="dl-meta-item"><strong>arm64</strong>Arch</div>
+          <div class="dl-meta-item"><strong>macOS 13+</strong>Requires</div>
+        </div>
+        <button class="dl-btn" onclick="simulateDownload('xininx-3.2.0-macos-arm64.pkg')">⬇ Download .pkg</button>
+        <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-macos-arm64.tar.gz')">📦 Download .tar.gz</button>
+      </div>
+      <div class="dl-card">
+        <div class="dl-card-icon">🍏</div>
+        <h3>macOS Intel</h3>
+        <div class="dl-card-version">v3.2.0 — x86_64</div>
+        <p>For Intel-based Macs (2020 and earlier). Full compatibility with all macOS versions from Ventura onward.</p>
+        <div class="dl-card-meta">
+          <div class="dl-meta-item"><strong>60.8 MB</strong>Size</div>
+          <div class="dl-meta-item"><strong>x86_64</strong>Arch</div>
+          <div class="dl-meta-item"><strong>macOS 12+</strong>Requires</div>
+        </div>
+        <button class="dl-btn" onclick="simulateDownload('xininx-3.2.0-macos-x64.pkg')">⬇ Download .pkg</button>
+        <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-macos-x64.tar.gz')">📦 Download .tar.gz</button>
+      </div>
+      <div class="dl-card">
+        <div class="dl-card-icon">🍺</div>
+        <h3>Homebrew</h3>
+        <div class="dl-card-version">Tap Install</div>
+        <p>Install and update Xininx with Homebrew. Recommended for developers who want seamless upgrades.</p>
+        <div style="background:var(--code-bg);border-radius:8px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:.78rem;margin-bottom:12px;">
+          <div style="color:var(--text3);margin-bottom:6px;"># Add tap & install</div>
+          <div style="color:var(--accent);">brew tap xininx/tap</div>
+          <div style="color:var(--accent);">brew install xininx</div>
+          <div style="color:var(--text3);margin-top:8px;"># Upgrade</div>
+          <div style="color:var(--accent);">brew upgrade xininx</div>
+        </div>
+        <button class="dl-btn dl-btn-ghost" onclick="copyText('brew tap xininx/tap && brew install xininx')">📋 Copy command</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Linux -->
+  <div class="download-panel" id="panel-linux">
+    <div class="dl-grid">
+      <div class="dl-card featured">
+        <div class="dl-card-icon">🐧</div>
+        <h3>Linux x86_64</h3>
+        <div class="dl-card-version">v3.2.0 — glibc 2.17+</div>
+        <p>Universal tarball for all major distributions. No root required—extract and add to PATH.</p>
+        <div class="dl-card-meta">
+          <div class="dl-meta-item"><strong>48.1 MB</strong>Size</div>
+          <div class="dl-meta-item"><strong>x86_64</strong>Arch</div>
+          <div class="dl-meta-item"><strong>glibc 2.17+</strong>Requires</div>
+        </div>
+        <button class="dl-btn" onclick="simulateDownload('xininx-3.2.0-linux-x64.tar.gz')">⬇ Download .tar.gz</button>
+        <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-linux-x64.AppImage')">📦 AppImage</button>
+      </div>
+      <div class="dl-card">
+        <div class="dl-card-icon">🐧</div>
+        <h3>Linux ARM64</h3>
+        <div class="dl-card-version">v3.2.0 — aarch64</div>
+        <p>For Raspberry Pi 4/5, NVIDIA Jetson, AWS Graviton, and other ARM64 Linux systems.</p>
+        <div class="dl-card-meta">
+          <div class="dl-meta-item"><strong>44.5 MB</strong>Size</div>
+          <div class="dl-meta-item"><strong>aarch64</strong>Arch</div>
+          <div class="dl-meta-item"><strong>glibc 2.17+</strong>Requires</div>
+        </div>
+        <button class="dl-btn" onclick="simulateDownload('xininx-3.2.0-linux-arm64.tar.gz')">⬇ Download .tar.gz</button>
+        <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-linux-arm64.AppImage')">📦 AppImage</button>
+      </div>
+      <div class="dl-card">
+        <div class="dl-card-icon">📦</div>
+        <h3>apt / dnf / pacman</h3>
+        <div class="dl-card-version">System Packages</div>
+        <p>Official packages for Debian/Ubuntu, Fedora/RHEL, and Arch Linux with automatic updates via system package manager.</p>
+        <div style="background:var(--code-bg);border-radius:8px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:.78rem;margin-bottom:12px;">
+          <div style="color:var(--text3);margin-bottom:4px;"># Debian / Ubuntu</div>
+          <div style="color:var(--accent);">curl -fsSL https://pkg.xininx.dev/gpg | sudo apt-key add -</div>
+          <div style="color:var(--accent);">sudo apt install xininx</div>
+          <div style="color:var(--text3);margin:8px 0 4px;"># Arch Linux (AUR)</div>
+          <div style="color:var(--accent);">yay -S xininx-bin</div>
+        </div>
+        <button class="dl-btn dl-btn-ghost" onclick="window.location.href='#docs'">📖 Full setup guide</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Docker -->
+  <div class="download-panel" id="panel-docker">
+    <div class="dl-grid">
+      <div class="dl-card featured">
+        <div class="dl-card-icon">🐳</div>
+        <h3>Official Docker Image</h3>
+        <div class="dl-card-version">xininx/xininx:3.2.0</div>
+        <p>Multi-arch Docker image (linux/amd64, linux/arm64) published to Docker Hub. Perfect for CI/CD pipelines.</p>
+        <div style="background:var(--code-bg);border-radius:8px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:.78rem;margin-bottom:12px;">
+          <div style="color:var(--text3);margin-bottom:4px;"># Pull latest</div>
+          <div style="color:var(--accent);">docker pull xininx/xininx:latest</div>
+          <div style="color:var(--text3);margin:8px 0 4px;"># Run a file</div>
+          <div style="color:var(--accent);">docker run --rm -v $(pwd):/app xininx/xininx:latest run /app/main.xnx</div>
+        </div>
+        <button class="dl-btn dl-btn-ghost" onclick="copyText('docker pull xininx/xininx:latest')">📋 Copy command</button>
+      </div>
+      <div class="dl-card">
+        <div class="dl-card-icon">📄</div>
+        <h3>Dockerfile Template</h3>
+        <div class="dl-card-version">Multi-stage build</div>
+        <p>Optimized Dockerfile for production apps. Uses multi-stage build to produce a minimal final image under 20 MB.</p>
+        <div style="background:var(--code-bg);border-radius:8px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:.78rem;margin-bottom:12px;line-height:1.8;">
+          <div style="color:var(--accent2);">FROM</div><span style="color:var(--accent);"> xininx/xininx:3.2.0 AS build</span>
+          <div style="color:var(--text3);margin-top:4px;">COPY . /app</div>
+          <div style="color:var(--text3);">RUN xninc build --release /app/main.xnx</div>
+          <div style="color:var(--accent2);margin-top:8px;">FROM</div><span style="color:var(--accent);"> scratch</span>
+          <div style="color:var(--text3);margin-top:4px;">COPY --from=build /app/main /main</div>
+          <div style="color:var(--text3);">ENTRYPOINT ["/main"]</div>
+        </div>
+        <button class="dl-btn dl-btn-ghost" onclick="window.location.href='#docs'">📖 Docker guide</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Source -->
+  <div class="download-panel" id="panel-source">
+    <div class="dl-grid">
+      <div class="dl-card featured">
+        <div class="dl-card-icon">🔧</div>
+        <h3>Build From Source</h3>
+        <div class="dl-card-version">v3.2.0 — Full source</div>
+        <p>For contributors, packagers, and exotic platforms. Requires a C++17 compiler and CMake 3.20+. Bootstrap compiler included.</p>
+        <div class="dl-card-meta">
+          <div class="dl-meta-item"><strong>8.4 MB</strong>Source size</div>
+          <div class="dl-meta-item"><strong>~8 min</strong>Build time</div>
+        </div>
+        <button class="dl-btn" onclick="simulateDownload('xininx-3.2.0-src.tar.gz')">⬇ Download Source</button>
+        <button class="dl-btn dl-btn-ghost" onclick="window.open('https://github.com')">🐙 GitHub Repository</button>
+      </div>
+      <div class="dl-card">
+        <div class="dl-card-icon">🐙</div>
+        <h3>Clone & Build</h3>
+        <div class="dl-card-version">git main branch</div>
+        <p>Clone the repository and build the latest development version. Includes all experimental features.</p>
+        <div style="background:var(--code-bg);border-radius:8px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:.78rem;margin-bottom:12px;line-height:1.8;">
+          <div style="color:var(--accent);">git clone https://github.com/xininx/xininx</div>
+          <div style="color:var(--accent);">cd xininx</div>
+          <div style="color:var(--accent);">./bootstrap.sh</div>
+          <div style="color:var(--accent);">cmake -B build -DCMAKE_BUILD_TYPE=Release</div>
+          <div style="color:var(--accent);">cmake --build build -j$(nproc)</div>
+        </div>
+        <button class="dl-btn dl-btn-ghost" onclick="window.location.href='#docs'">📖 Build guide</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick install -->
+  <div class="install-cmd">
+    <code id="installCmd">curl -fsSL https://get.xininx.dev | sh</code>
+    <button class="copy-btn" id="copyInstall" onclick="copyInstall()">Copy</button>
+  </div>
+
+  <!-- Version table -->
+  <div class="version-table reveal" id="versions">
+    <table>
+      <thead>
+        <tr>
+          <th>Version</th>
+          <th>Released</th>
+          <th>Status</th>
+          <th>Support Until</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>3.2.0</strong></td>
+          <td>Feb 28, 2026</td>
+          <td><span class="status-badge status-stable">● Stable</span></td>
+          <td>Aug 2026</td>
+          <td>New async runtime, perf improvements</td>
+        </tr>
+        <tr>
+          <td><strong>3.1.4</strong></td>
+          <td>Jan 10, 2026</td>
+          <td><span class="status-badge status-stable">● Stable</span></td>
+          <td>Jun 2026</td>
+          <td>Security patch release</td>
+        </tr>
+        <tr>
+          <td><strong>3.0.5</strong></td>
+          <td>Sep 5, 2025</td>
+          <td><span class="status-badge status-lts">⬢ LTS</span></td>
+          <td>Sep 2028</td>
+          <td>Long-term support branch</td>
+        </tr>
+        <tr>
+          <td><strong>3.3.0-beta</strong></td>
+          <td>Mar 1, 2026</td>
+          <td><span class="status-badge status-pre">◎ Pre-release</span></td>
+          <td>—</td>
+          <td>New effect system, WASM SIMD</td>
+        </tr>
+        <tr>
+          <td><strong>2.9.8</strong></td>
+          <td>Mar 2024</td>
+          <td><span class="status-badge status-eol">○ EOL</span></td>
+          <td>Ended</td>
+          <td>No longer maintained</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ╔══ CODE EXAMPLES ══╗ -->
+<section class="section examples-section" id="learn-preview">
+  <div style="max-width:1200px;margin:0 auto;">
+    <p class="section-label">Language Preview</p>
+    <h2 class="section-title">Elegant by design.</h2>
+    <p class="section-sub">Xininx syntax is clean, expressive, and removes boilerplate without sacrificing clarity.</p>
+    <div class="examples-grid reveal">
+      <div class="code-card">
+        <div class="code-card-header">
+          <span class="t-dot t-red"></span>
+          <span class="t-dot t-yellow"></span>
+          <span class="t-dot t-green"></span>
+          <span>pattern-matching.xnx</span>
+          <span class="lang-badge">Xininx</span>
+        </div>
+        <div class="code-body">
+          <div><span class="t-kw">enum</span> <span class="t-type">Shape</span> {</div>
+          <div>&nbsp;&nbsp;Circle(<span class="t-type">f64</span>),</div>
+          <div>&nbsp;&nbsp;Rect(<span class="t-type">f64</span>, <span class="t-type">f64</span>),</div>
+          <div>&nbsp;&nbsp;Triangle(<span class="t-type">f64</span>, <span class="t-type">f64</span>, <span class="t-type">f64</span>)</div>
+          <div>}</div>
+          <br/>
+          <div><span class="t-kw">fn</span> <span class="t-fn">area</span>(s: <span class="t-type">Shape</span>) <span class="t-op">→</span> <span class="t-type">f64</span> =</div>
+          <div>&nbsp;&nbsp;<span class="t-kw">match</span> s {</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;Circle(r) <span class="t-op">→</span> Math.<span class="t-fn">PI</span> * r * r,</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;Rect(w, h) <span class="t-op">→</span> w * h,</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;Triangle(a, b, c) <span class="t-op">→</span> {</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-kw">let</span> s = (a+b+c) / <span class="t-num">2.0</span></div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Math.<span class="t-fn">sqrt</span>(s*(s-a)*(s-b)*(s-c))</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;}</div>
+          <div>&nbsp;&nbsp;}</div>
+        </div>
+      </div>
+      <div class="code-card">
+        <div class="code-card-header">
+          <span class="t-dot t-red"></span>
+          <span class="t-dot t-yellow"></span>
+          <span class="t-dot t-green"></span>
+          <span>concurrency.xnx</span>
+          <span class="lang-badge">Xininx</span>
+        </div>
+        <div class="code-body">
+          <div><span class="t-kw">import</span> <span class="t-str">"std/async"</span></div>
+          <br/>
+          <div><span class="t-kw">fn</span> <span class="t-fn">scrapeAll</span>(urls: <span class="t-type">List&lt;Str&gt;</span>) {</div>
+          <div>&nbsp;&nbsp;<span class="t-comment">// Fan out — all requests concurrent</span></div>
+          <div>&nbsp;&nbsp;<span class="t-kw">let</span> results = <span class="t-kw">await</span> urls</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="t-fn">map</span>(|url| <span class="t-fn">fetch</span>(url))</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="t-fn">all</span>()</div>
+          <br/>
+          <div>&nbsp;&nbsp;<span class="t-comment">// Fan in — process results</span></div>
+          <div>&nbsp;&nbsp;results</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="t-fn">filter</span>(|r| r.ok)</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="t-fn">map</span>(|r| r.<span class="t-fn">text</span>())</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="t-fn">each</span>(|t| <span class="t-fn">println</span>(t))</div>
+          <div>}</div>
+        </div>
+      </div>
+      <div class="code-card">
+        <div class="code-card-header">
+          <span class="t-dot t-red"></span>
+          <span class="t-dot t-yellow"></span>
+          <span class="t-dot t-green"></span>
+          <span>generics.xnx</span>
+          <span class="lang-badge">Xininx</span>
+        </div>
+        <div class="code-body">
+          <div><span class="t-comment">// Type-safe generic stack</span></div>
+          <div><span class="t-kw">struct</span> <span class="t-type">Stack</span>&lt;<span class="t-type">T</span>&gt; {</div>
+          <div>&nbsp;&nbsp;<span class="t-kw">private</span> items: <span class="t-type">List&lt;T&gt;</span> = []</div>
+          <br/>
+          <div>&nbsp;&nbsp;<span class="t-kw">fn</span> <span class="t-fn">push</span>(&<span class="t-kw">mut</span> self, item: <span class="t-type">T</span>) {</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;self.items.<span class="t-fn">append</span>(item)</div>
+          <div>&nbsp;&nbsp;}</div>
+          <div>&nbsp;&nbsp;<span class="t-kw">fn</span> <span class="t-fn">pop</span>(&<span class="t-kw">mut</span> self) <span class="t-op">→</span> <span class="t-type">Option&lt;T&gt;</span> {</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;self.items.<span class="t-fn">pop</span>()</div>
+          <div>&nbsp;&nbsp;}</div>
+          <div>}</div>
+          <br/>
+          <div><span class="t-kw">let</span> mut s = <span class="t-type">Stack</span>&lt;<span class="t-type">Int</span>&gt;()</div>
+          <div>s.<span class="t-fn">push</span>(<span class="t-num">42</span>)</div>
+          <div><span class="t-fn">println</span>(s.<span class="t-fn">pop</span>()!) <span class="t-comment">// 42</span></div>
+        </div>
+      </div>
+      <div class="code-card">
+        <div class="code-card-header">
+          <span class="t-dot t-red"></span>
+          <span class="t-dot t-yellow"></span>
+          <span class="t-dot t-green"></span>
+          <span>error-handling.xnx</span>
+          <span class="lang-badge">Xininx</span>
+        </div>
+        <div class="code-body">
+          <div><span class="t-comment">// Result types, no exceptions</span></div>
+          <div><span class="t-kw">fn</span> <span class="t-fn">divide</span>(a: <span class="t-type">f64</span>, b: <span class="t-type">f64</span>) <span class="t-op">→</span> <span class="t-type">Result&lt;f64&gt;</span> {</div>
+          <div>&nbsp;&nbsp;<span class="t-kw">if</span> b == <span class="t-num">0.0</span> {</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-kw">return</span> Err(<span class="t-str">"Division by zero"</span>)</div>
+          <div>&nbsp;&nbsp;}</div>
+          <div>&nbsp;&nbsp;Ok(a / b)</div>
+          <div>}</div>
+          <br/>
+          <div><span class="t-comment">// ? operator propagates errors</span></div>
+          <div><span class="t-kw">fn</span> <span class="t-fn">compute</span>() <span class="t-op">→</span> <span class="t-type">Result&lt;f64&gt;</span> {</div>
+          <div>&nbsp;&nbsp;<span class="t-kw">let</span> x = <span class="t-fn">divide</span>(<span class="t-num">10.0</span>, <span class="t-num">2.0</span>)?</div>
+          <div>&nbsp;&nbsp;<span class="t-kw">let</span> y = <span class="t-fn">divide</span>(x, <span class="t-num">0.0</span>)?</div>
+          <div>&nbsp;&nbsp;Ok(y)</div>
+          <div>}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ FORGE ══╗ -->
+<section class="section forge-section" id="forge">
+  <div class="forge-inner" style="max-width:1200px;margin:0 auto;">
+    <div>
+      <p class="section-label">Forge</p>
+      <h2 class="section-title">The Package<br/>Manager You<br/><em>Deserve</em></h2>
+      <p class="section-sub">Forge is Xininx's built-in package manager. Lightning-fast installs, reproducible builds, and a registry with over 12,000 community packages.</p>
+      <br/><br/>
+      <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:32px;">
+        <div style="display:flex;gap:14px;align-items:flex-start;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(0,229,160,.1);display:grid;place-items:center;flex-shrink:0;font-size:1.1rem;">⚡</div>
+          <div>
+            <div style="font-weight:600;margin-bottom:4px;">Parallel installs</div>
+            <div style="font-size:.85rem;color:var(--text2);">Downloads and compiles packages in parallel. Install 100 deps in the time others do 10.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;align-items:flex-start;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(124,111,255,.1);display:grid;place-items:center;flex-shrink:0;font-size:1.1rem;">🔒</div>
+          <div>
+            <div style="font-weight:600;margin-bottom:4px;">Lockfile guarantee</div>
+            <div style="font-size:.85rem;color:var(--text2);">forge.lock ensures every team member and CI run gets identical dependency trees.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;align-items:flex-start;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(255,107,107,.1);display:grid;place-items:center;flex-shrink:0;font-size:1.1rem;">🛡️</div>
+          <div>
+            <div style="font-weight:600;margin-bottom:4px;">Security auditing</div>
+            <div style="font-size:.85rem;color:var(--text2);">Built-in <code style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:.82rem;">forge audit</code> checks your dependency tree against CVE databases.</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#" class="btn btn-primary">Browse Registry</a>
+        <a href="#" class="btn btn-ghost">Forge Docs →</a>
+      </div>
+    </div>
+    <div class="forge-visual">
+      <div class="terminal-bar">
+        <span class="t-dot t-red"></span>
+        <span class="t-dot t-yellow"></span>
+        <span class="t-dot t-green"></span>
+        <span class="t-title">forge — package manager</span>
+      </div>
+      <div style="padding:16px;border-bottom:1px solid var(--border);">
+        <div style="background:var(--bg3);border-radius:8px;padding:10px 14px;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent);">
+          $ forge add http json sqlx
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--text2);padding:10px 4px;line-height:1.8;">
+          <div>📦 Resolving dependencies...</div>
+          <div>⬇ Downloading <span style="color:var(--accent)">http@2.1.0</span> <span style="color:var(--text3)">(128 KB)</span></div>
+          <div>⬇ Downloading <span style="color:var(--accent)">json@4.0.2</span> <span style="color:var(--text3)">(64 KB)</span></div>
+          <div>⬇ Downloading <span style="color:var(--accent)">sqlx@1.8.0</span> <span style="color:var(--text3)">(512 KB)</span></div>
+          <div style="color:var(--accent)">✓ 3 packages installed in 0.8s</div>
+        </div>
+      </div>
+      <div class="forge-pkg-list">
+        <div style="font-size:.75rem;color:var(--text3);padding:8px 14px 4px;letter-spacing:.08em;text-transform:uppercase;">Trending Packages</div>
+        <div class="pkg-item">
+          <div class="pkg-icon" style="background:rgba(0,229,160,.1);">🌐</div>
+          <div class="pkg-info">
+            <div class="pkg-name">http</div>
+            <div class="pkg-desc">Full-featured HTTP/2 client & server</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="pkg-version">v2.1.0</div>
+            <div class="pkg-dl">↓ 840K/wk</div>
+          </div>
+        </div>
+        <div class="pkg-item">
+          <div class="pkg-icon" style="background:rgba(124,111,255,.1);">🔮</div>
+          <div class="pkg-info">
+            <div class="pkg-name">json</div>
+            <div class="pkg-desc">Zero-copy JSON parser and serializer</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="pkg-version">v4.0.2</div>
+            <div class="pkg-dl">↓ 710K/wk</div>
+          </div>
+        </div>
+        <div class="pkg-item">
+          <div class="pkg-icon" style="background:rgba(255,107,107,.1);">🗄️</div>
+          <div class="pkg-info">
+            <div class="pkg-name">sqlx</div>
+            <div class="pkg-desc">Async SQL with compile-time query checks</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="pkg-version">v1.8.0</div>
+            <div class="pkg-dl">↓ 590K/wk</div>
+          </div>
+        </div>
+        <div class="pkg-item">
+          <div class="pkg-icon" style="background:rgba(0,229,160,.1);">⚡</div>
+          <div class="pkg-info">
+            <div class="pkg-name">xpress</div>
+            <div class="pkg-desc">Blazing-fast web framework</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="pkg-version">v3.5.1</div>
+            <div class="pkg-dl">↓ 480K/wk</div>
+          </div>
+        </div>
+        <div class="pkg-item">
+          <div class="pkg-icon" style="background:rgba(124,111,255,.1);">🤖</div>
+          <div class="pkg-info">
+            <div class="pkg-name">ml-core</div>
+            <div class="pkg-desc">Machine learning primitives & tensors</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="pkg-version">v0.9.2</div>
+            <div class="pkg-dl">↓ 320K/wk</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ LEARN ══╗ -->
+<section class="section learn-section" id="learn">
+  <div style="max-width:1200px;margin:0 auto;">
+    <p class="section-label">Learn Xininx</p>
+    <h2 class="section-title">Go from zero<br/>to productive.</h2>
+    <p class="section-sub">Whether you're brand new or coming from another language, we have a learning path for you.</p>
+    <div class="learn-cards reveal">
+      <div class="learn-card">
+        <div class="lc-top">
+          <span class="lc-icon">🌱</span>
+          <span class="lc-level lc-bg-1">Beginner</span>
+        </div>
+        <h3>Getting Started</h3>
+        <p>Install Xininx, write your first program, and understand the basics of types, functions, and control flow.</p>
+        <a href="#" class="lc-link">Start Tutorial →</a>
+      </div>
+      <div class="learn-card">
+        <div class="lc-top">
+          <span class="lc-icon">🧩</span>
+          <span class="lc-level lc-bg-1">Beginner</span>
+        </div>
+        <h3>Core Language</h3>
+        <p>Deep dive into structs, enums, pattern matching, closures, and the standard library collections.</p>
+        <a href="#" class="lc-link">Read Guide →</a>
+      </div>
+      <div class="learn-card">
+        <div class="lc-top">
+          <span class="lc-icon">⚡</span>
+          <span class="lc-level lc-bg-2">Intermediate</span>
+        </div>
+        <h3>Async & Concurrency</h3>
+        <p>Master async/await, green threads, channels, and structured concurrency. Build systems that scale.</p>
+        <a href="#" class="lc-link">Explore Async →</a>
+      </div>
+      <div class="learn-card">
+        <div class="lc-top">
+          <span class="lc-icon">🔒</span>
+          <span class="lc-level lc-bg-2">Intermediate</span>
+        </div>
+        <h3>Memory & Safety</h3>
+        <p>Understand the borrow checker, ownership, and affine types. Write zero-overhead safe code.</p>
+        <a href="#" class="lc-link">Learn Safety →</a>
+      </div>
+      <div class="learn-card">
+        <div class="lc-top">
+          <span class="lc-icon">🏗️</span>
+          <span class="lc-level lc-bg-3">Advanced</span>
+        </div>
+        <h3>Systems Programming</h3>
+        <p>FFI with C/C++, custom allocators, SIMD intrinsics, and writing OS-level code in Xininx.</p>
+        <a href="#" class="lc-link">Go Deep →</a>
+      </div>
+      <div class="learn-card">
+        <div class="lc-top">
+          <span class="lc-icon">🧪</span>
+          <span class="lc-level lc-bg-1">All Levels</span>
+        </div>
+        <h3>Online Playground</h3>
+        <p>Try Xininx in your browser. No install required. Share snippets with a URL. Works on mobile.</p>
+        <a href="#" class="lc-link">Open Playground →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ COMMUNITY ══╗ -->
+<section class="section community-section" id="community">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:0;">
+      <p class="section-label">Community</p>
+      <h2 class="section-title">Join 3.2 million<br/>builders worldwide</h2>
+      <p class="section-sub" style="margin:0 auto;">Xininx has a welcoming, active community across forums, chat, and conferences. Come say hi.</p>
+    </div>
+    <div class="community-grid reveal">
+      <div class="comm-card">
+        <div class="comm-icon">💬</div>
+        <h3>Forum</h3>
+        <p>Ask questions, share projects, get help from experienced Xininx developers. 200K+ members.</p>
+        <a href="#">Visit Forum →</a>
+      </div>
+      <div class="comm-card">
+        <div class="comm-icon">🤝</div>
+        <h3>Discord</h3>
+        <p>Real-time chat with the community. Language channels, help desks, and voice hangouts.</p>
+        <a href="#">Join Discord →</a>
+      </div>
+      <div class="comm-card">
+        <div class="comm-icon">🐙</div>
+        <h3>GitHub</h3>
+        <p>Xininx is open source. File issues, contribute PRs, and help shape the language.</p>
+        <a href="#">Star on GitHub →</a>
+      </div>
+      <div class="comm-card">
+        <div class="comm-icon">🗺️</div>
+        <h3>Roadmap</h3>
+        <p>See what's planned for upcoming releases. Vote on features. Shape the future of Xininx.</p>
+        <a href="#">View Roadmap →</a>
+      </div>
+      <div class="comm-card">
+        <div class="comm-icon">📰</div>
+        <h3>Newsletter</h3>
+        <p>Monthly digest of Xininx news, package releases, community projects, and tutorials.</p>
+        <a href="#">Subscribe →</a>
+      </div>
+      <div class="comm-card">
+        <div class="comm-icon">🎤</div>
+        <h3>XininxConf</h3>
+        <p>Annual community conference. 2026 edition: Berlin, June 20–22. CFP now open.</p>
+        <a href="#">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ NEWS ══╗ -->
+<section class="section news-section" id="news">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p class="section-label">Latest News</p>
+    <h2 class="section-title">From the Blog</h2>
+    <div class="news-grid reveal">
+      <div class="news-card">
+        <div class="news-thumb">🚀</div>
+        <div class="news-body">
+          <div class="news-tag">Release</div>
+          <h3>Xininx 3.2.0: New Async Runtime & 40% Faster Builds</h3>
+          <p>The biggest release of 2026 ships a completely rewritten async executor, parallel dependency resolution, and long-awaited WASM threads support.</p>
+          <div class="news-date">Feb 28, 2026</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-thumb">🛠️</div>
+        <div class="news-body">
+          <div class="news-tag">Tutorial</div>
+          <h3>Building a Real-time Chat App with Xininx + WebSockets</h3>
+          <p>Step-by-step guide to building a production-ready chat server handling 10,000 concurrent connections using xpress and the ws package.</p>
+          <div class="news-date">Feb 20, 2026</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-thumb">🤝</div>
+        <div class="news-body">
+          <div class="news-tag">Community</div>
+          <h3>XininxConf 2026 CFP is Now Open — Submit Your Talk!</h3>
+          <p>We're accepting talk proposals for XininxConf 2026 in Berlin. Topics include language design, systems programming, web, ML, and tooling.</p>
+          <div class="news-date">Feb 14, 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ CTA BAND ══╗ -->
+<div class="cta-band reveal">
+  <h2>Ready to build something <em style="color:var(--accent)">extraordinary</em>?</h2>
+  <p>Download Xininx in seconds and join millions of developers who build faster, safer software.</p>
+  <div class="cta-actions">
+    <a href="#download" class="btn btn-primary btn-hero">⬇ Download Xininx Free</a>
+    <a href="#learn" class="btn btn-ghost btn-hero">Read the Docs →</a>
+  </div>
+</div>
+
+<!-- ╔══ FOOTER ══╗ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="logo-icon">X</div>
+        Xininx<span style="color:var(--accent)">.</span>
+      </div>
+      <p>A modern, fast, and human-friendly programming language for building reliable software at any scale.</p>
+      <div class="footer-social">
+        <div class="social-btn" title="GitHub">🐙</div>
+        <div class="social-btn" title="Discord">💬</div>
+        <div class="social-btn" title="Twitter/X">𝕏</div>
+        <div class="social-btn" title="YouTube">▶</div>
+        <div class="social-btn" title="Mastodon">🐘</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Downloads</h4>
+      <ul>
+        <li><a href="#download">Windows</a></li>
+        <li><a href="#download">macOS</a></li>
+        <li><a href="#download">Linux</a></li>
+        <li><a href="#download">Docker</a></li>
+        <li><a href="#versions">All Versions</a></li>
+        <li><a href="#download">Source Code</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="#docs">Language Reference</a></li>
+        <li><a href="#docs">Compiler (xninc)</a></li>
+        <li><a href="#docs">Standard Library</a></li>
+        <li><a href="#docs">API Reference</a></li>
+        <li><a href="#docs">Migration Guide</a></li>
+        <li><a href="#docs">Changelog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Forge</h4>
+      <ul>
+        <li><a href="#forge">Package Registry</a></li>
+        <li><a href="#forge">Publish a Package</a></li>
+        <li><a href="#forge">Forge CLI</a></li>
+        <li><a href="#forge">Security Audit</a></li>
+        <li><a href="#forge">Package Stats</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <ul>
+        <li><a href="#community">Forum</a></li>
+        <li><a href="#community">Discord</a></li>
+        <li><a href="#community">GitHub</a></li>
+        <li><a href="#news">Blog</a></li>
+        <li><a href="#community">XininxConf</a></li>
+        <li><a href="#">Jobs Board</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 The Xininx Project. Made with <span>♥</span> by the open source community.</p>
+    <p style="display:flex;gap:20px;">
+      <a href="#" style="color:var(--text3);font-size:.8rem;transition:color var(--transition);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text3)'">Privacy</a>
+      <a href="#" style="color:var(--text3);font-size:.8rem;transition:color var(--transition);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text3)'">License (MIT)</a>
+      <a href="#" style="color:var(--text3);font-size:.8rem;transition:color var(--transition);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text3)'">Security</a>
+      <a href="#" style="color:var(--text3);font-size:.8rem;transition:color var(--transition);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text3)'">Code of Conduct</a>
+    </p>
+  </div>
+</footer>
+
+<!-- ╔══ DOWNLOAD TOAST ══╗ -->
+<div id="dlToast" style="
+  position:fixed; bottom:28px; right:28px; z-index:9999;
+  background:var(--bg2); border:1px solid var(--accent);
+  border-radius:14px; padding:18px 22px;
+  box-shadow:0 20px 60px rgba(0,0,0,.35), 0 0 30px rgba(0,229,160,.1);
+  display:none; flex-direction:column; gap:6px;
+  max-width:320px; animation:fadeUp .4s cubic-bezier(.4,0,.2,1);
+">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span style="font-size:1.4rem;">⬇</span>
+    <div>
+      <div style="font-weight:700;font-size:.9rem;">Starting Download</div>
+      <div id="dlFilename" style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent);margin-top:2px;"></div>
+    </div>
+    <button onclick="document.getElementById('dlToast').style.display='none'" style="margin-left:auto;background:none;border:none;color:var(--text3);cursor:pointer;font-size:1rem;">✕</button>
+  </div>
+  <div style="background:var(--bg3);border-radius:99px;height:4px;overflow:hidden;margin-top:4px;">
+    <div id="dlProgress" style="height:100%;background:var(--accent);border-radius:99px;width:0%;transition:width 2s ease;"></div>
+  </div>
+</div>
+
+<!-- ╔══ SCROLL TO TOP ══╗ -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="
+  position:fixed; bottom:28px; left:28px; z-index:999;
+  width:44px; height:44px; border-radius:12px;
+  background:var(--bg2); border:1px solid var(--border);
+  cursor:pointer; font-size:1.1rem; color:var(--text2);
+  display:none; place-items:center;
+  transition:all var(--transition);
+  box-shadow:0 4px 20px rgba(0,0,0,.2);
+" onmouseover="this.style.background='var(--accent)';this.style.color='#000'" onmouseout="this.style.background='var(--bg2)';this.style.color='var(--text2)'">↑</button>
+
+<script>
+  // Theme
+  const savedTheme = localStorage.getItem('xininx-theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('xininx-theme', next);
+  }
+
+  // Mobile nav
+  function toggleMobile() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+  document.querySelectorAll('.mobile-nav a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('mobileNav').classList.remove('open'));
+  });
+
+  // OS tab switching
+  function switchOS(os, btn) {
+    document.querySelectorAll('.os-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.download-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + os).classList.add('active');
+  }
+
+  // Download simulation
+  function simulateDownload(filename) {
+    const toast = document.getElementById('dlToast');
+    const fn = document.getElementById('dlFilename');
+    const prog = document.getElementById('dlProgress');
+    fn.textContent = filename;
+    prog.style.width = '0%';
+    toast.style.display = 'flex';
+    setTimeout(() => { prog.style.width = '100%'; }, 100);
+    setTimeout(() => { toast.style.display = 'none'; }, 3200);
+  }
+
+  // Copy functions
+  function copyInstall() {
+    const text = document.getElementById('installCmd').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyInstall');
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+  function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      const el = event.target;
+      const orig = el.textContent;
+      el.textContent = '✓ Copied!';
+      setTimeout(() => el.textContent = orig, 2000);
+    });
+  }
+
+  // Alert bar
+  function closeAlert() {
+    document.getElementById('alertBar').style.display = 'none';
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Scroll top button
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scrollTop');
+    btn.style.display = window.scrollY > 400 ? 'grid' : 'none';
+  });
+
+  // Navbar scroll shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.boxShadow =
+      window.scrollY > 10 ? '0 4px 40px rgba(0,0,0,.2)' : 'none';
+  });
+</script>
+</body>
+</html>

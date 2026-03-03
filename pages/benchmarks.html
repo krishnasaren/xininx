@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmarks — Xininx Performance</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d7a5f'/><text x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='monospace'>X</text></svg>" />
+  <style>
+    .bench-table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+    .bench-table th { padding: 11px 16px; background: var(--bg3); text-align: left; font-size: .78rem; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: .06em; }
+    .bench-table td { padding: 12px 16px; border-top: 1px solid var(--border); font-size: .88rem; color: var(--text2); }
+    .bench-table tr:hover td { background: var(--bg3); }
+    .bench-lang { font-weight: 700; color: var(--text); }
+    .bench-lang.winner { color: var(--accent); }
+    .bar-cell { min-width: 180px; }
+    .bar-wrap { display: flex; align-items: center; gap: 10px; }
+    .bar { height: 10px; border-radius: 99px; min-width: 4px; transition: width .6s ease; }
+    .bar-val { font-size: .82rem; font-weight: 700; white-space: nowrap; }
+    .bar-win { background: var(--accent); }
+    .bar-good { background: var(--blue); }
+    .bar-mid { background: var(--orange); }
+    .bar-slow { background: var(--text4); }
+    .bench-label { font-size: .72rem; color: var(--text4); display: block; margin-top: 2px; }
+    .section-tab { display: flex; gap: 2px; background: var(--bg3); border-radius: 10px; padding: 4px; width: fit-content; margin-bottom: 28px; }
+    .stab { padding: 8px 18px; border-radius: 7px; font-size: .85rem; font-weight: 600; color: var(--text3); cursor: pointer; transition: all .2s; border: none; background: none; }
+    .stab.active { background: var(--card-bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    .bench-panel { display: none; }
+    .bench-panel.active { display: block; }
+    .spec-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; font-size: .84rem; color: var(--text2); line-height: 1.8; }
+    .spec-box strong { color: var(--text); }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">X</div><span class="nav-logo-text">xininx<span class="nav-logo-dot">.</span></span></a>
+  <ul class="nav-links">
+    <li><a href="download.html">Downloads</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="forge.html">Forge</a></li>
+    <li><a href="learn.html">Learn Xininx</a></li>
+    <li><a href="community.html">Community</a></li>
+  </ul>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <a href="download.html" class="btn-nav-dl">⬇ Download</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="download.html" class="mob-dl-btn">⬇ Download Xininx</a>
+  <a href="../index.html">🏠 Home</a>
+  <a href="docs.html">📖 Docs</a>
+</div>
+
+<div class="page-hero" style="background:linear-gradient(135deg,var(--accent-bg),var(--orange-bg));">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><span>Benchmarks</span></div>
+    <h1>📊 Performance Benchmarks</h1>
+    <p>Rigorous, reproducible benchmarks comparing Xininx to other languages. All source code is open — run them yourself.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div class="callout callout-info reveal">
+      <strong>Methodology:</strong> All benchmarks run on Ubuntu 24.04, AMD Ryzen 9 7950X (16 cores), 64 GB DDR5, NVMe SSD. Each benchmark runs 10 iterations; median is reported. All languages compiled with full optimizations. <a href="https://github.com" style="color:var(--accent)">Source code on GitHub →</a>
+    </div>
+
+    <!-- Stats strip -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:40px 0;" class="reveal">
+      <div style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:14px;padding:24px;text-align:center;">
+        <div style="font-family:'Fraunces',serif;font-size:2.4rem;font-weight:900;color:var(--accent)">40×</div>
+        <div style="font-size:.82rem;color:var(--text3);margin-top:4px">Faster than Python</div>
+      </div>
+      <div style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:14px;padding:24px;text-align:center;">
+        <div style="font-family:'Fraunces',serif;font-size:2.4rem;font-weight:900;color:var(--accent)">3×</div>
+        <div style="font-size:.82rem;color:var(--text3);margin-top:4px">Faster than Go (HTTP)</div>
+      </div>
+      <div style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:14px;padding:24px;text-align:center;">
+        <div style="font-family:'Fraunces',serif;font-size:2.4rem;font-weight:900;color:var(--accent)">≈C</div>
+        <div style="font-size:.82rem;color:var(--text3);margin-top:4px">Compute performance</div>
+      </div>
+      <div style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:14px;padding:24px;text-align:center;">
+        <div style="font-family:'Fraunces',serif;font-size:2.4rem;font-weight:900;color:var(--accent)">0</div>
+        <div style="font-size:.82rem;color:var(--text3);margin-top:4px">GC pauses</div>
+      </div>
+    </div>
+
+    <!-- Benchmark tabs -->
+    <div class="section-tab reveal">
+      <button class="stab active" onclick="switchBench('compute', this)">🔢 Compute</button>
+      <button class="stab" onclick="switchBench('http', this)">🌐 HTTP Server</button>
+      <button class="stab" onclick="switchBench('memory', this)">💾 Memory</button>
+      <button class="stab" onclick="switchBench('compile', this)">⚡ Compile Speed</button>
+    </div>
+
+    <!-- Compute benchmarks -->
+    <div class="bench-panel active" id="bench-compute">
+      <h3 style="font-weight:700;font-size:1.1rem;margin-bottom:16px">Integer Fibonacci (n=45) — lower is better</h3>
+      <div class="version-table-wrap">
+        <table class="bench-table">
+          <thead><tr><th>Language</th><th>Version</th><th>Time (ms)</th><th class="bar-cell">Relative Speed</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><span class="bench-lang winner">🏆 Xininx</span></td><td>3.2.0</td><td><strong>38 ms</strong></td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-win" style="width:100%"></div><span class="bar-val" style="color:var(--accent)">1.0×</span></div></td><td>Full LLVM optimization</td></tr>
+            <tr><td><span class="bench-lang">C (GCC)</span></td><td>13.2</td><td>39 ms</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-win" style="width:97%"></div><span class="bar-val">1.03×</span></div></td><td>O3 + march=native</td></tr>
+            <tr><td><span class="bench-lang">Rust</span></td><td>1.76</td><td>40 ms</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-good" style="width:95%"></div><span class="bar-val">1.05×</span></div></td><td>release + LTO</td></tr>
+            <tr><td><span class="bench-lang">C++ (Clang)</span></td><td>17</td><td>41 ms</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-good" style="width:93%"></div><span class="bar-val">1.08×</span></div></td><td>O3 + march=native</td></tr>
+            <tr><td><span class="bench-lang">Go</span></td><td>1.22</td><td>110 ms</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-mid" style="width:35%"></div><span class="bar-val">2.9×</span></div></td><td>GC overhead</td></tr>
+            <tr><td><span class="bench-lang">Java</span></td><td>21 (JIT)</td><td>125 ms</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-mid" style="width:30%"></div><span class="bar-val">3.3×</span></div></td><td>JVM warm-up included</td></tr>
+            <tr><td><span class="bench-lang">Python</span></td><td>3.12</td><td>1,520 ms</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-slow" style="width:3%"></div><span class="bar-val">40×</span></div></td><td>CPython interpreter</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- HTTP benchmarks -->
+    <div class="bench-panel" id="bench-http">
+      <h3 style="font-weight:700;font-size:1.1rem;margin-bottom:16px">HTTP Server Throughput (req/s, 1 thread) — higher is better</h3>
+      <div class="version-table-wrap">
+        <table class="bench-table">
+          <thead><tr><th>Language / Framework</th><th>Version</th><th>Req/s</th><th class="bar-cell">Relative</th><th>Latency p99</th></tr></thead>
+          <tbody>
+            <tr><td><span class="bench-lang winner">🏆 Xininx + xpress</span></td><td>3.2.0</td><td><strong>840,000</strong></td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-win" style="width:100%"></div><span class="bar-val" style="color:var(--accent)">1.0×</span></div></td><td>0.8 ms</td></tr>
+            <tr><td><span class="bench-lang">Rust + Actix</span></td><td>4.3</td><td>780,000</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-good" style="width:93%"></div><span class="bar-val">1.08×</span></div></td><td>0.9 ms</td></tr>
+            <tr><td><span class="bench-lang">C + nginx (static)</span></td><td>1.26</td><td>720,000</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-good" style="width:86%"></div><span class="bar-val">1.17×</span></div></td><td>1.1 ms</td></tr>
+            <tr><td><span class="bench-lang">Go + Fiber</span></td><td>1.22</td><td>290,000</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-mid" style="width:34%"></div><span class="bar-val">2.9×</span></div></td><td>2.4 ms</td></tr>
+            <tr><td><span class="bench-lang">Node.js + Fastify</span></td><td>20</td><td>220,000</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-mid" style="width:26%"></div><span class="bar-val">3.8×</span></div></td><td>3.1 ms</td></tr>
+            <tr><td><span class="bench-lang">Python + FastAPI</span></td><td>0.109</td><td>24,000</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-slow" style="width:3%"></div><span class="bar-val">35×</span></div></td><td>18 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Memory benchmarks -->
+    <div class="bench-panel" id="bench-memory">
+      <h3 style="font-weight:700;font-size:1.1rem;margin-bottom:16px">Memory Usage — Idle web server + 10K connections (MB, lower is better)</h3>
+      <div class="version-table-wrap">
+        <table class="bench-table">
+          <thead><tr><th>Language</th><th>Idle RSS</th><th>10K conns</th><th class="bar-cell">Relative</th><th>GC</th></tr></thead>
+          <tbody>
+            <tr><td><span class="bench-lang winner">🏆 Xininx</span></td><td>8 MB</td><td><strong>42 MB</strong></td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-win" style="width:100%"></div><span class="bar-val" style="color:var(--accent)">1×</span></div></td><td>None</td></tr>
+            <tr><td><span class="bench-lang">C / Rust</span></td><td>4 MB</td><td>38 MB</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-win" style="width:100%"></div><span class="bar-val">0.9×</span></div></td><td>None</td></tr>
+            <tr><td><span class="bench-lang">Go</span></td><td>18 MB</td><td>120 MB</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-mid" style="width:35%"></div><span class="bar-val">2.9×</span></div></td><td>Tricolor mark-sweep</td></tr>
+            <tr><td><span class="bench-lang">Java (JVM)</span></td><td>220 MB</td><td>480 MB</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-slow" style="width:9%"></div><span class="bar-val">11×</span></div></td><td>G1 GC</td></tr>
+            <tr><td><span class="bench-lang">Python</span></td><td>45 MB</td><td>310 MB</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-slow" style="width:14%"></div><span class="bar-val">7.4×</span></div></td><td>Ref counting + cyclic GC</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Compile speed -->
+    <div class="bench-panel" id="bench-compile">
+      <h3 style="font-weight:700;font-size:1.1rem;margin-bottom:16px">Compile Speed — 100KLOC project, cold build (seconds, lower is better)</h3>
+      <div class="version-table-wrap">
+        <table class="bench-table">
+          <thead><tr><th>Language</th><th>Cold Build</th><th>Incremental</th><th class="bar-cell">Relative</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><span class="bench-lang winner">🏆 Xininx</span></td><td><strong>3.2s</strong></td><td><strong>0.1s</strong></td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-win" style="width:100%"></div><span class="bar-val" style="color:var(--accent)">1×</span></div></td><td>Parallel LLVM codegen</td></tr>
+            <tr><td><span class="bench-lang">Go</span></td><td>4.1s</td><td>0.4s</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-good" style="width:78%"></div><span class="bar-val">1.3×</span></div></td><td>Simple type system helps</td></tr>
+            <tr><td><span class="bench-lang">C (GCC)</span></td><td>12s</td><td>1.2s</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-mid" style="width:27%"></div><span class="bar-val">3.7×</span></div></td><td>No incremental model</td></tr>
+            <tr><td><span class="bench-lang">C++ (Clang)</span></td><td>38s</td><td>4.1s</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-slow" style="width:8%"></div><span class="bar-val">11.9×</span></div></td><td>Template instantiation costly</td></tr>
+            <tr><td><span class="bench-lang">Rust</span></td><td>54s</td><td>3.8s</td><td class="bar-cell"><div class="bar-wrap"><div class="bar bar-slow" style="width:6%"></div><span class="bar-val">16.9×</span></div></td><td>Borrow checker overhead</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Methodology -->
+    <div style="margin-top:56px;" class="reveal">
+      <h2 style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:900;margin-bottom:20px;">Test Environment</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+        <div class="spec-box"><strong>CPU:</strong> AMD Ryzen 9 7950X, 16 cores / 32 threads @ 5.7 GHz<br><strong>RAM:</strong> 64 GB DDR5-6000 (dual channel)<br><strong>OS:</strong> Ubuntu 24.04 LTS (kernel 6.8)</div>
+        <div class="spec-box"><strong>Storage:</strong> Samsung 990 Pro 2TB NVMe<br><strong>Compiler flags:</strong> All languages use maximum optimization (-O3, release, etc.)<br><strong>Isolation:</strong> CPU governor set to performance, turbo boost disabled for consistency</div>
+        <div class="spec-box"><strong>Reproducibility:</strong> All benchmark code is open source on GitHub. CI pipeline runs them weekly and alerts on regressions &gt;5%.<br><strong>Last run:</strong> March 1, 2026</div>
+      </div>
+      <p style="font-size:.83rem;color:var(--text3);margin-top:16px;">⚠️ Benchmarks measure throughput/latency in specific scenarios. Real-world performance depends heavily on application design. These numbers are a guide, not a guarantee.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer style="background:var(--bg2);border-top:1px solid var(--border);padding:28px clamp(16px,5vw,80px);">
+  <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <p style="font-size:.8rem;color:var(--text4)">© 2026 The Xininx Project · MIT License</p>
+    <div style="display:flex;gap:20px;"><a href="../index.html" style="font-size:.8rem;color:var(--text4)">Home</a><a href="docs.html" style="font-size:.8rem;color:var(--text4)">Docs</a></div>
+  </div>
+</footer>
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="../js/main.js"></script>
+<script>
+function switchBench(name, el) {
+  document.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.bench-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('bench-' + name).classList.add('active');
+}
+</script>
+</body>
+</html>

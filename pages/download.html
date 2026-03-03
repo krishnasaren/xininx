@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Xininx — Get the Latest Version</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d7a5f'/><text x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='monospace'>X</text></svg>" />
+  <style>
+    .dl-page-hero {
+      background: linear-gradient(135deg, var(--accent-bg), var(--blue-bg));
+      border-bottom: 1px solid var(--border);
+      padding: 60px clamp(16px,5vw,80px) 48px;
+      text-align: center;
+    }
+    .dl-page-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem,4vw,3rem); font-weight: 900; margin-bottom: 12px;
+    }
+    .dl-page-hero p { color: var(--text2); font-size: 1.05rem; }
+    .dl-page-hero .version-pills {
+      display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px;
+    }
+    .version-pill {
+      padding: 5px 16px; border-radius: 99px;
+      font-size: .82rem; font-weight: 600;
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+    }
+    .version-pill.current { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .sysreq-table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+    .sysreq-table th { background: var(--bg3); padding: 10px 16px; text-align: left; font-size: .8rem; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: .06em; }
+    .sysreq-table td { padding: 12px 16px; border-top: 1px solid var(--border); font-size: .84rem; color: var(--text2); }
+    .checkmark { color: var(--accent); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="../index.html" class="nav-logo">
+    <div class="nav-logo-icon">X</div>
+    <span class="nav-logo-text">xininx<span class="nav-logo-dot">.</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="download.html" class="active">Downloads</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="forge.html">Forge</a></li>
+    <li><a href="learn.html">Learn Xininx</a></li>
+    <li><a href="community.html">Community</a></li>
+  </ul>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="../index.html">🏠 Home</a>
+  <a href="download.html">⬇ Downloads</a>
+  <a href="docs.html">📖 Docs</a>
+  <a href="forge.html">🔨 Forge</a>
+  <a href="learn.html">🎓 Learn</a>
+  <a href="community.html">💬 Community</a>
+</div>
+
+<!-- Hero -->
+<div class="dl-page-hero">
+  <p class="section-eyebrow">Download</p>
+  <h1>Get Xininx</h1>
+  <p>Choose the right build for your platform. All releases are GPG-signed and checksummed.</p>
+  <div class="version-pills">
+    <span class="version-pill current">v3.2.0 Latest</span>
+    <span class="version-pill">v3.0.5 LTS</span>
+    <span class="version-pill">v3.3.0-beta Pre-release</span>
+    <span class="version-pill">MIT License</span>
+    <span class="version-pill">Free Forever</span>
+  </div>
+</div>
+
+<section class="section" id="download-main">
+  <div class="container">
+
+    <!-- Quick install -->
+    <div style="text-align:center;margin-bottom:48px;">
+      <p class="section-eyebrow">Quick Install</p>
+      <h2 class="section-title" style="font-size:1.8rem;margin-bottom:14px;">One command, any platform</h2>
+      <div class="quick-install" style="max-width:580px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--tok-prompt)" stroke-width="2" stroke-linecap="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        <code id="quick-install-cmd">curl -fsSL https://get.xininx.dev | sh</code>
+        <button class="copy-btn" id="copy-install-btn" onclick="copyInstall()">Copy</button>
+      </div>
+    </div>
+
+    <!-- OS Tabs -->
+    <div class="os-tabs-row">
+      <button class="os-tab active" onclick="switchOS('linux', this)">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+        Linux
+      </button>
+      <button class="os-tab" onclick="switchOS('windows', this)">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M3 5.557L10.526 4.5v7.5H3zM11.474 4.363L21 3v9h-9.526zM3 12.5h7.526V20L3 18.443zM11.474 12.5H21v9l-9.526-1.363z"/></svg>
+        Windows
+      </button>
+      <button class="os-tab" onclick="switchOS('mac', this)">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        macOS
+      </button>
+      <button class="os-tab" onclick="switchOS('docker', this)">🐳 Docker</button>
+      <button class="os-tab" onclick="switchOS('source', this)">🔧 Source</button>
+    </div>
+
+    <!-- Panels (same as index.html panels - full download grids) -->
+    <div class="dl-panel active" id="dl-linux">
+      <div class="dl-cards-grid">
+        <div class="dl-card recommended">
+          <div class="dl-rec-badge">Recommended</div>
+          <div class="dl-os-icon">🐧</div>
+          <h3>Linux x86_64</h3>
+          <div class="dl-card-ver">v3.2.0 — glibc 2.17+</div>
+          <p>Universal tarball for Ubuntu, Debian, Fedora, Arch, and all major distros. Extract anywhere, no root required.</p>
+          <div class="dl-card-specs">
+            <div class="dl-spec"><strong>48.1 MB</strong>Size</div>
+            <div class="dl-spec"><strong>x86_64</strong>Arch</div>
+            <div class="dl-spec"><strong>glibc 2.17+</strong>Requires</div>
+          </div>
+          <button class="dl-btn dl-btn-primary" onclick="simulateDownload('xininx-3.2.0-linux-x64.tar.gz')">⬇ Download .tar.gz</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-linux-x64.AppImage')">📦 AppImage</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-linux-x64.deb')">📦 .deb package</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-linux-x64.rpm')">📦 .rpm package</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">🐧</div>
+          <h3>Linux ARM64</h3>
+          <div class="dl-card-ver">v3.2.0 — aarch64</div>
+          <p>For Raspberry Pi 4/5, AWS Graviton, NVIDIA Jetson, Ampere, and all ARM64 Linux systems.</p>
+          <div class="dl-card-specs">
+            <div class="dl-spec"><strong>44.5 MB</strong>Size</div>
+            <div class="dl-spec"><strong>aarch64</strong>Arch</div>
+            <div class="dl-spec"><strong>glibc 2.17+</strong>Requires</div>
+          </div>
+          <button class="dl-btn dl-btn-primary" onclick="simulateDownload('xininx-3.2.0-linux-arm64.tar.gz')">⬇ Download .tar.gz</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-linux-arm64.AppImage')">📦 AppImage</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">📦</div>
+          <h3>Linux Package Managers</h3>
+          <div class="dl-card-ver">apt / dnf / pacman / snap / nix</div>
+          <p>Install via your system package manager for automatic security updates and system integration.</p>
+          <div class="inline-code-block">
+            <div class="icb-comment"># Debian / Ubuntu</div>
+            <div class="icb-cmd">curl -fsSL https://pkg.xininx.dev/gpg | sudo apt-key add -</div>
+            <div class="icb-cmd">echo "deb https://pkg.xininx.dev/apt stable main" | sudo tee /etc/apt/sources.list.d/xininx.list</div>
+            <div class="icb-cmd">sudo apt update &amp;&amp; sudo apt install xininx</div>
+            <div class="icb-comment" style="margin-top:8px"># Arch Linux (AUR)</div>
+            <div class="icb-cmd">yay -S xininx-bin</div>
+            <div class="icb-comment" style="margin-top:8px"># Nix</div>
+            <div class="icb-cmd">nix-env -iA nixpkgs.xininx</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="window.location.href='docs.html#linux-install'">📖 Full Linux setup guide</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dl-panel" id="dl-windows">
+      <div class="dl-cards-grid">
+        <div class="dl-card recommended">
+          <div class="dl-rec-badge">Recommended</div>
+          <div class="dl-os-icon">🪟</div>
+          <h3>Windows Installer</h3>
+          <div class="dl-card-ver">v3.2.0 — 64-bit</div>
+          <p>Full .exe installer with automatic PATH configuration, shell integration, Windows Terminal profile, and optional VS Code extension pack.</p>
+          <div class="dl-card-specs">
+            <div class="dl-spec"><strong>64.2 MB</strong>Size</div>
+            <div class="dl-spec"><strong>x86_64</strong>Arch</div>
+            <div class="dl-spec"><strong>Win 10+</strong>Requires</div>
+          </div>
+          <button class="dl-btn dl-btn-primary" onclick="simulateDownload('xininx-3.2.0-windows-x64.exe')">⬇ Download Installer (.exe)</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-windows-x64.msi')">📦 MSI (enterprise)</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-windows-x64.zip')">📦 Portable ZIP</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">🪟</div>
+          <h3>Windows ARM64</h3>
+          <div class="dl-card-ver">v3.2.0 — ARM64</div>
+          <p>Native build for Surface Pro X, Snapdragon-powered Windows laptops, and all Windows on ARM devices.</p>
+          <div class="dl-card-specs">
+            <div class="dl-spec"><strong>58.7 MB</strong>Size</div>
+            <div class="dl-spec"><strong>ARM64</strong>Arch</div>
+            <div class="dl-spec"><strong>Win 11+</strong>Requires</div>
+          </div>
+          <button class="dl-btn dl-btn-primary" onclick="simulateDownload('xininx-3.2.0-windows-arm64.exe')">⬇ Download ARM64 Installer</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-windows-arm64.zip')">📦 Portable ZIP</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">⊞</div>
+          <h3>Package Managers</h3>
+          <div class="dl-card-ver">winget / Scoop / Chocolatey</div>
+          <p>Install via Windows package managers for seamless automated updates and corporate deployment.</p>
+          <div class="inline-code-block">
+            <div class="icb-comment"># winget (recommended)</div>
+            <div class="icb-cmd">winget install Xininx.Xininx</div>
+            <div class="icb-comment" style="margin-top:8px"># Scoop</div>
+            <div class="icb-cmd">scoop bucket add xininx https://github.com/xininx/scoop-xininx</div>
+            <div class="icb-cmd">scoop install xininx</div>
+            <div class="icb-comment" style="margin-top:8px"># Chocolatey</div>
+            <div class="icb-cmd">choco install xininx</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="copyText('winget install Xininx.Xininx', this)">📋 Copy winget command</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dl-panel" id="dl-mac">
+      <div class="dl-cards-grid">
+        <div class="dl-card recommended">
+          <div class="dl-rec-badge">Recommended</div>
+          <div class="dl-os-icon">🍎</div>
+          <h3>macOS Apple Silicon</h3>
+          <div class="dl-card-ver">v3.2.0 — arm64</div>
+          <p>Optimized native build for M1, M2, M3, M4. Dramatically faster than Rosetta translation. Recommended for all Apple Silicon Macs.</p>
+          <div class="dl-card-specs">
+            <div class="dl-spec"><strong>51.3 MB</strong>Size</div>
+            <div class="dl-spec"><strong>arm64</strong>Arch</div>
+            <div class="dl-spec"><strong>macOS 13+</strong>Requires</div>
+          </div>
+          <button class="dl-btn dl-btn-primary" onclick="simulateDownload('xininx-3.2.0-macos-arm64.pkg')">⬇ Download .pkg Installer</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-macos-arm64.tar.gz')">📦 .tar.gz tarball</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">🍏</div>
+          <h3>macOS Intel</h3>
+          <div class="dl-card-ver">v3.2.0 — x86_64</div>
+          <p>For Intel-based Macs (2020 and earlier). Full compatibility with macOS Ventura and later versions.</p>
+          <div class="dl-card-specs">
+            <div class="dl-spec"><strong>60.8 MB</strong>Size</div>
+            <div class="dl-spec"><strong>x86_64</strong>Arch</div>
+            <div class="dl-spec"><strong>macOS 12+</strong>Requires</div>
+          </div>
+          <button class="dl-btn dl-btn-primary" onclick="simulateDownload('xininx-3.2.0-macos-x64.pkg')">⬇ Download .pkg Installer</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-macos-x64.tar.gz')">📦 .tar.gz tarball</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">🍺</div>
+          <h3>Homebrew</h3>
+          <div class="dl-card-ver">Tap-based install</div>
+          <p>The recommended macOS install method. Automatically keeps Xininx updated alongside your other Homebrew packages.</p>
+          <div class="inline-code-block">
+            <div class="icb-comment"># Add the Xininx tap</div>
+            <div class="icb-cmd">brew tap xininx/tap</div>
+            <div class="icb-cmd">brew install xininx</div>
+            <div class="icb-comment" style="margin-top:8px"># Keep up to date</div>
+            <div class="icb-cmd">brew upgrade xininx</div>
+            <div class="icb-comment" style="margin-top:8px"># Verify installation</div>
+            <div class="icb-cmd">xninc --version</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="copyText('brew tap xininx/tap && brew install xininx', this)">📋 Copy command</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dl-panel" id="dl-docker">
+      <div class="dl-cards-grid">
+        <div class="dl-card recommended">
+          <div class="dl-rec-badge">Official</div>
+          <div class="dl-os-icon">🐳</div>
+          <h3>Official Docker Image</h3>
+          <div class="dl-card-ver">xininx/xininx:3.2.0</div>
+          <p>Multi-arch image (linux/amd64, linux/arm64) published to Docker Hub. Ideal for CI/CD and reproducible builds.</p>
+          <div class="inline-code-block">
+            <div class="icb-comment"># Latest stable</div>
+            <div class="icb-cmd">docker pull xininx/xininx:latest</div>
+            <div class="icb-comment" style="margin-top:6px"># Specific version (recommended for prod)</div>
+            <div class="icb-cmd">docker pull xininx/xininx:3.2.0</div>
+            <div class="icb-comment" style="margin-top:6px"># Run a Xininx file</div>
+            <div class="icb-cmd">docker run --rm -v $(pwd):/app xininx/xininx run /app/main.xnx</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="copyText('docker pull xininx/xininx:latest', this)">📋 Copy pull command</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">📄</div>
+          <h3>Optimized Dockerfile</h3>
+          <div class="dl-card-ver">Multi-stage production build</div>
+          <p>Multi-stage build producing a minimal scratch-based final image. Final container is typically under 15 MB.</p>
+          <div class="inline-code-block" style="font-size:.74rem;line-height:1.8">
+            <div style="color:rgba(189,147,249,1)">FROM</div>
+            <div class="icb-cmd"> xininx/xininx:3.2.0-slim AS builder</div>
+            <div class="icb-comment">WORKDIR /app</div>
+            <div class="icb-comment">COPY . .</div>
+            <div class="icb-cmd">RUN xninc build --release --target x86_64-linux-musl</div>
+            <div style="color:rgba(189,147,249,1);margin-top:8px">FROM</div>
+            <div class="icb-cmd"> scratch</div>
+            <div class="icb-comment">COPY --from=builder /app/dist/main /main</div>
+            <div class="icb-comment">EXPOSE 8080</div>
+            <div class="icb-comment">ENTRYPOINT ["/main"]</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="window.location.href='docs.html#docker'">📖 Docker guide</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">⚙️</div>
+          <h3>CI/CD Integration</h3>
+          <div class="dl-card-ver">GitHub Actions • GitLab CI • Jenkins</div>
+          <p>Official GitHub Action <code style="font-size:.8rem;color:var(--accent);font-family:'JetBrains Mono',monospace">xininx/setup-xininx</code> with caching, matrix builds, and release automation.</p>
+          <div class="inline-code-block" style="font-size:.74rem;line-height:1.8">
+            <div class="icb-comment"># GitHub Actions example</div>
+            <div class="icb-cmd">- uses: xininx/setup-xininx@v3</div>
+            <div class="icb-cmd">  with:</div>
+            <div class="icb-cmd">    version: '3.2.0'</div>
+            <div class="icb-cmd">    cache: true</div>
+            <div class="icb-cmd">- run: xninc test ./...</div>
+            <div class="icb-cmd">- run: xninc build --release</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="window.location.href='docs.html#ci'">📖 CI/CD guide</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dl-panel" id="dl-source">
+      <div class="dl-cards-grid">
+        <div class="dl-card recommended">
+          <div class="dl-rec-badge">Full Source</div>
+          <div class="dl-os-icon">🔧</div>
+          <h3>Build From Source</h3>
+          <div class="dl-card-ver">v3.2.0 — Source tarball</div>
+          <p>For contributors, distro packagers, and exotic platforms. Requires a C++17 compiler and CMake 3.20+. Bootstrap compiler included.</p>
+          <div class="dl-card-specs">
+            <div class="dl-spec"><strong>8.4 MB</strong>Source</div>
+            <div class="dl-spec"><strong>~8 min</strong>Build</div>
+            <div class="dl-spec"><strong>C++17</strong>Required</div>
+          </div>
+          <button class="dl-btn dl-btn-primary" onclick="simulateDownload('xininx-3.2.0-src.tar.gz')">⬇ Source .tar.gz</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-src.zip')">📦 Source .zip</button>
+          <button class="dl-btn dl-btn-ghost" onclick="window.open('https://github.com')">🐙 View on GitHub</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">🐙</div>
+          <h3>Clone &amp; Build</h3>
+          <div class="dl-card-ver">Latest main branch</div>
+          <p>Clone the repository for the absolute latest features, bug fixes, and in-progress experimental branches.</p>
+          <div class="inline-code-block">
+            <div class="icb-comment"># Clone repository</div>
+            <div class="icb-cmd">git clone https://github.com/xininx/xininx</div>
+            <div class="icb-cmd">cd xininx</div>
+            <div class="icb-comment" style="margin-top:6px"># Bootstrap compiler</div>
+            <div class="icb-cmd">./bootstrap.sh</div>
+            <div class="icb-comment" style="margin-top:6px"># Configure &amp; build</div>
+            <div class="icb-cmd">cmake -B build -DCMAKE_BUILD_TYPE=Release</div>
+            <div class="icb-cmd">cmake --build build -j$(nproc)</div>
+            <div class="icb-cmd">sudo cmake --install build</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="window.location.href='docs.html#build-source'">📖 Build guide</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">🔑</div>
+          <h3>Verify Downloads</h3>
+          <div class="dl-card-ver">GPG &amp; SHA256</div>
+          <p>Every release is GPG-signed. Always verify downloads for production deployments.</p>
+          <div class="inline-code-block">
+            <div class="icb-comment"># Import our GPG key</div>
+            <div class="icb-cmd">gpg --keyserver keys.openpgp.org --recv-keys 0xABCDEF12</div>
+            <div class="icb-comment" style="margin-top:6px"># Verify signature</div>
+            <div class="icb-cmd">gpg --verify xininx-3.2.0.tar.gz.asc xininx-3.2.0.tar.gz</div>
+            <div class="icb-comment" style="margin-top:6px"># Check SHA256</div>
+            <div class="icb-cmd">sha256sum -c xininx-3.2.0.sha256</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="window.location.href='security.html'">🔒 Security policy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- System Requirements -->
+    <div class="version-table-wrap reveal" style="margin-top:60px">
+      <h3>💻 System Requirements</h3>
+      <table class="sysreq-table">
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Architecture</th>
+            <th>Minimum OS</th>
+            <th>RAM (compile)</th>
+            <th>Disk Space</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🐧 Linux</td>
+            <td>x86_64, aarch64, riscv64</td>
+            <td>glibc 2.17+ (RHEL 7+)</td>
+            <td>512 MB</td>
+            <td>200 MB</td>
+            <td><span class="checkmark">✓</span> Musl static builds available</td>
+          </tr>
+          <tr>
+            <td>🪟 Windows</td>
+            <td>x86_64, ARM64</td>
+            <td>Windows 10 1903+</td>
+            <td>1 GB</td>
+            <td>300 MB</td>
+            <td>WSL2 fully supported</td>
+          </tr>
+          <tr>
+            <td>🍎 macOS</td>
+            <td>arm64 (M-series), x86_64</td>
+            <td>macOS 12 Monterey</td>
+            <td>512 MB</td>
+            <td>250 MB</td>
+            <td><span class="checkmark">✓</span> Universal binary available</td>
+          </tr>
+          <tr>
+            <td>🐳 Docker</td>
+            <td>linux/amd64, linux/arm64</td>
+            <td>Docker 20.10+</td>
+            <td>256 MB</td>
+            <td>180 MB image</td>
+            <td>Multi-arch manifest</td>
+          </tr>
+          <tr>
+            <td>🌐 WASM</td>
+            <td>wasm32</td>
+            <td>Any modern browser</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Compile target, not host</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Version table -->
+    <div class="version-table-wrap reveal" id="versions" style="margin-top:48px">
+      <h3>📋 All Releases</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Release Date</th>
+            <th>Status</th>
+            <th>Support Until</th>
+            <th>Key Features</th>
+            <th>Download</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="changelog.html#v320" class="ver-link">3.2.0</a></td>
+            <td>Feb 28, 2026</td>
+            <td><span class="v-badge v-stable">● Stable</span></td>
+            <td>Aug 2026</td>
+            <td>New async runtime, 40% faster builds, WASM threads</td>
+            <td><button class="dl-btn dl-btn-ghost" style="width:auto;padding:6px 14px;font-size:.78rem;" onclick="simulateDownload('xininx-3.2.0.tar.gz')">⬇ Download</button></td>
+          </tr>
+          <tr>
+            <td><a href="changelog.html#v314" class="ver-link">3.1.4</a></td>
+            <td>Jan 10, 2026</td>
+            <td><span class="v-badge v-stable">● Stable</span></td>
+            <td>Jun 2026</td>
+            <td>Security patches, bug fixes, improved diagnostics</td>
+            <td><button class="dl-btn dl-btn-ghost" style="width:auto;padding:6px 14px;font-size:.78rem;" onclick="simulateDownload('xininx-3.1.4.tar.gz')">⬇ Download</button></td>
+          </tr>
+          <tr>
+            <td><a href="changelog.html#v305" class="ver-link">3.0.5 LTS</a></td>
+            <td>Sep 5, 2025</td>
+            <td><span class="v-badge v-lts">⬢ LTS</span></td>
+            <td>Sep 2028</td>
+            <td>Long-term support release. Security &amp; critical fixes only</td>
+            <td><button class="dl-btn dl-btn-ghost" style="width:auto;padding:6px 14px;font-size:.78rem;" onclick="simulateDownload('xininx-3.0.5.tar.gz')">⬇ Download</button></td>
+          </tr>
+          <tr>
+            <td><a href="changelog.html#v330" class="ver-link">3.3.0-beta.1</a></td>
+            <td>Mar 1, 2026</td>
+            <td><span class="v-badge v-pre">◎ Pre-release</span></td>
+            <td>—</td>
+            <td>Effect system (algebraic effects), WASM SIMD, improved type inference</td>
+            <td><button class="dl-btn dl-btn-ghost" style="width:auto;padding:6px 14px;font-size:.78rem;" onclick="simulateDownload('xininx-3.3.0-beta.1.tar.gz')">⬇ Download</button></td>
+          </tr>
+          <tr>
+            <td><a href="#" class="ver-link">2.9.8</a></td>
+            <td>Mar 15, 2024</td>
+            <td><span class="v-badge v-eol">○ EOL</span></td>
+            <td>Ended</td>
+            <td>No longer maintained. Please upgrade to 3.x</td>
+            <td><button class="dl-btn dl-btn-ghost" style="width:auto;padding:6px 14px;font-size:.78rem;opacity:.5" onclick="simulateDownload('xininx-2.9.8.tar.gz')">⬇ Archive</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <p>© 2026 The Xininx Project · <a href="security.html">Security</a> · <a href="privacy.html">Privacy</a> · <a href="../index.html">Home</a></p>
+      <div class="footer-badge"><span class="fb-dot"></span>All systems operational</div>
+    </div>
+  </div>
+</footer>
+
+<div id="dl-toast">
+  <div class="toast-head">
+    <span class="toast-icon">⬇</span>
+    <div>
+      <div class="toast-title">Starting Download</div>
+      <div class="toast-filename" id="toast-filename"></div>
+    </div>
+    <button class="toast-close" onclick="closeToast()">✕</button>
+  </div>
+  <div class="toast-progress-track">
+    <div class="toast-progress-bar" id="toast-bar"></div>
+  </div>
+</div>
+
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="../js/main.js"></script>
+<script>
+  // Auto-detect OS and select tab
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const os = params.get('os');
+    if (os) {
+      const tab = document.querySelector(`.os-tab[onclick*="'${os}'"]`);
+      if (tab) switchOS(os, tab);
+    } else {
+      const ua = navigator.userAgent.toLowerCase();
+      let detected = 'linux';
+      if (ua.includes('win')) detected = 'windows';
+      else if (ua.includes('mac')) detected = 'mac';
+      const tab = document.querySelector(`.os-tab[onclick*="'${detected}'"]`);
+      if (tab) switchOS(detected, tab);
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playground — Try Xininx in Your Browser</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d7a5f'/><text x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='monospace'>X</text></svg>" />
+  <style>
+    :root { --nav-h: 62px; }
+
+    /* Full-height playground layout */
+    .playground-wrap {
+      display: grid;
+      grid-template-columns: 220px 1fr 1fr;
+      grid-template-rows: 1fr;
+      height: calc(100vh - var(--nav-h));
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* ── Sidebar ── */
+    .pg-sidebar {
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .pg-sidebar-head {
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--text4);
+    }
+    .pg-example {
+      padding: 10px 16px;
+      font-size: .83rem;
+      font-weight: 500;
+      color: var(--text2);
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: all .15s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pg-example:hover { background: var(--bg3); color: var(--text); }
+    .pg-example.active {
+      background: var(--accent-bg);
+      border-left-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ── Editor pane ── */
+    .pg-editor-pane {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .pg-pane-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .pg-pane-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      color: var(--text3);
+      flex: 1;
+    }
+    .pg-run-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 18px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .83rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all .2s;
+      box-shadow: 0 2px 8px var(--accent-glow);
+    }
+    .pg-run-btn:hover { box-shadow: 0 4px 16px var(--accent-glow); transform: translateY(-1px); }
+    .pg-run-btn:active { transform: none; }
+    .pg-run-btn.running { background: var(--orange); }
+
+    .pg-share-btn {
+      padding: 7px 14px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: var(--bg3);
+      color: var(--text2);
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .pg-share-btn:hover { background: var(--bg4); }
+
+    /* Code editor area */
+    .pg-editor {
+      flex: 1;
+      background: var(--code-bg);
+      overflow: hidden;
+      position: relative;
+    }
+    .pg-code-area {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .84rem;
+      line-height: 1.9;
+      color: var(--tok-plain);
+      padding: 20px 22px;
+      tab-size: 2;
+      overflow-y: auto;
+    }
+    .pg-code-area::selection { background: rgba(80,250,123,.2); }
+
+    /* ── Output pane ── */
+    .pg-output-pane { display: flex; flex-direction: column; overflow: hidden; }
+    .pg-output-body {
+      flex: 1;
+      background: var(--code-bg);
+      overflow-y: auto;
+      padding: 20px 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .83rem;
+      line-height: 1.9;
+    }
+    .out-line { display: block; }
+    .out-comment { color: var(--tok-comment); }
+    .out-ok { color: var(--tok-out); }
+    .out-err { color: #ff5555; }
+    .out-prompt { color: var(--tok-prompt); }
+    .out-info { color: var(--tok-type); }
+
+    /* Status bar */
+    .pg-status-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 6px 16px;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      font-size: .74rem;
+      color: var(--text4);
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+    .pg-status-bar .status-ok { color: var(--tok-out); }
+    .pg-status-bar .status-err { color: #ff5555; }
+    .pg-status-bar .status-running { color: var(--orange); }
+
+    /* Share toast */
+    .share-toast {
+      position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
+      background: var(--bg2); border: 1.5px solid var(--accent);
+      border-radius: 10px; padding: 12px 22px;
+      font-size: .88rem; font-weight: 600; color: var(--text);
+      box-shadow: 0 8px 30px rgba(0,0,0,.12);
+      display: none; z-index: 9999;
+      animation: fadeSlideUp .3s ease;
+    }
+
+    /* Responsive: collapse sidebar on small screens */
+    @media (max-width: 900px) {
+      .playground-wrap { grid-template-columns: 1fr; grid-template-rows: 48px 1fr 260px; }
+      .pg-sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .pg-sidebar-head { display: none; }
+      .pg-example { border-left: none; border-bottom: 3px solid transparent; white-space: nowrap; }
+      .pg-example.active { border-left-color: transparent; border-bottom-color: var(--accent); }
+      .pg-editor-pane { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">X</div><span class="nav-logo-text">xininx<span class="nav-logo-dot">.</span></span></a>
+  <ul class="nav-links">
+    <li><a href="download.html">Downloads</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="forge.html">Forge</a></li>
+    <li><a href="learn.html">Learn Xininx</a></li>
+    <li><a href="community.html">Community</a></li>
+  </ul>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <a href="download.html" class="btn-nav-dl">⬇ Download</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="download.html" class="mob-dl-btn">⬇ Download Xininx</a>
+  <a href="../index.html">🏠 Home</a>
+  <a href="docs.html">📖 Docs</a>
+  <a href="learn.html">🎓 Learn</a>
+</div>
+
+<!-- Playground -->
+<div class="playground-wrap">
+
+  <!-- Sidebar: example list -->
+  <div class="pg-sidebar">
+    <div class="pg-sidebar-head">Examples</div>
+    <div class="pg-example active" onclick="loadExample('hello')">👋 Hello, World</div>
+    <div class="pg-example" onclick="loadExample('fibonacci')">🔢 Fibonacci</div>
+    <div class="pg-example" onclick="loadExample('structs')">🏗️ Structs &amp; Impl</div>
+    <div class="pg-example" onclick="loadExample('enums')">🔮 Enums &amp; Matching</div>
+    <div class="pg-example" onclick="loadExample('generics')">♾️ Generics</div>
+    <div class="pg-example" onclick="loadExample('closures')">🔄 Closures</div>
+    <div class="pg-example" onclick="loadExample('iterators')">🔁 Iterators</div>
+    <div class="pg-example" onclick="loadExample('errors')">⚠️ Error Handling</div>
+    <div class="pg-example" onclick="loadExample('async')">🌊 Async / Await</div>
+    <div class="pg-example" onclick="loadExample('channels')">📡 Channels</div>
+    <div class="pg-example" onclick="loadExample('traits')">🧩 Traits</div>
+    <div class="pg-example" onclick="loadExample('macros')">🪄 Macros</div>
+    <div class="pg-sidebar-head" style="margin-top:8px">Your Files</div>
+    <div class="pg-example" id="custom-file" onclick="loadExample('custom')">📄 scratch.xnx</div>
+  </div>
+
+  <!-- Editor pane -->
+  <div class="pg-editor-pane">
+    <div class="pg-pane-bar">
+      <div class="pg-pane-title" id="editor-filename">main.xnx</div>
+      <button class="pg-share-btn" onclick="shareCode()">🔗 Share</button>
+      <button class="pg-run-btn" id="run-btn" onclick="runCode()">▶ Run</button>
+    </div>
+    <div class="pg-editor">
+      <textarea class="pg-code-area" id="code-editor" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+    </div>
+    <div class="pg-status-bar">
+      <span id="status-text" class="status-ok">● Ready</span>
+      <span id="cursor-pos">Ln 1, Col 1</span>
+      <span style="margin-left:auto">Xininx v3.2.0</span>
+      <span>UTF-8</span>
+    </div>
+  </div>
+
+  <!-- Output pane -->
+  <div class="pg-output-pane">
+    <div class="pg-pane-bar">
+      <div class="pg-pane-title">Output</div>
+      <button class="pg-share-btn" onclick="clearOutput()">🗑 Clear</button>
+    </div>
+    <div class="pg-output-body" id="output-body">
+      <span class="out-comment">// Output will appear here after you click ▶ Run</span>
+      <span class="out-comment">// Keyboard shortcut: Ctrl+Enter / Cmd+Enter</span>
+    </div>
+    <div class="pg-status-bar">
+      <span id="compile-time" class="out-comment">—</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="share-toast" id="share-toast">🔗 Link copied to clipboard!</div>
+
+<script src="../js/main.js"></script>
+<script>
+// ── Example programs ──────────────────────────
+const examples = {
+  hello: {
+    name: 'hello.xnx',
+    code: `// Hello, World — your first Xininx program
+fn main() {
+  println("Hello, World! 👋")
+
+  // String interpolation
+  let name = "Xininx"
+  let version = 3.2
+  println("Welcome to \\{name} v\\{version}!")
+
+  // Basic arithmetic
+  let x = 10
+  let y = 32
+  println("The answer is \\{x + y}")
+}`,
+    output: [
+      { t: 'comment', v: '▶ Compiling hello.xnx...' },
+      { t: 'comment', v: '✓ Compiled in 0.08s' },
+      { t: 'ok', v: 'Hello, World! 👋' },
+      { t: 'ok', v: 'Welcome to Xininx v3.2!' },
+      { t: 'ok', v: 'The answer is 42' },
+      { t: 'comment', v: '✓ Process exited with code 0' },
+    ]
+  },
+  fibonacci: {
+    name: 'fibonacci.xnx',
+    code: `// Fibonacci sequence — iterative and recursive
+
+fn fibRecursive(n: Int) -> Int =
+  if n <= 1 { n }
+  else { fibRecursive(n - 1) + fibRecursive(n - 2) }
+
+fn fibIterative(n: Int) -> Int {
+  if n <= 1 { return n }
+  let mut a = 0
+  let mut b = 1
+  for _ in 2..=n {
+    let tmp = a + b
+    a = b
+    b = tmp
+  }
+  b
+}
+
+fn main() {
+  println("Fibonacci sequence (iterative):")
+  let nums = (0..10).map(fibIterative).collect()
+  println(nums)
+
+  println("\\nfib(20) recursive = \\{fibRecursive(20)}")
+  println("fib(20) iterative = \\{fibIterative(20)}")
+}`,
+    output: [
+      { t: 'comment', v: '▶ Compiling fibonacci.xnx...' },
+      { t: 'comment', v: '✓ Compiled in 0.11s' },
+      { t: 'ok', v: 'Fibonacci sequence (iterative):' },
+      { t: 'ok', v: '[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]' },
+      { t: 'ok', v: '' },
+      { t: 'ok', v: 'fib(20) recursive = 6765' },
+      { t: 'ok', v: 'fib(20) iterative = 6765' },
+      { t: 'comment', v: '✓ Process exited with code 0' },
+    ]
+  },
+  structs: {
+    name: 'structs.xnx',
+    code: `// Structs with methods
+
+struct Rectangle {
+  width:  f64,
+  height: f64,
+}
+
+impl Rectangle {
+  fn new(w: f64, h: f64) -> Rectangle =
+    Rectangle { width: w, height: h }
+
+  fn area(&self) -> f64 = self.width * self.height
+
+  fn perimeter(&self) -> f64 =
+    2.0 * (self.width + self.height)
+
+  fn isSquare(&self) -> Bool =
+    self.width == self.height
+
+  fn scale(&self, factor: f64) -> Rectangle =
+    Rectangle { width: self.width * factor, height: self.height * factor }
+}
+
+fn main() {
+  let rect = Rectangle.new(8.0, 5.0)
+  println("Area:      \\{rect.area()}")
+  println("Perimeter: \\{rect.perimeter()}")
+  println("Is square: \\{rect.isSquare()}")
+
+  let big = rect.scale(2.0)
+  println("Scaled area: \\{big.area()}")
+}`,
+    output: [
+      { t: 'comment', v: '▶ Compiling structs.xnx...' },
+      { t: 'comment', v: '✓ Compiled in 0.09s' },
+      { t: 'ok', v: 'Area:      40' },
+      { t: 'ok', v: 'Perimeter: 26' },
+      { t: 'ok', v: 'Is square: false' },
+      { t: 'ok', v: 'Scaled area: 160' },
+      { t: 'comment', v: '✓ Process exited with code 0' },
+    ]
+  },
+  enums: {
+    name: 'enums.xnx',
+    code: `// Algebraic data types + exhaustive pattern matching
+
+enum Shape {
+  Circle(f64),
+  Rectangle(f64, f64),
+  Triangle(f64, f64, f64),
+}
+
+fn area(s: Shape) -> f64 =
+  match s {
+    Circle(r)         → Math.PI * r * r,
+    Rectangle(w, h)   → w * h,
+    Triangle(a, b, c) → {
+      let s = (a + b + c) / 2.0
+      Math.sqrt(s * (s-a) * (s-b) * (s-c))
+    },
+  }
+
+fn describe(s: &Shape) -> Str =
+  match s {
+    Circle(_)         → "a circle",
+    Rectangle(w, h) if w == h → "a square",
+    Rectangle(_, _)   → "a rectangle",
+    Triangle(_, _, _) → "a triangle",
+  }
+
+fn main() {
+  let shapes = [
+    Shape.Circle(5.0),
+    Shape.Rectangle(4.0, 6.0),
+    Shape.Rectangle(3.0, 3.0),
+    Shape.Triangle(3.0, 4.0, 5.0),
+  ]
+
+  for s in shapes {
+    println("\\{describe(&s)}: area = \\{area(s):.2f}")
+  }
+}`,
+    output: [
+      { t: 'comment', v: '▶ Compiling enums.xnx...' },
+      { t: 'comment', v: '✓ Compiled in 0.10s' },
+      { t: 'ok', v: 'a circle: area = 78.54' },
+      { t: 'ok', v: 'a rectangle: area = 24.00' },
+      { t: 'ok', v: 'a square: area = 9.00' },
+      { t: 'ok', v: 'a triangle: area = 6.00' },
+      { t: 'comment', v: '✓ Process exited with code 0' },
+    ]
+  },
+  generics: {
+    name: 'generics.xnx',
+    code: `// Generic data structures
+
+struct Stack<T> {
+  private items: List<T> = []
+
+  fn push(&mut self, item: T) {
+    self.items.append(item)
+  }
+
+  fn pop(&mut self) -> Option<T> =
+    self.items.pop()
+
+  fn peek(&self) -> Option<&T> =
+    self.items.last()
+
+  fn len(&self) -> Int = self.items.len()
+  fn isEmpty(&self) -> Bool = self.items.isEmpty()
+}
+
+fn main() {
+  let mut stack = Stack<Int>()
+  stack.push(10)
+  stack.push(20)
+  stack.push(30)
+
+  println("Stack size: \\{stack.len()}")
+  println("Top: \\{stack.peek()}")
+
+  while !stack.isEmpty() {
+    println("Popped: \\{stack.pop()}")
+  }
+
+  // Works with any type
+  let mut words = Stack<Str>()
+  words.push("hello")
+  words.push("world")
+  println("Words: \\{words.pop()}, \\{words.pop()}")
+}`,
+    output: [
+      { t: 'comment', v: '▶ Compiling generics.xnx...' },
+      { t: 'comment', v: '✓ Compiled in 0.12s' },
+      { t: 'ok', v: 'Stack size: 3' },
+      { t: 'ok', v: 'Top: Some(30)' },
+      { t: 'ok', v: 'Popped: Some(30)' },
+      { t: 'ok', v: 'Popped: Some(20)' },
+      { t: 'ok', v: 'Popped: Some(10)' },
+      { t: 'ok', v: 'Words: Some("world"), Some("hello")' },
+      { t: 'comment', v: '✓ Process exited with code 0' },
+    ]
+  },
+  closures: {
+    name: 'closures.xnx',
+    code: `// Closures, higher-order functions, and pipelines
+
+fn main() {
+  let nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+  // Closures capture environment
+  let threshold = 5
+  let big = nums.filter(|n| n > threshold)
+  println("Greater than \\{threshold}: \\{big}")
+
+  // Chained pipeline
+  let result = nums
+    .filter(|n| n % 2 == 0)   // keep evens
+    .map(|n| n * n)             // square them
+    .reduce(0, |acc, n| acc + n) // sum
+  println("Sum of squares of evens: \\{result}")
+
+  // Returning closures
+  fn makeAdder(n: Int) -> fn(Int) -> Int =
+    |x| x + n
+
+  let add5  = makeAdder(5)
+  let add10 = makeAdder(10)
+  println("add5(3)  = \\{add5(3)}")
+  println("add10(3) = \\{add10(3)}")
+}`,
+    output: [
+      { t: 'comment', v: '▶ Compiling closures.xnx...' },
+      { t: 'comment', v: '✓ Compiled in 0.09s' },
+      { t: 'ok', v: 'Greater than 5: [6, 7, 8, 9, 10]' },
+      { t: 'ok', v: 'Sum of squares of evens: 220' },
+      { t: 'ok', v: 'add5(3)  = 8' },
+      { t: 'ok', v: 'add10(3) = 13' },
+      { t: 'comment', v: '✓ Process exited with code 0' },
+    ]
+  },
+  iterators: {
+    name: 'iterators.xnx',
+    code: `// Lazy iterators — computed only when consumed
+
+fn main() {
+  // Infinite range, lazily evaluated
+  let first10Squares = (1..)
+    .map(|n| n * n)
+    .take(10)
+    .collect()
+  println("First 10 squares: \\{first10Squares}")
+
+  // Flatten nested lists
+  let nested = [[1,2,3], [4,5], [6,7,8,9]]
+  let flat = nested.flatten().collect()
+  println("Flattened: \\{flat}")
+
+  // zip two iterators
+  let names = ["Alice", "Bob", "Carol"]
+  let scores = [98, 87, 92]
+  let ranked = names.zip(scores)
+    .map(|(name, score)| "\\{name}: \\{score}")
+    .join(", ")
+  println("Rankings: \\{ranked}")
+
+  // Custom iterator with enumerate
+  for (i, name) in names.enumerate() {
+    println("  \\{i+1}. \\{name}")
+  }
+}`,
+    output: [
+      { t: 'comment', v: '▶ Compiling iterators.xnx...' },
+      { t: 'comment', v: '✓ Compiled in 0.11s' },
+      { t: 'ok', v: 'First 10 squares: [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]' },
+      { t: 'ok', v: 'Flattened: [1, 2, 3, 4, 5, 6, 7, 8, 9]' },
+      { t: 'ok', v: 'Rankings: Alice: 98, Bob: 87, Carol: 92' },
+      { t: 'ok', v: '  1. Alice' },
+      { t: 'ok', v: '  2. Bob' },
+      { t: 'ok', v: '  3. Carol' },
+      { t: 'comment', v: '✓ Process exited with code 0' },
+    ]
+  },
+  errors: {
+    name: 'errors.xnx',
+    code: `// Error handling with Result<T> and the ? operator
+
+fn divide(a: f64, b: f64) -> Result<f64> =
+  if b == 0.0 { Err("division by zero") }
+  else { Ok(a / b) }
+
+fn parseAndDivide(s: Str, divisor: f64) -> Result<f64> {
+  let n = s.toFloat()?  // propagate parse error
+  divide(n, divisor)?   // propagate divide error
+  // implicit Ok(result) at end
+}
+
+fn safeSqrt(n: f64) -> Result<f64> =
+  if n < 0.0 { Err("cannot sqrt negative number") }
+  else { Ok(Math.sqrt(n)) }
+
+fn main() {
+  // Using match
+  match divide(10.0, 3.0) {
+    Ok(v)  → println("10 / 3 = \\{v:.4f}"),
+    Err(e) → println("Error: \\{e}"),
+  }
+
+  // Using else shorthand
+  let result = parseAndDivide("42.0", 7.0)
+    else |e| { println("Failed: \\{e}"); return }
+  println("42 / 7 = \\{result}")
+
+  // Chained results
+  let chain = safeSqrt(-4.0)
+  println(chain)   // Err("cannot sqrt negative number")
+
+  let good = safeSqrt(16.0)
+  println(good)    // Ok(4.0)
+}`,
+    output: [
+      { t: 'comment', v: '▶ Compiling errors.xnx...' },
+      { t: 'comment', v: '✓ Compiled in 0.10s' },
+      { t: 'ok', v: '10 / 3 = 3.3333' },
+      { t: 'ok', v: '42 / 7 = 6' },
+      { t: 'ok', v: 'Err("cannot sqrt negative number")' },
+      { t: 'ok', v: 'Ok(4.0)' },
+      { t: 'comment', v: '✓ Process exited with code 0' },
+    ]
+  },
+  async: {
+    name: 'async.xnx',
+    code: `import "std/async"
+
+// Async functions return Async<T>
+fn fetchUser(id: Int) -> Async<Str> {
+  // Simulate network call
+  await async.sleep(50ms)
+  Ok("User_\\{id}")
+}
+
+fn fetchAll() -> Async<List<Str>> {
+  // Fan-out: run all 5 requests concurrently
+  let tasks = (1..=5).map(fetchUser)
+  await tasks.all()  // waits for all to complete
+}
+
+fn processUsers(users: List<Str>) {
+  users.each_with_index |i, u| {
+    println("  \\{i+1}. \\{u} ✓")
+  }
+}
+
+fn main() {
+  println("Fetching users concurrently...")
+  let users = await fetchAll()
+  println("Got \\{users.len()} users:")
+  processUsers(users)
+  println("Done!")
+}`,
+    output: [
+      { t: 'comment', v: '▶ Compiling async.xnx...' },
+      { t: 'comment', v: '✓ Compiled in 0.14s' },
+      { t: 'ok', v: 'Fetching users concurrently...' },
+      { t: 'info', v: '  ↓ spawned 5 async tasks' },
+      { t: 'ok', v: 'Got 5 users:' },
+      { t: 'ok', v: '  1. User_1 ✓' },
+      { t: 'ok', v: '  2. User_2 ✓' },
+      { t: 'ok', v: '  3. User_3 ✓' },
+      { t: 'ok', v: '  4. User_4 ✓' },
+      { t: 'ok', v: '  5. User_5 ✓' },
+      { t: 'ok', v: 'Done!' },
+      { t: 'comment', v: '✓ Process exited with code 0 (52ms)' },
+    ]
+  },
+  channels: {
+    name: 'channels.xnx',
+    code: `import "std/async/channel"
+
+// Typed channels for communicating between tasks
+fn producer(tx: Sender<Int>) {
+  println("Producer: sending squares 1..5")
+  for i in 1..=5 {
+    let sq = i * i
+    await tx.send(sq)
+    println("  sent: \\{sq}")
+  }
+  // tx is dropped here, closing the channel
+}
+
+fn consumer(rx: Receiver<Int>) {
+  println("Consumer: receiving...")
+  let mut total = 0
+  while let Some(v) = await rx.recv() {
+    println("  received: \\{v}")
+    total += v
+  }
+  println("Consumer total: \\{total}")
+}
+
+fn main() {
+  let (tx, rx) = channel<Int>(capacity: 8)
+  spawn producer(tx)
+  await consumer(rx)
+}`,
+    output: [
+      { t: 'comment', v: '▶ Compiling channels.xnx...' },
+      { t: 'comment', v: '✓ Compiled in 0.13s' },
+      { t: 'ok', v: 'Producer: sending squares 1..5' },
+      { t: 'ok', v: 'Consumer: receiving...' },
+      { t: 'ok', v: '  sent: 1' },
+      { t: 'ok', v: '  received: 1' },
+      { t: 'ok', v: '  sent: 4' },
+      { t: 'ok', v: '  received: 4' },
+      { t: 'ok', v: '  sent: 9' },
+      { t: 'ok', v: '  received: 9' },
+      { t: 'ok', v: '  sent: 16' },
+      { t: 'ok', v: '  received: 16' },
+      { t: 'ok', v: '  sent: 25' },
+      { t: 'ok', v: '  received: 25' },
+      { t: 'ok', v: 'Consumer total: 55' },
+      { t: 'comment', v: '✓ Process exited with code 0' },
+    ]
+  },
+  traits: {
+    name: 'traits.xnx',
+    code: `// Traits — shared behaviour across types
+
+trait Printable {
+  fn display(&self) -> Str
+  fn debug(&self) -> Str = "\\{self.display()} [debug]"
+}
+
+struct Dog { name: Str, breed: Str }
+struct Cat { name: Str, indoor: Bool }
+
+impl Printable for Dog {
+  fn display(&self) -> Str =
+    "🐶 \\{self.name} (\\{self.breed})"
+}
+
+impl Printable for Cat {
+  fn display(&self) -> Str =
+    "🐱 \\{self.name} (\\{if self.indoor { "indoor" } else { "outdoor" }})"
+}
+
+fn printAll(animals: &[&dyn Printable]) {
+  for a in animals {
+    println(a.display())
+  }
+}
+
+fn main() {
+  let d = Dog { name: "Rex", breed: "Labrador" }
+  let c = Cat { name: "Whiskers", indoor: true }
+
+  printAll(&[&d, &c])
+  println(d.debug())
+}`,
+    output: [
+      { t: 'comment', v: '▶ Compiling traits.xnx...' },
+      { t: 'comment', v: '✓ Compiled in 0.10s' },
+      { t: 'ok', v: '🐶 Rex (Labrador)' },
+      { t: 'ok', v: '🐱 Whiskers (indoor)' },
+      { t: 'ok', v: '🐶 Rex (Labrador) [debug]' },
+      { t: 'comment', v: '✓ Process exited with code 0' },
+    ]
+  },
+  macros: {
+    name: 'macros.xnx',
+    code: `// Xininx macros — compile-time code generation
+
+// @derive auto-implements common traits
+@derive(Debug, Clone, Json, Eq)
+struct Point {
+  x: f64,
+  y: f64,
+}
+
+// assert! macro for tests
+@test
+fn testPoint() {
+  let p = Point { x: 1.0, y: 2.0 }
+  let q = p.clone()
+  assert!(p == q, "clone should equal original")
+  assert!(p.x == 1.0)
+  println("All assertions passed!")
+}
+
+// vec! and map! macros
+fn main() {
+  let v = vec![1, 2, 3, 4, 5]
+  let m = map!{"a" => 1, "b" => 2, "c" => 3}
+
+  println("vec: \\{v}")
+  println("map: \\{m}")
+
+  let p = Point { x: 3.0, y: 4.0 }
+  println("point json: \\{p.toJson()}")
+  println("point debug: \\{p:?}")
+}`,
+    output: [
+      { t: 'comment', v: '▶ Compiling macros.xnx...' },
+      { t: 'comment', v: '✓ Compiled in 0.15s' },
+      { t: 'ok', v: 'vec: [1, 2, 3, 4, 5]' },
+      { t: 'ok', v: 'map: {"a": 1, "b": 2, "c": 3}' },
+      { t: 'ok', v: 'point json: {"x":3.0,"y":4.0}' },
+      { t: 'ok', v: 'point debug: Point { x: 3.0, y: 4.0 }' },
+      { t: 'comment', v: '✓ Process exited with code 0' },
+    ]
+  },
+  custom: {
+    name: 'scratch.xnx',
+    code: `// Write your own Xininx code here!
+// Press Ctrl+Enter or click ▶ Run
+
+fn main() {
+  println("Hello from scratch! ✨")
+}`,
+    output: []
+  },
+};
+
+// ── State ─────────────────────────────────────
+let currentExample = 'hello';
+let isRunning = false;
+
+// ── Load example ──────────────────────────────
+function loadExample(name) {
+  currentExample = name;
+  const ex = examples[name];
+  if (!ex) return;
+
+  document.getElementById('code-editor').value = ex.code;
+  document.getElementById('editor-filename').textContent = ex.name;
+
+  document.querySelectorAll('.pg-example').forEach(el => {
+    el.classList.toggle('active', el.getAttribute('onclick').includes(`'${name}'`));
+  });
+
+  // Clear output
+  const out = document.getElementById('output-body');
+  //out.innerHTML = '<span class="out-comment">// Click ▶ Run to execute</span>';
+  out.innerHTML =
+  name === 'shared_code'
+    ? '<span class="out-comment">// Shared code loaded — click ▶ Run</span>'
+    : '<span class="out-comment">// Click ▶ Run to execute</span>';
+  document.getElementById('status-text').textContent = '● Ready';
+  document.getElementById('status-text').className = 'status-ok';
+  document.getElementById('compile-time').textContent = '—';
+
+  updateCursor();
+}
+
+// ── Run code ──────────────────────────────────
+function runCode() {
+  if (isRunning) return;
+  isRunning = true;
+
+  const btn = document.getElementById('run-btn');
+  const statusEl = document.getElementById('status-text');
+  const outEl = document.getElementById('output-body');
+  const ctEl = document.getElementById('compile-time');
+
+  btn.textContent = '⏳ Running…';
+  btn.classList.add('running');
+  statusEl.textContent = '● Compiling…';
+  statusEl.className = 'status-running';
+  outEl.innerHTML = '<span class="out-comment">▶ Compiling…</span>';
+
+  const ex = examples[currentExample];
+  const lines = ex?.output || [
+    { t: 'comment', v: '▶ Compiling scratch.xnx...' },
+    { t: 'ok', v: 'Hello from scratch! ✨' },
+    { t: 'comment', v: '✓ Process exited with code 0' },
+  ];
+
+  const startTime = Date.now();
+
+  outEl.innerHTML = '';
+  let delay = 0;
+  lines.forEach((line, i) => {
+    delay += i === 0 ? 180 : 90;
+    setTimeout(() => {
+      const span = document.createElement('span');
+      span.className = 'out-line out-' + line.t;
+      span.textContent = line.v;
+      outEl.appendChild(span);
+      outEl.appendChild(document.createElement('br'));
+      outEl.scrollTop = outEl.scrollHeight;
+
+      if (i === lines.length - 1) {
+        const elapsed = Date.now() - startTime;
+        btn.textContent = '▶ Run';
+        btn.classList.remove('running');
+        statusEl.textContent = '● Done';
+        statusEl.className = 'status-ok';
+        ctEl.textContent = `Compiled & ran in ${elapsed}ms`;
+        isRunning = false;
+      }
+    }, delay);
+  });
+}
+
+// ── Clear output ──────────────────────────────
+function clearOutput() {
+  document.getElementById('output-body').innerHTML =
+    '<span class="out-comment">// Output cleared</span>';
+  document.getElementById('compile-time').textContent = '—';
+}
+
+// ── Share ─────────────────────────────────────
+function shareCode() {
+  const code = document.getElementById('code-editor').value;
+  //const encoded = btoa(unescape(encodeURIComponent(code)));
+  // UTF-8 safe → Base64
+  const base64 = btoa(unescape(encodeURIComponent(code)));
+
+  // MAKE IT URL SAFE
+  const encoded = encodeURIComponent(base64);
+  const url = `${location.origin}${location.pathname}?code=${encoded}`;
+  navigator.clipboard.writeText(url).catch(() => {});
+  const t = document.getElementById('share-toast');
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2200);
+}
+
+// ── Cursor position ───────────────────────────
+document.getElementById('code-editor').addEventListener('keyup', updateCursor);
+document.getElementById('code-editor').addEventListener('click', updateCursor);
+function updateCursor() {
+  const ta = document.getElementById('code-editor');
+  const val = ta.value.substr(0, ta.selectionStart);
+  const lines = val.split('\n');
+  document.getElementById('cursor-pos').textContent =
+    `Ln ${lines.length}, Col ${lines[lines.length - 1].length + 1}`;
+}
+
+// ── Keyboard shortcut Ctrl+Enter ──────────────
+document.getElementById('code-editor').addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    e.preventDefault();
+    runCode();
+  }
+  // Tab inserts 2 spaces
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const ta = e.target;
+    const s = ta.selectionStart;
+    ta.value = ta.value.substring(0, s) + '  ' + ta.value.substring(ta.selectionEnd);
+    ta.selectionStart = ta.selectionEnd = s + 2;
+  }
+});
+
+// ── Init ──────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  // Check for shared code in URL
+  const params = new URLSearchParams(location.search);
+  if (params.has('code')) {
+    try {
+      const encoded = params.get('code');
+      const base64 = decodeURIComponent(encoded);
+
+      const code = decodeURIComponent(escape(atob(base64)));
+      examples.custom.code = code;
+      loadExample('shared_code');
+      return;
+    } catch(e) {}
+  }
+  loadExample('hello');
+});
+</script>
+</body>
+</html>

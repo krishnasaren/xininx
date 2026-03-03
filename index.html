@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Xininx — A blazing-fast, memory-safe programming language built for modern developers. Download free, open source." />
+  <title>Xininx — The Language of Tomorrow</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <!-- Favicon inline SVG as data URI -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d7a5f'/><text x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='monospace'>X</text></svg>" />
+</head>
+<body>
+
+<!-- ╔══ ANNOUNCE BAR ══╗ -->
+<div id="announce-bar">
+  🎉 <strong>Xininx 3.2.0</strong> is here — new async runtime, 40% faster compile times, WASM threads.
+  <a href="pages/download.html" class="ann-link">Download now →</a>
+  &nbsp;&nbsp;
+  <a href="pages/changelog.html" class="ann-link">View changelog →</a>
+  <button class="ann-close" onclick="closeAnnounce()" aria-label="Close">✕</button>
+</div>
+
+<!-- ╔══ NAVBAR ══╗ -->
+<nav id="navbar">
+
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">X</div>
+    <span class="nav-logo-text">xininx<span class="nav-logo-dot">.</span></span>
+  </a>
+
+  <ul class="nav-links">
+
+    <!-- Downloads -->
+    <li>
+      <a href="pages/download.html">Downloads <span class="nav-arrow">▾</span></a>
+      <div class="nav-dropdown wide">
+        <a href="pages/download.html?os=windows">
+          <div class="dd-icon" style="background:rgba(0,120,212,.1)">🪟</div>
+          <div class="dd-text">Windows <span>Installer &amp; portable builds</span></div>
+        </a>
+        <a href="pages/download.html?os=mac">
+          <div class="dd-icon" style="background:rgba(0,0,0,.06)">🍎</div>
+          <div class="dd-text">macOS <span>Apple Silicon &amp; Intel</span></div>
+        </a>
+        <a href="pages/download.html?os=linux">
+          <div class="dd-icon" style="background:rgba(249,115,22,.08)">🐧</div>
+          <div class="dd-text">Linux <span>apt, dnf, pacman &amp; tarball</span></div>
+        </a>
+        <a href="pages/download.html?os=docker">
+          <div class="dd-icon" style="background:rgba(29,111,216,.08)">🐳</div>
+          <div class="dd-text">Docker <span>Official multi-arch image</span></div>
+        </a>
+        <div class="dd-sep dd-full"></div>
+        <a href="pages/download.html#versions" class="dd-full">
+          <div class="dd-icon" style="background:var(--bg3)">📋</div>
+          <div class="dd-text">All Versions &amp; Release Notes <span>Stable, LTS, pre-release &amp; EOL</span></div>
+        </a>
+      </div>
+    </li>
+
+    <!-- Docs -->
+    <li>
+      <a href="pages/docs.html">Docs <span class="nav-arrow">▾</span></a>
+      <div class="nav-dropdown">
+        <a href="pages/docs.html">
+          <div class="dd-icon" style="background:var(--accent-bg)">📖</div>
+          <div class="dd-text">Language Reference <span>Complete syntax &amp; semantics</span></div>
+        </a>
+        <a href="pages/docs.html#compiler">
+          <div class="dd-icon" style="background:var(--blue-bg)">⚙️</div>
+          <div class="dd-text">Compiler (xninc) <span>CLI flags, targets, options</span></div>
+        </a>
+        <a href="pages/docs.html#stdlib">
+          <div class="dd-icon" style="background:var(--purple-bg)">🔌</div>
+          <div class="dd-text">Standard Library <span>Built-in modules &amp; APIs</span></div>
+        </a>
+        <a href="pages/docs.html#ffi">
+          <div class="dd-icon" style="background:var(--orange-bg)">🔗</div>
+          <div class="dd-text">FFI / Interop <span>C, Python, Rust integration</span></div>
+        </a>
+        <div class="dd-sep"></div>
+        <a href="pages/changelog.html">
+          <div class="dd-icon" style="background:var(--bg3)">📝</div>
+          <div class="dd-text">Changelog <span>What changed in each release</span></div>
+        </a>
+      </div>
+    </li>
+
+    <!-- Forge -->
+    <li>
+      <a href="pages/forge.html">Forge <span class="nav-arrow">▾</span></a>
+      <div class="nav-dropdown">
+        <a href="pages/forge.html">
+          <div class="dd-icon" style="background:var(--orange-bg)">🔨</div>
+          <div class="dd-text">Forge Overview <span>Package manager for Xininx</span></div>
+        </a>
+        <a href="pages/forge.html#registry">
+          <div class="dd-icon" style="background:var(--accent-bg)">📦</div>
+          <div class="dd-text">Package Registry <span>Browse 12,000+ packages</span></div>
+        </a>
+        <a href="pages/forge.html#publish">
+          <div class="dd-icon" style="background:var(--blue-bg)">🚀</div>
+          <div class="dd-text">Publish a Package <span>Share your work</span></div>
+        </a>
+        <a href="pages/forge.html#cli">
+          <div class="dd-icon" style="background:var(--purple-bg)">⚡</div>
+          <div class="dd-text">Forge CLI Reference <span>All commands explained</span></div>
+        </a>
+      </div>
+    </li>
+
+    <!-- Learn -->
+    <li>
+      <a href="pages/learn.html">Learn Xininx <span class="nav-arrow">▾</span></a>
+      <div class="nav-dropdown">
+        <a href="pages/learn.html#start">
+          <div class="dd-icon" style="background:var(--accent-bg)">🌱</div>
+          <div class="dd-text">Getting Started <span>Your first Xininx program</span></div>
+        </a>
+        <a href="pages/learn.html#tour">
+          <div class="dd-icon" style="background:var(--blue-bg)">🗺️</div>
+          <div class="dd-text">Language Tour <span>Interactive overview</span></div>
+        </a>
+        <a href="pages/playground.html">
+          <div class="dd-icon" style="background:var(--purple-bg)">🧪</div>
+          <div class="dd-text">Online Playground <span>Try Xininx in your browser</span></div>
+        </a>
+        <a href="pages/learn.html#cookbook">
+          <div class="dd-icon" style="background:var(--orange-bg)">📗</div>
+          <div class="dd-text">Cookbook <span>Common patterns &amp; recipes</span></div>
+        </a>
+        <div class="dd-sep"></div>
+        <a href="pages/learn.html#videos">
+          <div class="dd-icon" style="background:var(--red-bg)">📹</div>
+          <div class="dd-text">Video Tutorials <span>Community-produced series</span></div>
+        </a>
+      </div>
+    </li>
+
+    <!-- Community -->
+    <li>
+      <a href="pages/community.html">Community <span class="nav-arrow">▾</span></a>
+      <div class="nav-dropdown">
+        <a href="pages/community.html#forum">
+          <div class="dd-icon" style="background:var(--blue-bg)">💬</div>
+          <div class="dd-text">Forum <span>200K+ members</span></div>
+        </a>
+        <a href="pages/community.html#discord">
+          <div class="dd-icon" style="background:var(--purple-bg)">🎮</div>
+          <div class="dd-text">Discord <span>Real-time chat</span></div>
+        </a>
+        <a href="pages/community.html#github">
+          <div class="dd-icon" style="background:var(--bg3)">🐙</div>
+          <div class="dd-text">GitHub <span>Open source on GitHub</span></div>
+        </a>
+        <a href="pages/blog.html">
+          <div class="dd-icon" style="background:var(--accent-bg)">📰</div>
+          <div class="dd-text">Blog <span>News, releases, tutorials</span></div>
+        </a>
+        <div class="dd-sep"></div>
+        <a href="pages/community.html#roadmap">
+          <div class="dd-icon" style="background:var(--orange-bg)">🗺️</div>
+          <div class="dd-text">Roadmap <span>What's coming next</span></div>
+        </a>
+      </div>
+    </li>
+
+    <!-- More -->
+    <li>
+      <a href="#">More <span class="nav-arrow">▾</span></a>
+      <div class="nav-dropdown">
+        <a href="pages/showcase.html">
+          <div class="dd-icon" style="background:var(--blue-bg)">✨</div>
+          <div class="dd-text">Showcase <span>Projects built with Xininx</span></div>
+        </a>
+        <a href="pages/benchmarks.html">
+          <div class="dd-icon" style="background:var(--accent-bg)">📊</div>
+          <div class="dd-text">Benchmarks <span>Performance vs other languages</span></div>
+        </a>
+        <a href="pages/extensions.html">
+          <div class="dd-icon" style="background:var(--purple-bg)">🛠️</div>
+          <div class="dd-text">IDE Extensions <span>VS Code, JetBrains, Neovim</span></div>
+        </a>
+        <a href="pages/security.html">
+          <div class="dd-icon" style="background:var(--red-bg)">🔒</div>
+          <div class="dd-text">Security <span>Vulnerability reporting</span></div>
+        </a>
+        <div class="dd-sep"></div>
+        <a href="pages/jobs.html">
+          <div class="dd-icon" style="background:var(--orange-bg)">💼</div>
+          <div class="dd-text">Jobs Board <span>Xininx career opportunities</span></div>
+        </a>
+      </div>
+    </li>
+
+  </ul>
+
+  <div class="nav-spacer"></div>
+
+  <div class="nav-right">
+    <button class="nav-search-btn" onclick="openSearch()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Quick search...
+      <span class="nav-search-kbd">Ctrl K</span>
+    </button>
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+    <a href="pages/download.html" class="btn-nav-dl">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download
+    </a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ╔══ MOBILE DRAWER ══╗ -->
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="pages/download.html" class="mob-dl-btn">⬇ Download Xininx 3.2.0</a>
+  <span class="mob-section">Downloads</span>
+  <a href="pages/download.html?os=windows">🪟 Windows</a>
+  <a href="pages/download.html?os=mac">🍎 macOS</a>
+  <a href="pages/download.html?os=linux">🐧 Linux</a>
+  <a href="pages/download.html?os=docker">🐳 Docker</a>
+  <a href="pages/download.html#versions">📋 All Versions</a>
+  <span class="mob-section">Documentation</span>
+  <a href="pages/docs.html">📖 Language Reference</a>
+  <a href="pages/docs.html#compiler">⚙️ Compiler Docs</a>
+  <a href="pages/docs.html#stdlib">🔌 Standard Library</a>
+  <a href="pages/changelog.html">📝 Changelog</a>
+  <span class="mob-section">Forge</span>
+  <a href="pages/forge.html">🔨 Forge Overview</a>
+  <a href="pages/forge.html#registry">📦 Package Registry</a>
+  <a href="pages/forge.html#cli">⚡ CLI Reference</a>
+  <span class="mob-section">Learn</span>
+  <a href="pages/learn.html#start">🌱 Getting Started</a>
+  <a href="pages/playground.html">🧪 Online Playground</a>
+  <a href="pages/learn.html#tour">🗺️ Language Tour</a>
+  <span class="mob-section">Community</span>
+  <a href="pages/community.html#forum">💬 Forum</a>
+  <a href="pages/community.html#discord">🎮 Discord</a>
+  <a href="pages/community.html#github">🐙 GitHub</a>
+  <a href="pages/blog.html">📰 Blog</a>
+  <span class="mob-section">More</span>
+  <a href="pages/showcase.html">✨ Showcase</a>
+  <a href="pages/benchmarks.html">📊 Benchmarks</a>
+  <a href="pages/extensions.html">🛠️ IDE Extensions</a>
+</div>
+
+<!-- ╔══ HERO ══╗ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-bg-blob hero-bg-blob-1"></div>
+    <div class="hero-bg-blob hero-bg-blob-2"></div>
+    <div class="hero-grid-overlay"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <a href="pages/blog.html#v320" class="hero-badge">
+        <span class="hero-badge-inner">NEW</span>
+        Xininx 3.2.0 released →
+      </a>
+      <h1>
+        Build <span class="h1-accent">fast</span>,<br/>
+        stay <span class="h1-blue">safe</span>,<br/>
+        ship anything.
+      </h1>
+      <p class="hero-sub">
+        Xininx is a modern, statically-typed language with expressive syntax, a powerful async runtime, and memory safety without a garbage collector. From CLIs to web servers to embedded systems.
+      </p>
+      <div class="hero-cta">
+        <a href="pages/download.html" class="btn-hero-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download v3.2.0
+        </a>
+        <a href="pages/learn.html#start" class="btn-hero-secondary">
+          Get Started →
+        </a>
+        <a href="pages/playground.html" class="btn-hero-secondary">
+          🧪 Try Online
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span class="hero-meta-item"><span class="mi-dot pulse"></span> <strong>v3.2.0</strong> Latest</span>
+        <span class="hero-meta-item"><strong>v3.0.5</strong> LTS</span>
+        <span class="hero-meta-item">Free &amp; Open Source</span>
+        <span class="hero-meta-item">MIT License</span>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="term-window">
+        <div class="term-titlebar">
+          <span class="t-circle t-red"></span>
+          <span class="t-circle t-amber"></span>
+          <span class="t-circle t-green"></span>
+          <span class="term-filename">main.xnx — xininx 3.2.0</span>
+        </div>
+        <div class="term-body">
+          <div><span class="tok-comment">// Fetch users concurrently, no boilerplate</span></div>
+          <div><span class="tok-kw">import</span> <span class="tok-str">"std/web"</span></div>
+          <div><span class="tok-kw">import</span> <span class="tok-str">"std/async"</span></div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">struct</span> <span class="tok-type">User</span> { <span class="tok-plain">name</span>: <span class="tok-type">Str</span>, <span class="tok-plain">age</span>: <span class="tok-type">Int</span> }</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">fetchUsers</span>(<span class="tok-plain">page</span>: <span class="tok-type">Int</span>) <span class="tok-op">→</span> <span class="tok-type">Async&lt;List&lt;User&gt;&gt;</span> {</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">let</span> <span class="tok-plain">res</span> = <span class="tok-kw">await</span> <span class="tok-fn">web.get</span>(<span class="tok-str">"/api/users?page=\{page}"</span>)</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">return</span> <span class="tok-plain">res</span>.<span class="tok-fn">json</span>&lt;<span class="tok-type">List&lt;User&gt;</span>&gt;()</div>
+          <div>}</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">main</span>() {</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">let</span> <span class="tok-plain">users</span> = <span class="tok-kw">await</span> <span class="tok-fn">fetchUsers</span>(<span class="tok-num">1</span>)</div>
+          <div>&nbsp;&nbsp;<span class="tok-plain">users</span>.<span class="tok-fn">each</span> |<span class="tok-plain">u</span>| <span class="tok-op">→</span> <span class="tok-fn">println</span>(<span class="tok-str">"Hello, \{u.name}!"</span>)</div>
+          <div>}</div>
+          <div>&nbsp;</div>
+          <div id="term-output"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ TICKER ══╗ -->
+<div class="ticker-bar">
+  <div class="ticker-inner" id="ticker-inner">
+    <span class="ticker-item"><span class="ti-icon">⚡</span> <strong>40× faster</strong> than Python</span>
+    <span class="ticker-item"><span class="ti-icon">📦</span> <strong>12,000+</strong> Forge packages</span>
+    <span class="ticker-item"><span class="ti-icon">👥</span> <strong>3.2M</strong> active developers</span>
+    <span class="ticker-item"><span class="ti-icon">🔒</span> Memory safe — no GC overhead</span>
+    <span class="ticker-item"><span class="ti-icon">🌍</span> Used in <strong>180+</strong> countries</span>
+    <span class="ticker-item"><span class="ti-icon">⭐</span> <strong>92K</strong> GitHub stars</span>
+    <span class="ticker-item"><span class="ti-icon">🏆</span> #1 Most loved language 2025</span>
+    <span class="ticker-item"><span class="ti-icon">📈</span> <strong>98/100</strong> benchmark score</span>
+    <span class="ticker-item"><span class="ti-icon">🔨</span> Forge: install 100 deps in 1.2s</span>
+    <span class="ticker-item"><span class="ti-icon">🎓</span> Free forever. MIT license.</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="ticker-item"><span class="ti-icon">⚡</span> <strong>40× faster</strong> than Python</span>
+    <span class="ticker-item"><span class="ti-icon">📦</span> <strong>12,000+</strong> Forge packages</span>
+    <span class="ticker-item"><span class="ti-icon">👥</span> <strong>3.2M</strong> active developers</span>
+    <span class="ticker-item"><span class="ti-icon">🔒</span> Memory safe — no GC overhead</span>
+    <span class="ticker-item"><span class="ti-icon">🌍</span> Used in <strong>180+</strong> countries</span>
+    <span class="ticker-item"><span class="ti-icon">⭐</span> <strong>92K</strong> GitHub stars</span>
+    <span class="ticker-item"><span class="ti-icon">🏆</span> #1 Most loved language 2025</span>
+    <span class="ticker-item"><span class="ti-icon">📈</span> <strong>98/100</strong> benchmark score</span>
+    <span class="ticker-item"><span class="ti-icon">🔨</span> Forge: install 100 deps in 1.2s</span>
+    <span class="ticker-item"><span class="ti-icon">🎓</span> Free forever. MIT license.</span>
+  </div>
+</div>
+
+<!-- ╔══ STATS ══╗ -->
+<div class="stats-strip">
+  <div class="stats-inner container">
+    <div class="stat-cell">
+      <div class="stat-num" data-target="3.2" data-suffix="M+">0</div>
+      <div class="stat-label">Active Developers</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num" data-target="12000" data-suffix="+">0</div>
+      <div class="stat-label">Forge Packages</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num" data-target="40" data-suffix="×">0</div>
+      <div class="stat-label">Faster Than Python</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num" data-target="92" data-suffix="K">0</div>
+      <div class="stat-label">GitHub Stars</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num" data-target="180" data-suffix="+">0</div>
+      <div class="stat-label">Countries</div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══ FEATURES ══╗ -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Why Xininx</p>
+      <h2 class="section-title">Everything you need.<br/>Nothing you don't.</h2>
+      <p class="section-sub">A complete language and toolchain designed for developer happiness, production reliability, and raw performance.</p>
+    </div>
+    <div class="features-grid reveal">
+      <div class="feat-card">
+        <div class="feat-icon-wrap" style="background:var(--accent-bg)">⚡</div>
+        <h3>Blazing Compilation</h3>
+        <p>The xninc compiler uses parallel LLVM codegen to produce native binaries. Full AOT and JIT modes. Incremental compilation for 0.1s rebuild times on large projects.</p>
+        <span class="feat-tag" style="background:var(--accent-bg);color:var(--accent)">Performance</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap" style="background:var(--blue-bg)">🔒</div>
+        <h3>Memory Safety</h3>
+        <p>Borrow checker and affine types eliminate use-after-free, dangling pointers, and data races at compile time — with zero garbage collector overhead.</p>
+        <span class="feat-tag" style="background:var(--blue-bg);color:var(--blue)">Safety</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap" style="background:var(--purple-bg)">🌊</div>
+        <h3>First-class Async</h3>
+        <p>Async/await woven into the type system. Green threads, typed channels, and structured concurrency out of the box. No callback hell, no runtime surprises.</p>
+        <span class="feat-tag" style="background:var(--purple-bg);color:var(--purple)">Concurrency</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap" style="background:var(--orange-bg)">🎯</div>
+        <h3>Expressive Types</h3>
+        <p>Algebraic data types, exhaustive pattern matching, generics with variance, and type inference that works in complex nested scenarios without annotation overload.</p>
+        <span class="feat-tag" style="background:var(--orange-bg);color:var(--orange)">Type System</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap" style="background:var(--red-bg)">🧩</div>
+        <h3>Interoperability</h3>
+        <p>Native FFI with C/C++, import Python wheels, call Rust crates, compile to WebAssembly. Build on what exists. Xininx bridges every ecosystem.</p>
+        <span class="feat-tag" style="background:var(--red-bg);color:var(--red)">Interop</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap" style="background:var(--accent-bg)">🛠️</div>
+        <h3>Unified Toolchain</h3>
+        <p>xninc, Forge (packages), xfmt (formatter), xdoc (doc gen), xtest (testing), xlsp (language server) — one install, a complete development environment.</p>
+        <span class="feat-tag" style="background:var(--accent-bg);color:var(--accent)">Tooling</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ DOWNLOAD ══╗ -->
+<section class="section section-alt" id="download">
+  <div class="container">
+    <div class="section-header center">
+      <p class="section-eyebrow">Download</p>
+      <h2 class="section-title">Get Xininx</h2>
+      <p class="section-sub">All releases are GPG-signed and checksummed. Pick your platform below.</p>
+    </div>
+
+    <!-- Quick install -->
+    <div class="quick-install reveal">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--tok-prompt)" stroke-width="2" stroke-linecap="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      <code id="quick-install-cmd">curl -fsSL https://get.xininx.dev | sh</code>
+      <button class="copy-btn" id="copy-install-btn" onclick="copyInstall()">Copy</button>
+    </div>
+
+    <!-- OS Tabs -->
+    <div class="os-tabs-row reveal">
+      <button class="os-tab active" onclick="switchOS('linux', this)">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15H9V9h2v8zm4 0h-2V9h2v8z"/></svg>
+        Linux
+      </button>
+      <button class="os-tab" onclick="switchOS('windows', this)">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.557L10.526 4.5v7.5H3zM11.474 4.363L21 3v9h-9.526zM3 12.5h7.526V20L3 18.443zM11.474 12.5H21v9l-9.526-1.363z"/></svg>
+        Windows
+      </button>
+      <button class="os-tab" onclick="switchOS('mac', this)">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        macOS
+      </button>
+      <button class="os-tab" onclick="switchOS('docker', this)">🐳 Docker</button>
+      <button class="os-tab" onclick="switchOS('source', this)">🔧 Source</button>
+    </div>
+
+    <!-- Linux Panel -->
+    <div class="dl-panel active" id="dl-linux">
+      <div class="dl-cards-grid">
+        <div class="dl-card recommended">
+          <div class="dl-rec-badge">Recommended</div>
+          <div class="dl-os-icon">🐧</div>
+          <h3>Linux x86_64</h3>
+          <div class="dl-card-ver">v3.2.0 — glibc 2.17+</div>
+          <p>Universal tarball for Ubuntu, Debian, Fedora, Arch and all major distros. No root required.</p>
+          <div class="dl-card-specs">
+            <div class="dl-spec"><strong>48.1 MB</strong>Size</div>
+            <div class="dl-spec"><strong>x86_64</strong>Arch</div>
+            <div class="dl-spec"><strong>glibc 2.17+</strong>Req.</div>
+          </div>
+          <button class="dl-btn dl-btn-primary" onclick="simulateDownload('xininx-3.2.0-linux-x64.tar.gz')">⬇ Download .tar.gz</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-linux-x64.AppImage')">📦 AppImage</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">🐧</div>
+          <h3>Linux ARM64</h3>
+          <div class="dl-card-ver">v3.2.0 — aarch64</div>
+          <p>For Raspberry Pi 4/5, AWS Graviton, NVIDIA Jetson, and all ARM64 Linux systems.</p>
+          <div class="dl-card-specs">
+            <div class="dl-spec"><strong>44.5 MB</strong>Size</div>
+            <div class="dl-spec"><strong>aarch64</strong>Arch</div>
+            <div class="dl-spec"><strong>glibc 2.17+</strong>Req.</div>
+          </div>
+          <button class="dl-btn dl-btn-primary" onclick="simulateDownload('xininx-3.2.0-linux-arm64.tar.gz')">⬇ Download .tar.gz</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-linux-arm64.AppImage')">📦 AppImage</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">📦</div>
+          <h3>Package Managers</h3>
+          <div class="dl-card-ver">apt / dnf / pacman / snap</div>
+          <p>Install via your system package manager for automatic updates and system-wide availability.</p>
+          <div class="inline-code-block">
+            <div class="icb-comment"># Debian / Ubuntu</div>
+            <div class="icb-cmd">sudo apt install xininx</div>
+            <div class="icb-comment"># Fedora / RHEL</div>
+            <div class="icb-cmd">sudo dnf install xininx</div>
+            <div class="icb-comment"># Arch (AUR)</div>
+            <div class="icb-cmd">yay -S xininx-bin</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="window.location.href='pages/docs.html#linux-install'">📖 Full Linux guide</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Windows Panel -->
+    <div class="dl-panel" id="dl-windows">
+      <div class="dl-cards-grid">
+        <div class="dl-card recommended">
+          <div class="dl-rec-badge">Recommended</div>
+          <div class="dl-os-icon">🪟</div>
+          <h3>Windows Installer</h3>
+          <div class="dl-card-ver">v3.2.0 — 64-bit</div>
+          <p>Full installer with PATH setup, shell integration, and optional VS Code extension pack.</p>
+          <div class="dl-card-specs">
+            <div class="dl-spec"><strong>64.2 MB</strong>Size</div>
+            <div class="dl-spec"><strong>x86_64</strong>Arch</div>
+            <div class="dl-spec"><strong>Win 10+</strong>Req.</div>
+          </div>
+          <button class="dl-btn dl-btn-primary" onclick="simulateDownload('xininx-3.2.0-windows-x64.exe')">⬇ Download Installer (.exe)</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-windows-x64.zip')">📦 Portable ZIP</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">🪟</div>
+          <h3>Windows ARM64</h3>
+          <div class="dl-card-ver">v3.2.0 — ARM64</div>
+          <p>Native build for Surface Pro X, Snapdragon-powered devices, and Windows on ARM laptops.</p>
+          <div class="dl-card-specs">
+            <div class="dl-spec"><strong>58.7 MB</strong>Size</div>
+            <div class="dl-spec"><strong>ARM64</strong>Arch</div>
+            <div class="dl-spec"><strong>Win 11+</strong>Req.</div>
+          </div>
+          <button class="dl-btn dl-btn-primary" onclick="simulateDownload('xininx-3.2.0-windows-arm64.exe')">⬇ Download ARM64</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-windows-arm64.zip')">📦 Portable ZIP</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">⊞</div>
+          <h3>winget / Scoop</h3>
+          <div class="dl-card-ver">Package Manager Install</div>
+          <p>Install via Windows package managers for seamless updates and team environment consistency.</p>
+          <div class="inline-code-block">
+            <div class="icb-comment"># winget</div>
+            <div class="icb-cmd">winget install Xininx.Xininx</div>
+            <div class="icb-comment"># Scoop</div>
+            <div class="icb-cmd">scoop install xininx</div>
+            <div class="icb-comment"># Chocolatey</div>
+            <div class="icb-cmd">choco install xininx</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="copyText('winget install Xininx.Xininx', this)">📋 Copy winget command</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- macOS Panel -->
+    <div class="dl-panel" id="dl-mac">
+      <div class="dl-cards-grid">
+        <div class="dl-card recommended">
+          <div class="dl-rec-badge">Recommended</div>
+          <div class="dl-os-icon">🍎</div>
+          <h3>macOS Apple Silicon</h3>
+          <div class="dl-card-ver">v3.2.0 — arm64</div>
+          <p>Native M1/M2/M3/M4 build. Dramatically faster than Rosetta. Recommended for all Apple Silicon Macs.</p>
+          <div class="dl-card-specs">
+            <div class="dl-spec"><strong>51.3 MB</strong>Size</div>
+            <div class="dl-spec"><strong>arm64</strong>Arch</div>
+            <div class="dl-spec"><strong>macOS 13+</strong>Req.</div>
+          </div>
+          <button class="dl-btn dl-btn-primary" onclick="simulateDownload('xininx-3.2.0-macos-arm64.pkg')">⬇ Download .pkg</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-macos-arm64.tar.gz')">📦 Download .tar.gz</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">🍏</div>
+          <h3>macOS Intel</h3>
+          <div class="dl-card-ver">v3.2.0 — x86_64</div>
+          <p>For Intel-based Macs (2020 and earlier). Full compatibility with macOS Ventura and later.</p>
+          <div class="dl-card-specs">
+            <div class="dl-spec"><strong>60.8 MB</strong>Size</div>
+            <div class="dl-spec"><strong>x86_64</strong>Arch</div>
+            <div class="dl-spec"><strong>macOS 12+</strong>Req.</div>
+          </div>
+          <button class="dl-btn dl-btn-primary" onclick="simulateDownload('xininx-3.2.0-macos-x64.pkg')">⬇ Download .pkg</button>
+          <button class="dl-btn dl-btn-ghost" onclick="simulateDownload('xininx-3.2.0-macos-x64.tar.gz')">📦 Download .tar.gz</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">🍺</div>
+          <h3>Homebrew</h3>
+          <div class="dl-card-ver">Tap Install</div>
+          <p>Install and update Xininx with Homebrew. Recommended for all macOS developers.</p>
+          <div class="inline-code-block">
+            <div class="icb-comment"># Add tap &amp; install</div>
+            <div class="icb-cmd">brew tap xininx/tap</div>
+            <div class="icb-cmd">brew install xininx</div>
+            <div class="icb-comment"># Upgrade later</div>
+            <div class="icb-cmd">brew upgrade xininx</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="copyText('brew tap xininx/tap && brew install xininx', this)">📋 Copy command</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Docker Panel -->
+    <div class="dl-panel" id="dl-docker">
+      <div class="dl-cards-grid">
+        <div class="dl-card recommended">
+          <div class="dl-rec-badge">Official</div>
+          <div class="dl-os-icon">🐳</div>
+          <h3>Official Docker Image</h3>
+          <div class="dl-card-ver">xininx/xininx:3.2.0</div>
+          <p>Multi-arch image (linux/amd64, linux/arm64) on Docker Hub. Perfect for CI/CD pipelines and reproducible builds.</p>
+          <div class="inline-code-block">
+            <div class="icb-comment"># Pull latest</div>
+            <div class="icb-cmd">docker pull xininx/xininx:latest</div>
+            <div class="icb-comment"># Run a file</div>
+            <div class="icb-cmd">docker run --rm -v $(pwd):/app \</div>
+            <div class="icb-cmd">&nbsp;&nbsp;xininx/xininx run /app/main.xnx</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="copyText('docker pull xininx/xininx:latest', this)">📋 Copy command</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">📄</div>
+          <h3>Dockerfile Template</h3>
+          <div class="dl-card-ver">Multi-stage build</div>
+          <p>Optimized multi-stage Dockerfile producing a minimal scratch-based final image under 15 MB.</p>
+          <div class="inline-code-block" style="font-size:.74rem;">
+            <div style="color:#bd93f9;">FROM</div>
+            <div class="icb-cmd">&nbsp;xininx/xininx:3.2.0 AS build</div>
+            <div class="icb-comment">COPY . /app</div>
+            <div class="icb-cmd">RUN xninc build --release /app</div>
+            <div style="color:#bd93f9;">FROM</div>
+            <div class="icb-cmd">&nbsp;scratch</div>
+            <div class="icb-comment">COPY --from=build /app/dist /app</div>
+            <div class="icb-comment">ENTRYPOINT ["/app/main"]</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="window.location.href='pages/docs.html#docker'">📖 Docker guide</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">⚙️</div>
+          <h3>GitHub Actions</h3>
+          <div class="dl-card-ver">Official Action</div>
+          <p>Use the official <code style="font-family:'JetBrains Mono',monospace;font-size:.8rem;">xininx/setup-xininx</code> GitHub Action for your CI workflows.</p>
+          <div class="inline-code-block">
+            <div class="icb-comment"># .github/workflows/ci.yml</div>
+            <div class="icb-cmd">- uses: xininx/setup-xininx@v3</div>
+            <div class="icb-cmd">&nbsp;&nbsp;with:</div>
+            <div class="icb-cmd">&nbsp;&nbsp;&nbsp;&nbsp;version: '3.2.0'</div>
+            <div class="icb-cmd">- run: xninc test ./...</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="window.location.href='pages/docs.html#ci'">📖 CI/CD guide</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Source Panel -->
+    <div class="dl-panel" id="dl-source">
+      <div class="dl-cards-grid">
+        <div class="dl-card recommended">
+          <div class="dl-rec-badge">Full Source</div>
+          <div class="dl-os-icon">🔧</div>
+          <h3>Build From Source</h3>
+          <div class="dl-card-ver">v3.2.0 — Source tarball</div>
+          <p>For contributors, packagers, and exotic platforms. Requires C++17 compiler and CMake 3.20+.</p>
+          <div class="dl-card-specs">
+            <div class="dl-spec"><strong>8.4 MB</strong>Source</div>
+            <div class="dl-spec"><strong>~8 min</strong>Build time</div>
+            <div class="dl-spec"><strong>C++17</strong>Required</div>
+          </div>
+          <button class="dl-btn dl-btn-primary" onclick="simulateDownload('xininx-3.2.0-src.tar.gz')">⬇ Download Source</button>
+          <button class="dl-btn dl-btn-ghost" onclick="window.open('https://github.com')">🐙 View on GitHub</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">🐙</div>
+          <h3>Clone &amp; Build</h3>
+          <div class="dl-card-ver">Latest main branch</div>
+          <p>Clone the repository for the absolute latest features and bug fixes. Includes all experimental branches.</p>
+          <div class="inline-code-block">
+            <div class="icb-cmd">git clone https://github.com/xininx/xininx</div>
+            <div class="icb-cmd">cd xininx &amp;&amp; ./bootstrap.sh</div>
+            <div class="icb-cmd">cmake -B build -DCMAKE_BUILD_TYPE=Release</div>
+            <div class="icb-cmd">cmake --build build -j$(nproc)</div>
+            <div class="icb-cmd">sudo cmake --install build</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="window.location.href='pages/docs.html#build-source'">📖 Build guide</button>
+        </div>
+        <div class="dl-card">
+          <div class="dl-os-icon">📜</div>
+          <h3>Checksums &amp; Signatures</h3>
+          <div class="dl-card-ver">GPG verified releases</div>
+          <p>Every release is signed with our GPG key. Always verify downloads before running in production.</p>
+          <div class="inline-code-block">
+            <div class="icb-comment"># Import our key</div>
+            <div class="icb-cmd">gpg --keyserver keys.openpgp.org \</div>
+            <div class="icb-cmd">&nbsp;&nbsp;--recv-keys 0xDEADBEEF</div>
+            <div class="icb-comment"># Verify download</div>
+            <div class="icb-cmd">gpg --verify xininx-3.2.0.tar.gz.asc</div>
+          </div>
+          <button class="dl-btn dl-btn-ghost" onclick="window.location.href='pages/security.html'">🔒 Security page</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Version table -->
+    <div class="version-table-wrap reveal" id="versions">
+      <h3>📋 Release History</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Released</th>
+            <th>Status</th>
+            <th>Support Until</th>
+            <th>Notes</th>
+            <th>Download</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="pages/changelog.html#v320" class="ver-link">3.2.0</a></td>
+            <td>Feb 28, 2026</td>
+            <td><span class="v-badge v-stable">● Stable</span></td>
+            <td>Aug 2026</td>
+            <td>New async runtime, 40% faster builds, WASM threads</td>
+            <td><a href="pages/download.html" class="ver-link">↓ Download</a></td>
+          </tr>
+          <tr>
+            <td><a href="pages/changelog.html#v314" class="ver-link">3.1.4</a></td>
+            <td>Jan 10, 2026</td>
+            <td><span class="v-badge v-stable">● Stable</span></td>
+            <td>Jun 2026</td>
+            <td>Security patches, minor bug fixes</td>
+            <td><a href="#" class="ver-link">↓ Download</a></td>
+          </tr>
+          <tr>
+            <td><a href="pages/changelog.html#v305" class="ver-link">3.0.5</a></td>
+            <td>Sep 5, 2025</td>
+            <td><span class="v-badge v-lts">⬢ LTS</span></td>
+            <td>Sep 2028</td>
+            <td>Long-term support branch. Security updates only</td>
+            <td><a href="#" class="ver-link">↓ Download</a></td>
+          </tr>
+          <tr>
+            <td><a href="pages/changelog.html#v330b" class="ver-link">3.3.0-beta.1</a></td>
+            <td>Mar 1, 2026</td>
+            <td><span class="v-badge v-pre">◎ Pre-release</span></td>
+            <td>—</td>
+            <td>Effect system, WASM SIMD, improved diagnostics</td>
+            <td><a href="#" class="ver-link">↓ Download</a></td>
+          </tr>
+          <tr>
+            <td><a href="#" class="ver-link">2.9.8</a></td>
+            <td>Mar 2024</td>
+            <td><span class="v-badge v-eol">○ EOL</span></td>
+            <td>Ended</td>
+            <td>No longer maintained. Please upgrade.</td>
+            <td><a href="#" class="ver-link">↓ Archive</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- ╔══ CODE EXAMPLES ══╗ -->
+<section class="section" id="examples">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Language Preview</p>
+      <h2 class="section-title">Elegant by design.</h2>
+      <p class="section-sub">Clean syntax, powerful abstractions, zero compromise on performance.</p>
+    </div>
+    <div class="code-tabs-nav reveal">
+      <button class="code-tab active" onclick="switchCodeTab('basics', this)">Basics</button>
+      <button class="code-tab" onclick="switchCodeTab('async', this)">Async</button>
+      <button class="code-tab" onclick="switchCodeTab('types', this)">Types &amp; Matching</button>
+      <button class="code-tab" onclick="switchCodeTab('errors', this)">Error Handling</button>
+    </div>
+
+    <!-- Basics -->
+    <div class="code-example-panel active" id="code-panel-basics">
+      <div class="code-block-card">
+        <div class="cbc-header">
+          <span class="t-circle t-red"></span>
+          <span class="t-circle t-amber"></span>
+          <span class="t-circle t-green"></span>
+          <span>hello.xnx</span>
+          <span class="cbc-lang">Xininx</span>
+        </div>
+        <div class="cbc-body">
+          <div><span class="tok-comment">// Functions, closures, collections</span></div>
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">greet</span>(<span class="tok-plain">name</span>: <span class="tok-type">Str</span>) <span class="tok-op">→</span> <span class="tok-type">Str</span> =</div>
+          <div>&nbsp;&nbsp;<span class="tok-str">"Hello, \{name}! Welcome to Xininx."</span></div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">main</span>() {</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">let</span> <span class="tok-plain">names</span> = [<span class="tok-str">"Alice"</span>, <span class="tok-str">"Bob"</span>, <span class="tok-str">"Carol"</span>]</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">let</span> <span class="tok-plain">greetings</span> = <span class="tok-plain">names</span>.<span class="tok-fn">map</span>(<span class="tok-fn">greet</span>)</div>
+          <div>&nbsp;</div>
+          <div>&nbsp;&nbsp;<span class="tok-comment">// Pattern matching on index</span></div>
+          <div>&nbsp;&nbsp;<span class="tok-plain">greetings</span>.<span class="tok-fn">each_with_index</span> |<span class="tok-plain">i</span>, <span class="tok-plain">g</span>| {</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-fn">println</span>(<span class="tok-str">"\{i+1}. \{g}"</span>)</div>
+          <div>&nbsp;&nbsp;}</div>
+          <div>}</div>
+        </div>
+      </div>
+      <div class="code-block-card">
+        <div class="cbc-header">
+          <span class="t-circle t-red"></span>
+          <span class="t-circle t-amber"></span>
+          <span class="t-circle t-green"></span>
+          <span>structs.xnx</span>
+          <span class="cbc-lang">Xininx</span>
+        </div>
+        <div class="cbc-body">
+          <div><span class="tok-comment">// Structs with methods</span></div>
+          <div><span class="tok-kw">struct</span> <span class="tok-type">Point</span> { <span class="tok-plain">x</span>: <span class="tok-type">f64</span>, <span class="tok-plain">y</span>: <span class="tok-type">f64</span> }</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">impl</span> <span class="tok-type">Point</span> {</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">fn</span> <span class="tok-fn">distance</span>(&amp;<span class="tok-plain">self</span>, <span class="tok-plain">other</span>: &amp;<span class="tok-type">Point</span>) <span class="tok-op">→</span> <span class="tok-type">f64</span> {</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-kw">let</span> <span class="tok-plain">dx</span> = <span class="tok-plain">self</span>.<span class="tok-plain">x</span> - <span class="tok-plain">other</span>.<span class="tok-plain">x</span></div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-kw">let</span> <span class="tok-plain">dy</span> = <span class="tok-plain">self</span>.<span class="tok-plain">y</span> - <span class="tok-plain">other</span>.<span class="tok-plain">y</span></div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-type">Math</span>.<span class="tok-fn">sqrt</span>(<span class="tok-plain">dx</span>*<span class="tok-plain">dx</span> + <span class="tok-plain">dy</span>*<span class="tok-plain">dy</span>)</div>
+          <div>&nbsp;&nbsp;}</div>
+          <div>}</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">let</span> <span class="tok-plain">a</span> = <span class="tok-type">Point</span> { <span class="tok-plain">x</span>: <span class="tok-num">0.0</span>, <span class="tok-plain">y</span>: <span class="tok-num">0.0</span> }</div>
+          <div><span class="tok-kw">let</span> <span class="tok-plain">b</span> = <span class="tok-type">Point</span> { <span class="tok-plain">x</span>: <span class="tok-num">3.0</span>, <span class="tok-plain">y</span>: <span class="tok-num">4.0</span> }</div>
+          <div><span class="tok-fn">println</span>(<span class="tok-plain">a</span>.<span class="tok-fn">distance</span>(&amp;<span class="tok-plain">b</span>)) <span class="tok-comment">// 5.0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Async -->
+    <div class="code-example-panel" id="code-panel-async">
+      <div class="code-block-card">
+        <div class="cbc-header">
+          <span class="t-circle t-red"></span>
+          <span class="t-circle t-amber"></span>
+          <span class="t-circle t-green"></span>
+          <span>concurrent.xnx</span>
+          <span class="cbc-lang">Xininx</span>
+        </div>
+        <div class="cbc-body">
+          <div><span class="tok-kw">import</span> <span class="tok-str">"std/async"</span></div>
+          <div>&nbsp;</div>
+          <div><span class="tok-comment">// Fan-out: all requests run concurrently</span></div>
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">scrapeAll</span>(<span class="tok-plain">urls</span>: <span class="tok-type">List&lt;Str&gt;</span>) {</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">let</span> <span class="tok-plain">results</span> = <span class="tok-kw">await</span> <span class="tok-plain">urls</span></div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="tok-fn">map</span>(|<span class="tok-plain">url</span>| <span class="tok-fn">fetch</span>(<span class="tok-plain">url</span>))</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="tok-fn">all</span>() <span class="tok-comment">// waits for all</span></div>
+          <div>&nbsp;</div>
+          <div>&nbsp;&nbsp;<span class="tok-comment">// Fan-in: process results</span></div>
+          <div>&nbsp;&nbsp;<span class="tok-plain">results</span></div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="tok-fn">filter</span>(|<span class="tok-plain">r</span>| <span class="tok-plain">r</span>.<span class="tok-plain">ok</span>)</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="tok-fn">map</span>(|<span class="tok-plain">r</span>| <span class="tok-plain">r</span>.<span class="tok-fn">text</span>())</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="tok-fn">each</span>(<span class="tok-fn">println</span>)</div>
+          <div>}</div>
+        </div>
+      </div>
+      <div class="code-block-card">
+        <div class="cbc-header">
+          <span class="t-circle t-red"></span>
+          <span class="t-circle t-amber"></span>
+          <span class="t-circle t-green"></span>
+          <span>channels.xnx</span>
+          <span class="cbc-lang">Xininx</span>
+        </div>
+        <div class="cbc-body">
+          <div><span class="tok-kw">import</span> <span class="tok-str">"std/async/channel"</span></div>
+          <div>&nbsp;</div>
+          <div><span class="tok-comment">// Typed channels for thread communication</span></div>
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">producer</span>(<span class="tok-plain">tx</span>: <span class="tok-type">Sender&lt;Int&gt;</span>) {</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">for</span> <span class="tok-plain">i</span> <span class="tok-kw">in</span> <span class="tok-num">0</span>..<span class="tok-num">10</span> {</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-kw">await</span> <span class="tok-plain">tx</span>.<span class="tok-fn">send</span>(<span class="tok-plain">i</span> * <span class="tok-plain">i</span>)</div>
+          <div>&nbsp;&nbsp;}</div>
+          <div>}</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">main</span>() {</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">let</span> (<span class="tok-plain">tx</span>, <span class="tok-plain">rx</span>) = <span class="tok-fn">channel</span>&lt;<span class="tok-type">Int</span>&gt;(<span class="tok-plain">capacity</span>: <span class="tok-num">32</span>)</div>
+          <div>&nbsp;&nbsp;<span class="tok-fn">spawn</span> <span class="tok-fn">producer</span>(<span class="tok-plain">tx</span>)</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">while</span> <span class="tok-kw">let</span> <span class="tok-type">Some</span>(<span class="tok-plain">v</span>) = <span class="tok-kw">await</span> <span class="tok-plain">rx</span>.<span class="tok-fn">recv</span>() {</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-fn">println</span>(<span class="tok-str">"Got: \{v}"</span>)</div>
+          <div>&nbsp;&nbsp;}</div>
+          <div>}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Types & Matching -->
+    <div class="code-example-panel" id="code-panel-types">
+      <div class="code-block-card">
+        <div class="cbc-header">
+          <span class="t-circle t-red"></span>
+          <span class="t-circle t-amber"></span>
+          <span class="t-circle t-green"></span>
+          <span>enums.xnx</span>
+          <span class="cbc-lang">Xininx</span>
+        </div>
+        <div class="cbc-body">
+          <div><span class="tok-comment">// Algebraic data types + exhaustive matching</span></div>
+          <div><span class="tok-kw">enum</span> <span class="tok-type">Shape</span> {</div>
+          <div>&nbsp;&nbsp;<span class="tok-type">Circle</span>(<span class="tok-type">f64</span>),</div>
+          <div>&nbsp;&nbsp;<span class="tok-type">Rect</span>(<span class="tok-type">f64</span>, <span class="tok-type">f64</span>),</div>
+          <div>&nbsp;&nbsp;<span class="tok-type">Triangle</span>(<span class="tok-type">f64</span>, <span class="tok-type">f64</span>, <span class="tok-type">f64</span>),</div>
+          <div>}</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">area</span>(<span class="tok-plain">s</span>: <span class="tok-type">Shape</span>) <span class="tok-op">→</span> <span class="tok-type">f64</span> =</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">match</span> <span class="tok-plain">s</span> {</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-type">Circle</span>(<span class="tok-plain">r</span>) <span class="tok-op">→</span> <span class="tok-type">Math</span>.<span class="tok-plain">PI</span> * <span class="tok-plain">r</span> * <span class="tok-plain">r</span>,</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-type">Rect</span>(<span class="tok-plain">w</span>, <span class="tok-plain">h</span>) <span class="tok-op">→</span> <span class="tok-plain">w</span> * <span class="tok-plain">h</span>,</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-type">Triangle</span>(<span class="tok-plain">a</span>, <span class="tok-plain">b</span>, <span class="tok-plain">c</span>) <span class="tok-op">→</span> {</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-kw">let</span> <span class="tok-plain">s</span> = (<span class="tok-plain">a</span>+<span class="tok-plain">b</span>+<span class="tok-plain">c</span>) / <span class="tok-num">2.0</span></div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-type">Math</span>.<span class="tok-fn">sqrt</span>(<span class="tok-plain">s</span>*(<span class="tok-plain">s</span>-<span class="tok-plain">a</span>)*(<span class="tok-plain">s</span>-<span class="tok-plain">b</span>)*(<span class="tok-plain">s</span>-<span class="tok-plain">c</span>))</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;},</div>
+          <div>&nbsp;&nbsp;}</div>
+        </div>
+      </div>
+      <div class="code-block-card">
+        <div class="cbc-header">
+          <span class="t-circle t-red"></span>
+          <span class="t-circle t-amber"></span>
+          <span class="t-circle t-green"></span>
+          <span>generics.xnx</span>
+          <span class="cbc-lang">Xininx</span>
+        </div>
+        <div class="cbc-body">
+          <div><span class="tok-comment">// Type-safe generic stack</span></div>
+          <div><span class="tok-kw">struct</span> <span class="tok-type">Stack</span>&lt;<span class="tok-type">T</span>&gt; {</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">private</span> <span class="tok-plain">items</span>: <span class="tok-type">List&lt;T&gt;</span> = []</div>
+          <div>&nbsp;</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">fn</span> <span class="tok-fn">push</span>(&amp;<span class="tok-kw">mut</span> <span class="tok-plain">self</span>, <span class="tok-plain">item</span>: <span class="tok-type">T</span>) {</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-plain">self</span>.<span class="tok-plain">items</span>.<span class="tok-fn">append</span>(<span class="tok-plain">item</span>)</div>
+          <div>&nbsp;&nbsp;}</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">fn</span> <span class="tok-fn">pop</span>(&amp;<span class="tok-kw">mut</span> <span class="tok-plain">self</span>) <span class="tok-op">→</span> <span class="tok-type">Option&lt;T&gt;</span> {</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-plain">self</span>.<span class="tok-plain">items</span>.<span class="tok-fn">pop</span>()</div>
+          <div>&nbsp;&nbsp;}</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">fn</span> <span class="tok-fn">len</span>(&amp;<span class="tok-plain">self</span>) <span class="tok-op">→</span> <span class="tok-type">Int</span> = <span class="tok-plain">self</span>.<span class="tok-plain">items</span>.<span class="tok-fn">len</span>()</div>
+          <div>}</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">let</span> <span class="tok-kw">mut</span> <span class="tok-plain">s</span> = <span class="tok-type">Stack</span>&lt;<span class="tok-type">Int</span>&gt;()</div>
+          <div><span class="tok-plain">s</span>.<span class="tok-fn">push</span>(<span class="tok-num">1</span>); <span class="tok-plain">s</span>.<span class="tok-fn">push</span>(<span class="tok-num">2</span>); <span class="tok-plain">s</span>.<span class="tok-fn">push</span>(<span class="tok-num">3</span>)</div>
+          <div><span class="tok-fn">println</span>(<span class="tok-plain">s</span>.<span class="tok-fn">pop</span>()) <span class="tok-comment">// Some(3)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Handling -->
+    <div class="code-example-panel" id="code-panel-errors">
+      <div class="code-block-card">
+        <div class="cbc-header">
+          <span class="t-circle t-red"></span>
+          <span class="t-circle t-amber"></span>
+          <span class="t-circle t-green"></span>
+          <span>result.xnx</span>
+          <span class="cbc-lang">Xininx</span>
+        </div>
+        <div class="cbc-body">
+          <div><span class="tok-comment">// Result types — no exceptions</span></div>
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">divide</span>(<span class="tok-plain">a</span>: <span class="tok-type">f64</span>, <span class="tok-plain">b</span>: <span class="tok-type">f64</span>) <span class="tok-op">→</span> <span class="tok-type">Result&lt;f64&gt;</span> {</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">if</span> <span class="tok-plain">b</span> == <span class="tok-num">0.0</span> { <span class="tok-kw">return</span> <span class="tok-type">Err</span>(<span class="tok-str">"division by zero"</span>) }</div>
+          <div>&nbsp;&nbsp;<span class="tok-type">Ok</span>(<span class="tok-plain">a</span> / <span class="tok-plain">b</span>)</div>
+          <div>}</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-comment">// ? operator propagates errors up</span></div>
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">compute</span>() <span class="tok-op">→</span> <span class="tok-type">Result&lt;f64&gt;</span> {</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">let</span> <span class="tok-plain">x</span> = <span class="tok-fn">divide</span>(<span class="tok-num">10.0</span>, <span class="tok-num">2.0</span>)?   <span class="tok-comment">// 5.0</span></div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">let</span> <span class="tok-plain">y</span> = <span class="tok-fn">divide</span>(<span class="tok-plain">x</span>, <span class="tok-num">0.0</span>)?     <span class="tok-comment">// propagates Err</span></div>
+          <div>&nbsp;&nbsp;<span class="tok-type">Ok</span>(<span class="tok-plain">y</span> * <span class="tok-num">2.0</span>)</div>
+          <div>}</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">match</span> <span class="tok-fn">compute</span>() {</div>
+          <div>&nbsp;&nbsp;<span class="tok-type">Ok</span>(<span class="tok-plain">v</span>)  <span class="tok-op">→</span> <span class="tok-fn">println</span>(<span class="tok-str">"Result: \{v}"</span>),</div>
+          <div>&nbsp;&nbsp;<span class="tok-type">Err</span>(<span class="tok-plain">e</span>) <span class="tok-op">→</span> <span class="tok-fn">eprintln</span>(<span class="tok-str">"Error: \{e}"</span>),</div>
+          <div>}</div>
+        </div>
+      </div>
+      <div class="code-block-card">
+        <div class="cbc-header">
+          <span class="t-circle t-red"></span>
+          <span class="t-circle t-amber"></span>
+          <span class="t-circle t-green"></span>
+          <span>io.xnx</span>
+          <span class="cbc-lang">Xininx</span>
+        </div>
+        <div class="cbc-body">
+          <div><span class="tok-kw">import</span> <span class="tok-str">"std/io"</span></div>
+          <div>&nbsp;</div>
+          <div><span class="tok-comment">// IO errors handled at type level</span></div>
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">readConfig</span>(<span class="tok-plain">path</span>: <span class="tok-type">Str</span>) <span class="tok-op">→</span> <span class="tok-type">Result&lt;Config&gt;</span> {</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">let</span> <span class="tok-plain">text</span> = <span class="tok-type">io</span>.<span class="tok-fn">readFile</span>(<span class="tok-plain">path</span>)?</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">let</span> <span class="tok-plain">config</span> = <span class="tok-type">Config</span>.<span class="tok-fn">parse</span>(<span class="tok-plain">text</span>)?</div>
+          <div>&nbsp;&nbsp;<span class="tok-type">Ok</span>(<span class="tok-plain">config</span>)</div>
+          <div>}</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-comment">// Or use the try-else shorthand</span></div>
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">loadOrDefault</span>(<span class="tok-plain">path</span>: <span class="tok-type">Str</span>) <span class="tok-op">→</span> <span class="tok-type">Config</span> =</div>
+          <div>&nbsp;&nbsp;<span class="tok-fn">readConfig</span>(<span class="tok-plain">path</span>) <span class="tok-kw">else</span> |<span class="tok-plain">_</span>| <span class="tok-type">Config</span>.<span class="tok-fn">default</span>()</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ FORGE ══╗ -->
+<section class="section section-alt" id="forge">
+  <div class="container">
+    <div class="forge-layout">
+      <div>
+        <p class="section-eyebrow">Forge</p>
+        <h2 class="section-title">The Package Manager<br/><em style="color:var(--accent);font-style:italic;">you deserve.</em></h2>
+        <p class="section-sub" style="margin-bottom:36px;">
+          Forge is the official Xininx package manager. Lightning-fast parallel installs, reproducible lockfiles, built-in security auditing, and a registry with 12,000+ community packages.
+        </p>
+        <div class="forge-feature-list reveal">
+          <div class="forge-feature">
+            <div class="ff-icon" style="background:var(--accent-bg)">⚡</div>
+            <div class="ff-text">
+              <h4>Parallel installs</h4>
+              <p>Downloads and compiles all dependencies simultaneously. Install 100 packages in under 2 seconds.</p>
+            </div>
+          </div>
+          <div class="forge-feature">
+            <div class="ff-icon" style="background:var(--blue-bg)">🔒</div>
+            <div class="ff-text">
+              <h4>Lockfile guarantee</h4>
+              <p><code style="font-family:'JetBrains Mono',monospace;font-size:.83rem;color:var(--accent)">forge.lock</code> ensures every developer and CI run gets an identical dependency tree.</p>
+            </div>
+          </div>
+          <div class="forge-feature">
+            <div class="ff-icon" style="background:var(--red-bg)">🛡️</div>
+            <div class="ff-text">
+              <h4>Security audit</h4>
+              <p>Built-in <code style="font-family:'JetBrains Mono',monospace;font-size:.83rem;color:var(--accent)">forge audit</code> checks your dependency graph against CVE databases automatically.</p>
+            </div>
+          </div>
+          <div class="forge-feature">
+            <div class="ff-icon" style="background:var(--purple-bg)">🌐</div>
+            <div class="ff-text">
+              <h4>Private registries</h4>
+              <p>Host your own Forge registry for internal packages. Full authentication and access control built in.</p>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;">
+          <a href="pages/forge.html" class="btn-hero-primary">Browse Registry</a>
+          <a href="pages/forge.html#cli" class="btn-hero-secondary">Forge CLI Docs →</a>
+        </div>
+      </div>
+      <div class="forge-panel">
+        <div class="forge-panel-tabs">
+          <button class="fp-tab active" onclick="switchForgeTab('install', this)">$ forge add</button>
+          <button class="fp-tab" onclick="switchForgeTab('popular', this)">Popular</button>
+          <button class="fp-tab" onclick="switchForgeTab('config', this)">forge.toml</button>
+        </div>
+        <div class="forge-tab-content active" id="forge-tab-install">
+          <div class="fp-body">
+            <div><span class="tok-prompt">$</span> <span class="tok-fn">forge add</span> <span class="tok-plain">http json sqlx xpress</span></div>
+            <div>&nbsp;</div>
+            <div><span class="tok-comment">📦 Resolving dependency graph...</span></div>
+            <div><span class="tok-comment">🔒 Checking forge.lock...</span></div>
+            <div>&nbsp;</div>
+            <div><span class="tok-out">⬇ http@2.1.0</span> <span class="tok-comment">(128 KB)</span></div>
+            <div><span class="tok-out">⬇ json@4.0.2</span> <span class="tok-comment">(64 KB)</span></div>
+            <div><span class="tok-out">⬇ sqlx@1.8.0</span> <span class="tok-comment">(512 KB)</span></div>
+            <div><span class="tok-out">⬇ xpress@3.5.1</span> <span class="tok-comment">(256 KB)</span></div>
+            <div>&nbsp;</div>
+            <div><span class="tok-fn">✓ 4 packages installed</span> <span class="tok-comment">in 0.8s</span></div>
+            <div><span class="tok-comment">✓ Lockfile updated</span></div>
+            <div><span class="tok-comment">✓ No known vulnerabilities</span></div>
+          </div>
+        </div>
+        <div class="forge-tab-content" id="forge-tab-popular">
+          <div class="pkg-list">
+            <div class="pkg-row">
+              <div class="pkg-row-icon" style="background:rgba(0,229,160,.15)">🌐</div>
+              <div class="pkg-row-info">
+                <div class="pkg-row-name">http</div>
+                <div class="pkg-row-desc">HTTP/2 client &amp; server</div>
+              </div>
+              <div class="pkg-row-right">
+                <div class="pkg-row-ver">v2.1.0</div>
+                <div class="pkg-row-dl">↓ 840K/wk</div>
+              </div>
+            </div>
+            <div class="pkg-row">
+              <div class="pkg-row-icon" style="background:rgba(139,233,253,.1)">🗄️</div>
+              <div class="pkg-row-info">
+                <div class="pkg-row-name">sqlx</div>
+                <div class="pkg-row-desc">Compile-time SQL verification</div>
+              </div>
+              <div class="pkg-row-right">
+                <div class="pkg-row-ver">v1.8.0</div>
+                <div class="pkg-row-dl">↓ 590K/wk</div>
+              </div>
+            </div>
+            <div class="pkg-row">
+              <div class="pkg-row-icon" style="background:rgba(255,184,108,.1)">⚡</div>
+              <div class="pkg-row-info">
+                <div class="pkg-row-name">xpress</div>
+                <div class="pkg-row-desc">Web framework, 800k req/s</div>
+              </div>
+              <div class="pkg-row-right">
+                <div class="pkg-row-ver">v3.5.1</div>
+                <div class="pkg-row-dl">↓ 480K/wk</div>
+              </div>
+            </div>
+            <div class="pkg-row">
+              <div class="pkg-row-icon" style="background:rgba(80,250,123,.1)">🔐</div>
+              <div class="pkg-row-info">
+                <div class="pkg-row-name">crypto</div>
+                <div class="pkg-row-desc">AES, RSA, SHA, JWT</div>
+              </div>
+              <div class="pkg-row-right">
+                <div class="pkg-row-ver">v2.0.4</div>
+                <div class="pkg-row-dl">↓ 420K/wk</div>
+              </div>
+            </div>
+            <div class="pkg-row">
+              <div class="pkg-row-icon" style="background:rgba(189,147,249,.1)">🤖</div>
+              <div class="pkg-row-info">
+                <div class="pkg-row-name">ml-core</div>
+                <div class="pkg-row-desc">Tensors, autodiff, CUDA</div>
+              </div>
+              <div class="pkg-row-right">
+                <div class="pkg-row-ver">v0.9.2</div>
+                <div class="pkg-row-dl">↓ 320K/wk</div>
+              </div>
+            </div>
+            <div class="pkg-row">
+              <div class="pkg-row-icon" style="background:rgba(255,121,121,.1)">📊</div>
+              <div class="pkg-row-info">
+                <div class="pkg-row-name">plotly</div>
+                <div class="pkg-row-desc">Interactive data visualization</div>
+              </div>
+              <div class="pkg-row-right">
+                <div class="pkg-row-ver">v1.4.0</div>
+                <div class="pkg-row-dl">↓ 210K/wk</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="forge-tab-content" id="forge-tab-config">
+          <div class="fp-body">
+            <div><span class="tok-comment"># forge.toml — project manifest</span></div>
+            <div>&nbsp;</div>
+            <div><span class="tok-type">[package]</span></div>
+            <div><span class="tok-fn">name</span> = <span class="tok-str">"my-app"</span></div>
+            <div><span class="tok-fn">version</span> = <span class="tok-str">"1.0.0"</span></div>
+            <div><span class="tok-fn">xininx</span> = <span class="tok-str">"&gt;=3.0.0"</span></div>
+            <div>&nbsp;</div>
+            <div><span class="tok-type">[dependencies]</span></div>
+            <div><span class="tok-fn">http</span> = <span class="tok-str">"^2.1.0"</span></div>
+            <div><span class="tok-fn">json</span> = <span class="tok-str">"^4.0.0"</span></div>
+            <div><span class="tok-fn">sqlx</span> = <span class="tok-str">"~1.8.0"</span></div>
+            <div>&nbsp;</div>
+            <div><span class="tok-type">[dev-dependencies]</span></div>
+            <div><span class="tok-fn">xtest</span> = <span class="tok-str">"*"</span></div>
+            <div><span class="tok-fn">mock</span> = <span class="tok-str">"^0.5.0"</span></div>
+            <div>&nbsp;</div>
+            <div><span class="tok-type">[build]</span></div>
+            <div><span class="tok-fn">target</span> = <span class="tok-str">"native"</span></div>
+            <div><span class="tok-fn">optimize</span> = <span class="tok-str">"speed"</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ LEARN ══╗ -->
+<section class="section" id="learn">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Learn Xininx</p>
+      <h2 class="section-title">Go from zero<br/>to productive — fast.</h2>
+      <p class="section-sub">Structured learning paths for every level, from your first program to building production systems.</p>
+    </div>
+    <div class="learn-grid reveal">
+      <div class="learn-card">
+        <div class="learn-card-top">
+          <span class="learn-icon">🌱</span>
+          <span class="learn-level lv-begin">Beginner</span>
+        </div>
+        <h3>Getting Started</h3>
+        <p>Install Xininx, write your first program, understand variables, types, functions, and control flow. No prior experience needed.</p>
+        <a href="pages/learn.html#start" class="learn-card-link">Start Tutorial →</a>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-top">
+          <span class="learn-icon">🏗️</span>
+          <span class="learn-level lv-begin">Beginner</span>
+        </div>
+        <h3>Core Language</h3>
+        <p>Structs, enums, pattern matching, closures, iterators, and the standard library. Build your first real application.</p>
+        <a href="pages/learn.html#core" class="learn-card-link">Read Guide →</a>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-top">
+          <span class="learn-icon">⚡</span>
+          <span class="learn-level lv-inter">Intermediate</span>
+        </div>
+        <h3>Async &amp; Concurrency</h3>
+        <p>Master async/await, green threads, typed channels, and structured concurrency. Build systems that scale to millions of requests.</p>
+        <a href="pages/learn.html#async" class="learn-card-link">Explore Async →</a>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-top">
+          <span class="learn-icon">🔒</span>
+          <span class="learn-level lv-inter">Intermediate</span>
+        </div>
+        <h3>Memory &amp; Safety</h3>
+        <p>Understand the borrow checker, ownership model, and affine types. Write zero-overhead safe code with no runtime surprises.</p>
+        <a href="pages/learn.html#memory" class="learn-card-link">Learn Safety →</a>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-top">
+          <span class="learn-icon">🔗</span>
+          <span class="learn-level lv-adv">Advanced</span>
+        </div>
+        <h3>Interop &amp; FFI</h3>
+        <p>Call C libraries, integrate Python packages, use Rust crates, and compile to WebAssembly for browser or edge deployment.</p>
+        <a href="pages/learn.html#ffi" class="learn-card-link">Explore FFI →</a>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-top">
+          <span class="learn-icon">🧪</span>
+          <span class="learn-level lv-begin">All levels</span>
+        </div>
+        <h3>Online Playground</h3>
+        <p>Run Xininx directly in your browser. No installation needed. Share snippets with a URL. Works on mobile too.</p>
+        <a href="pages/playground.html" class="learn-card-link">Open Playground →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ SHOWCASE ══╗ -->
+<section class="section section-alt" id="showcase">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Showcase</p>
+      <h2 class="section-title">Built with Xininx</h2>
+      <p class="section-sub">Real projects from the community — web servers, CLIs, games, ML pipelines and more.</p>
+    </div>
+    <div class="showcase-grid reveal">
+      <div class="showcase-card">
+        <div class="sc-top">
+          <div class="sc-icon" style="background:var(--accent-bg)">🌐</div>
+          <div><div class="sc-name">Nexus Web Server</div><div class="sc-tag">Web / Networking</div></div>
+        </div>
+        <p>A production HTTP/2 server handling 800K req/s on a single thread. Powers 3 Fortune 500 companies.</p>
+        <div class="sc-stars">⭐ 8.4K stars</div>
+      </div>
+      <div class="showcase-card">
+        <div class="sc-top">
+          <div class="sc-icon" style="background:var(--blue-bg)">🤖</div>
+          <div><div class="sc-name">XinML</div><div class="sc-tag">Machine Learning</div></div>
+        </div>
+        <p>Neural network training framework with CUDA support. 2× faster than PyTorch on transformer workloads.</p>
+        <div class="sc-stars">⭐ 12.1K stars</div>
+      </div>
+      <div class="showcase-card">
+        <div class="sc-top">
+          <div class="sc-icon" style="background:var(--purple-bg)">🎮</div>
+          <div><div class="sc-name">Forge Engine</div><div class="sc-tag">Game Development</div></div>
+        </div>
+        <p>ECS-based 3D game engine with built-in physics. Used by several indie studios for commercial releases.</p>
+        <div class="sc-stars">⭐ 6.7K stars</div>
+      </div>
+      <div class="showcase-card">
+        <div class="sc-top">
+          <div class="sc-icon" style="background:var(--orange-bg)">⚙️</div>
+          <div><div class="sc-name">xCLI</div><div class="sc-tag">Developer Tools</div></div>
+        </div>
+        <p>Framework for building polished CLI tools with argument parsing, rich output, and auto-completion.</p>
+        <div class="sc-stars">⭐ 4.2K stars</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <a href="pages/showcase.html" class="btn-hero-secondary">View all showcase projects →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ COMMUNITY ══╗ -->
+<section class="section" id="community">
+  <div class="container">
+    <div class="section-header center">
+      <p class="section-eyebrow">Community</p>
+      <h2 class="section-title">Join 3.2 million<br/>builders worldwide</h2>
+      <p class="section-sub">Xininx has one of the most active and welcoming developer communities online. Come say hi.</p>
+    </div>
+    <div class="community-grid reveal">
+      <div class="comm-card">
+        <span class="comm-icon">💬</span>
+        <h3>Forum</h3>
+        <p>Ask questions, share projects, and get help from experienced Xininx developers. Our forum has over 200K registered members.</p>
+        <span class="comm-count">200K+ members • 50K threads</span>
+        <a href="pages/community.html#forum" class="comm-link">Visit Forum →</a>
+      </div>
+      <div class="comm-card">
+        <span class="comm-icon">🎮</span>
+        <h3>Discord</h3>
+        <p>Real-time chat, help channels, language design discussions, and weekly community calls with the core team.</p>
+        <span class="comm-count">28K online right now</span>
+        <a href="pages/community.html#discord" class="comm-link">Join Discord →</a>
+      </div>
+      <div class="comm-card">
+        <span class="comm-icon">🐙</span>
+        <h3>GitHub</h3>
+        <p>Xininx is fully open source. File issues, send PRs, review proposals, and help shape the language's future.</p>
+        <span class="comm-count">92K stars • 3.4K forks</span>
+        <a href="pages/community.html#github" class="comm-link">Star on GitHub →</a>
+      </div>
+      <div class="comm-card">
+        <span class="comm-icon">🗺️</span>
+        <h3>Roadmap</h3>
+        <p>See what features are planned, in development, and under community vote. Shape the next major version.</p>
+        <span class="comm-count">v3.3, v4.0 in planning</span>
+        <a href="pages/community.html#roadmap" class="comm-link">View Roadmap →</a>
+      </div>
+      <div class="comm-card">
+        <span class="comm-icon">📰</span>
+        <h3>Newsletter</h3>
+        <p>Monthly digest of Xininx news, package releases, community projects, performance tips, and tutorials. 85K subscribers.</p>
+        <span class="comm-count">85K subscribers</span>
+        <a href="pages/community.html#newsletter" class="comm-link">Subscribe Free →</a>
+      </div>
+      <div class="comm-card">
+        <span class="comm-icon">🎤</span>
+        <h3>XininxConf 2026</h3>
+        <p>Our annual conference. Berlin, Germany — June 20–22. Talks on language design, performance, and community projects. CFP now open.</p>
+        <span class="comm-count">Berlin • June 20–22, 2026</span>
+        <a href="pages/community.html#conf" class="comm-link">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ BLOG / NEWS ══╗ -->
+<section class="section section-alt" id="blog">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Latest News</p>
+      <h2 class="section-title">From the Blog</h2>
+      <p class="section-sub">Release notes, tutorials, community news, and deep-dives on Xininx internals.</p>
+    </div>
+    <div class="news-grid reveal">
+      <div class="news-card">
+        <div class="news-thumb" style="background:linear-gradient(135deg,var(--accent-bg),var(--bg3))">🚀</div>
+        <div class="news-body">
+          <div class="news-tag">Release</div>
+          <h3>Xininx 3.2.0: New Async Runtime &amp; 40% Faster Builds</h3>
+          <p>The biggest release of 2026 ships a completely rewritten async executor, parallel dependency resolution, WASM threads support, and improved error messages.</p>
+          <div class="news-date">Feb 28, 2026</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-thumb" style="background:linear-gradient(135deg,var(--blue-bg),var(--bg3))">⚡</div>
+        <div class="news-body">
+          <div class="news-tag">Performance</div>
+          <h3>How We Made the xninc Compiler 40% Faster in 6 Months</h3>
+          <p>A deep-dive into the profiling work, architectural changes, and LLVM optimizations that led to the dramatic compile-speed improvements in 3.2.</p>
+          <div class="news-date">Feb 18, 2026</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-thumb" style="background:linear-gradient(135deg,var(--purple-bg),var(--bg3))">🎤</div>
+        <div class="news-body">
+          <div class="news-tag">Community</div>
+          <h3>XininxConf 2026 CFP is Open — Submit Your Talk Proposal</h3>
+          <p>We're accepting talk proposals for XininxConf 2026 in Berlin. Topics: language design, systems programming, web, ML, tooling, and community stories.</p>
+          <div class="news-date">Feb 12, 2026</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <a href="pages/blog.html" class="btn-hero-secondary">Read all posts →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══ CTA BAND ══╗ -->
+<div class="cta-band">
+  <h2>Ready to build something <em>extraordinary</em>?</h2>
+  <p>Download Xininx in seconds. Free forever. No account required.</p>
+  <div class="cta-actions">
+    <a href="pages/download.html" class="btn-hero-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Xininx Free
+    </a>
+    <a href="pages/learn.html#start" class="btn-hero-secondary">Start Learning →</a>
+    <a href="pages/playground.html" class="btn-hero-secondary">🧪 Try in Browser</a>
+  </div>
+</div>
+
+<!-- ╔══ FOOTER ══╗ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:0">
+          <div class="nav-logo-icon" style="width:30px;height:30px;font-size:.8rem">X</div>
+          <span class="nav-logo-text" style="font-size:1.2rem">xininx<span class="nav-logo-dot">.</span></span>
+        </a>
+        <p>A modern, fast, and human-friendly programming language for building reliable software at any scale. Free and open source forever.</p>
+        <div class="footer-social">
+          <div class="soc-btn" title="GitHub">🐙</div>
+          <div class="soc-btn" title="Discord">💬</div>
+          <div class="soc-btn" title="Twitter/X">𝕏</div>
+          <div class="soc-btn" title="YouTube">▶</div>
+          <div class="soc-btn" title="Mastodon">🐘</div>
+          <div class="soc-btn" title="Reddit">🤖</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Downloads</h4>
+        <ul>
+          <li><a href="pages/download.html?os=windows">Windows</a></li>
+          <li><a href="pages/download.html?os=mac">macOS</a></li>
+          <li><a href="pages/download.html?os=linux">Linux</a></li>
+          <li><a href="pages/download.html?os=docker">Docker</a></li>
+          <li><a href="pages/download.html?os=source">Source Code</a></li>
+          <li><a href="pages/download.html#versions">All Versions</a></li>
+          <li><a href="pages/changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <ul>
+          <li><a href="pages/docs.html">Language Reference</a></li>
+          <li><a href="pages/docs.html#compiler">Compiler (xninc)</a></li>
+          <li><a href="pages/docs.html#stdlib">Standard Library</a></li>
+          <li><a href="pages/docs.html#ffi">FFI / Interop</a></li>
+          <li><a href="pages/forge.html#cli">Forge CLI</a></li>
+          <li><a href="pages/extensions.html">IDE Extensions</a></li>
+          <li><a href="pages/benchmarks.html">Benchmarks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="pages/learn.html#start">Getting Started</a></li>
+          <li><a href="pages/learn.html#tour">Language Tour</a></li>
+          <li><a href="pages/playground.html">Playground</a></li>
+          <li><a href="pages/learn.html#cookbook">Cookbook</a></li>
+          <li><a href="pages/learn.html#videos">Video Tutorials</a></li>
+          <li><a href="pages/learn.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="pages/community.html#forum">Forum</a></li>
+          <li><a href="pages/community.html#discord">Discord</a></li>
+          <li><a href="pages/community.html#github">GitHub</a></li>
+          <li><a href="pages/blog.html">Blog</a></li>
+          <li><a href="pages/community.html#roadmap">Roadmap</a></li>
+          <li><a href="pages/community.html#conf">XininxConf</a></li>
+          <li><a href="pages/jobs.html">Jobs Board</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 The Xininx Project. Built with ❤️ by the open source community. MIT License.</p>
+      <div class="footer-legal">
+        <a href="pages/privacy.html">Privacy Policy</a>
+        <a href="pages/security.html">Security</a>
+        <a href="pages/conduct.html">Code of Conduct</a>
+        <a href="pages/trademark.html">Trademark</a>
+      </div>
+      <div class="footer-badge">
+        <span class="fb-dot"></span>
+        All systems operational
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ╔══ DOWNLOAD TOAST ══╗ -->
+<div id="dl-toast">
+  <div class="toast-head">
+    <span class="toast-icon">⬇</span>
+    <div>
+      <div class="toast-title">Starting Download</div>
+      <div class="toast-filename" id="toast-filename"></div>
+    </div>
+    <button class="toast-close" onclick="closeToast()">✕</button>
+  </div>
+  <div class="toast-progress-track">
+    <div class="toast-progress-bar" id="toast-bar"></div>
+  </div>
+</div>
+
+<!-- ╔══ SCROLL TOP ══╗ -->
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<!-- ╔══ SEARCH OVERLAY ══╗ -->
+<div id="search-overlay">
+  <div class="search-modal">
+    <div class="search-input-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="Search docs, packages, tutorials…" />
+      <button class="search-close" onclick="closeSearch()">✕</button>
+    </div>
+    <div class="search-results">
+      <div class="search-result-item" onclick="window.location.href='pages/download.html'">
+        <span class="sri-icon">⬇</span>
+        <div><div class="sri-title">Download Xininx 3.2.0</div><div class="sri-sub">downloads.html</div></div>
+      </div>
+      <div class="search-result-item" onclick="window.location.href='pages/learn.html#start'">
+        <span class="sri-icon">🌱</span>
+        <div><div class="sri-title">Getting Started Guide</div><div class="sri-sub">learn/getting-started</div></div>
+      </div>
+      <div class="search-result-item" onclick="window.location.href='pages/docs.html'">
+        <span class="sri-icon">📖</span>
+        <div><div class="sri-title">Language Reference</div><div class="sri-sub">docs/reference</div></div>
+      </div>
+      <div class="search-result-item" onclick="window.location.href='pages/forge.html'">
+        <span class="sri-icon">📦</span>
+        <div><div class="sri-title">Forge Package Registry</div><div class="sri-sub">forge.xininx.dev</div></div>
+      </div>
+      <div class="search-result-item" onclick="window.location.href='pages/playground.html'">
+        <span class="sri-icon">🧪</span>
+        <div><div class="sri-title">Online Playground</div><div class="sri-sub">play.xininx.dev</div></div>
+      </div>
+    </div>
+    <div class="search-footer">
+      <span>↵ to select</span>
+      <span>↑↓ to navigate</span>
+      <span>Esc to close</span>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

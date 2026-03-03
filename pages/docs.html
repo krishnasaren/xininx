@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — Xininx Language Reference</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d7a5f'/><text x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='monospace'>X</text></svg>" />
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">X</div><span class="nav-logo-text">xininx<span class="nav-logo-dot">.</span></span></a>
+  <ul class="nav-links">
+    <li><a href="download.html">Downloads</a></li>
+    <li><a href="docs.html" class="active">Docs</a></li>
+    <li><a href="forge.html">Forge</a></li>
+    <li><a href="learn.html">Learn Xininx</a></li>
+    <li><a href="community.html">Community</a></li>
+  </ul>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <button class="nav-search-btn" onclick="openSearch()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Search docs...
+      <span class="nav-search-kbd">Ctrl K</span>
+    </button>
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <a href="download.html" class="btn-nav-dl">⬇ Download</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="download.html" class="mob-dl-btn">⬇ Download Xininx 3.2.0</a>
+  <span class="mob-section">Documentation</span>
+  <a href="#intro">📖 Introduction</a>
+  <a href="#syntax">⌨️ Syntax Basics</a>
+  <a href="#types">🎯 Type System</a>
+  <a href="#functions">⚡ Functions</a>
+  <a href="#structs">🏗️ Structs &amp; Enums</a>
+  <a href="#async">🌊 Async</a>
+  <a href="#compiler">⚙️ Compiler (xninc)</a>
+  <a href="#stdlib">🔌 Standard Library</a>
+  <a href="#ffi">🔗 FFI / Interop</a>
+</div>
+
+<!-- Page Hero -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <span>Documentation</span>
+    </div>
+    <h1>📖 Language Reference</h1>
+    <p>Complete documentation for Xininx v3.2.0 — syntax, type system, standard library, compiler options, and interoperability guides.</p>
+  </div>
+</div>
+
+<div style="padding: 0 clamp(16px,5vw,80px);">
+  <div class="docs-layout">
+
+    <!-- Sidebar -->
+    <aside class="docs-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Getting Started</div>
+        <a href="#intro" class="sidebar-link active"><span class="sl-icon">🚀</span> Introduction</a>
+        <a href="#install" class="sidebar-link"><span class="sl-icon">📦</span> Installation</a>
+        <a href="#hello" class="sidebar-link"><span class="sl-icon">👋</span> Hello, World</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Language Basics</div>
+        <a href="#syntax" class="sidebar-link"><span class="sl-icon">⌨️</span> Syntax Overview</a>
+        <a href="#variables" class="sidebar-link"><span class="sl-icon">📌</span> Variables &amp; Bindings</a>
+        <a href="#types" class="sidebar-link"><span class="sl-icon">🎯</span> Type System</a>
+        <a href="#control" class="sidebar-link"><span class="sl-icon">🔀</span> Control Flow</a>
+        <a href="#functions" class="sidebar-link"><span class="sl-icon">⚡</span> Functions</a>
+        <a href="#closures" class="sidebar-link"><span class="sl-icon">🔄</span> Closures &amp; Lambdas</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Data Structures</div>
+        <a href="#structs" class="sidebar-link"><span class="sl-icon">🏗️</span> Structs</a>
+        <a href="#enums" class="sidebar-link"><span class="sl-icon">🔮</span> Enums &amp; ADTs</a>
+        <a href="#pattern" class="sidebar-link"><span class="sl-icon">🧩</span> Pattern Matching</a>
+        <a href="#generics" class="sidebar-link"><span class="sl-icon">♾️</span> Generics</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Memory &amp; Safety</div>
+        <a href="#ownership" class="sidebar-link"><span class="sl-icon">🔒</span> Ownership</a>
+        <a href="#borrows" class="sidebar-link"><span class="sl-icon">📎</span> Borrow Checker</a>
+        <a href="#lifetime" class="sidebar-link"><span class="sl-icon">⏳</span> Lifetimes</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Concurrency</div>
+        <a href="#async" class="sidebar-link"><span class="sl-icon">🌊</span> Async / Await</a>
+        <a href="#threads" class="sidebar-link"><span class="sl-icon">🧵</span> Green Threads</a>
+        <a href="#channels" class="sidebar-link"><span class="sl-icon">📡</span> Channels</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Toolchain</div>
+        <a href="#compiler" class="sidebar-link"><span class="sl-icon">⚙️</span> Compiler (xninc)</a>
+        <a href="#stdlib" class="sidebar-link"><span class="sl-icon">🔌</span> Standard Library</a>
+        <a href="#ffi" class="sidebar-link"><span class="sl-icon">🔗</span> FFI / Interop</a>
+        <a href="#wasm" class="sidebar-link"><span class="sl-icon">🌐</span> WebAssembly</a>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <main class="docs-content">
+
+      <h2 id="intro">Introduction</h2>
+      <p>Xininx is a modern, statically-typed, compiled programming language designed for safety, performance, and developer ergonomics. It compiles to native machine code via LLVM, offering performance comparable to C and C++ while providing memory safety guarantees at compile time.</p>
+      <p>Xininx is designed around three core principles: <strong>safety by default</strong> (no undefined behavior), <strong>zero-cost abstractions</strong> (you don't pay for what you don't use), and <strong>human-first syntax</strong> (readable and writable by real developers).</p>
+      <div class="callout callout-info">
+        <strong>New in v3.2.0:</strong> The async runtime has been completely rewritten, delivering 40% faster compile times and a new structured concurrency model. See the <a href="changelog.html#v320">changelog</a> for full details.
+      </div>
+
+      <h2 id="install">Installation</h2>
+      <p>The fastest way to install Xininx on any Unix system:</p>
+      <div class="doc-code-block">
+        <div class="dcb-header">
+          <div class="dcb-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+          <span class="dcb-title">terminal</span>
+          <button class="dcb-copy" onclick="copyDocCode(this)">Copy</button>
+        </div>
+        <div class="dcb-body">
+          <div><span class="tok-comment"># Install via the universal installer script</span></div>
+          <div><span class="tok-fn">curl</span> <span class="tok-plain">-fsSL https://get.xininx.dev | sh</span></div>
+          <div>&nbsp;</div>
+          <div><span class="tok-comment"># Verify installation</span></div>
+          <div><span class="tok-fn">xninc</span> <span class="tok-plain">--version</span></div>
+          <div><span class="tok-out">xninc 3.2.0 (stable, 2026-02-28)</span></div>
+        </div>
+      </div>
+      <p>For platform-specific instructions including Windows, macOS Homebrew, and Linux package managers, see the <a href="download.html">Downloads page</a>.</p>
+
+      <h2 id="hello">Hello, World</h2>
+      <p>Create a file named <code>main.xnx</code> and add:</p>
+      <div class="doc-code-block">
+        <div class="dcb-header">
+          <div class="dcb-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+          <span class="dcb-title">main.xnx</span>
+          <button class="dcb-copy" onclick="copyDocCode(this)">Copy</button>
+        </div>
+        <div class="dcb-body">
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">main</span>() {</div>
+          <div>&nbsp;&nbsp;<span class="tok-fn">println</span>(<span class="tok-str">"Hello, World!"</span>)</div>
+          <div>}</div>
+        </div>
+      </div>
+      <p>Run it with:</p>
+      <div class="doc-code-block">
+        <div class="dcb-header">
+          <div class="dcb-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+          <span class="dcb-title">terminal</span>
+          <button class="dcb-copy" onclick="copyDocCode(this)">Copy</button>
+        </div>
+        <div class="dcb-body">
+          <div><span class="tok-prompt">$</span> <span class="tok-fn">xninc</span> <span class="tok-plain">run main.xnx</span></div>
+          <div><span class="tok-out">Hello, World!</span></div>
+          <div>&nbsp;</div>
+          <div><span class="tok-comment"># Or compile to a binary</span></div>
+          <div><span class="tok-prompt">$</span> <span class="tok-fn">xninc</span> <span class="tok-plain">build main.xnx -o hello</span></div>
+          <div><span class="tok-prompt">$</span> <span class="tok-plain">./hello</span></div>
+          <div><span class="tok-out">Hello, World!</span></div>
+        </div>
+      </div>
+
+      <h2 id="syntax">Syntax Overview</h2>
+      <p>Xininx uses a clean, expression-oriented syntax. Everything is an expression — <code>if</code>, <code>match</code>, blocks, and even function bodies.</p>
+      <div class="doc-code-block">
+        <div class="dcb-header">
+          <div class="dcb-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+          <span class="dcb-title">syntax.xnx</span>
+          <button class="dcb-copy" onclick="copyDocCode(this)">Copy</button>
+        </div>
+        <div class="dcb-body">
+          <div><span class="tok-comment">// Let bindings — immutable by default</span></div>
+          <div><span class="tok-kw">let</span> <span class="tok-plain">x</span> = <span class="tok-num">42</span></div>
+          <div><span class="tok-kw">let</span> <span class="tok-plain">name</span>: <span class="tok-type">Str</span> = <span class="tok-str">"Alice"</span></div>
+          <div>&nbsp;</div>
+          <div><span class="tok-comment">// Mutable bindings use `mut`</span></div>
+          <div><span class="tok-kw">let</span> <span class="tok-kw">mut</span> <span class="tok-plain">count</span> = <span class="tok-num">0</span></div>
+          <div><span class="tok-plain">count</span> += <span class="tok-num">1</span></div>
+          <div>&nbsp;</div>
+          <div><span class="tok-comment">// if is an expression</span></div>
+          <div><span class="tok-kw">let</span> <span class="tok-plain">label</span> = <span class="tok-kw">if</span> <span class="tok-plain">x</span> &gt; <span class="tok-num">10</span> { <span class="tok-str">"big"</span> } <span class="tok-kw">else</span> { <span class="tok-str">"small"</span> }</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-comment">// String interpolation</span></div>
+          <div><span class="tok-fn">println</span>(<span class="tok-str">"\{name} counted to \{count}"</span>)</div>
+        </div>
+      </div>
+
+      <h2 id="types">Type System</h2>
+      <p>Xininx has a powerful, expressive type system with full type inference. You rarely need to annotate types — the compiler figures them out.</p>
+      <h3>Primitive Types</h3>
+      <table style="width:100%;border-collapse:collapse;margin:12px 0;">
+        <thead><tr style="background:var(--bg3)"><th style="padding:10px 14px;text-align:left;font-size:.78rem;color:var(--text3)">Type</th><th style="padding:10px 14px;text-align:left;font-size:.78rem;color:var(--text3)">Size</th><th style="padding:10px 14px;text-align:left;font-size:.78rem;color:var(--text3)">Description</th></tr></thead>
+        <tbody>
+          <tr style="border-top:1px solid var(--border)"><td style="padding:10px 14px"><code>Int</code></td><td style="padding:10px 14px;color:var(--text3)">64-bit</td><td style="padding:10px 14px;color:var(--text2)">Default signed integer</td></tr>
+          <tr style="border-top:1px solid var(--border)"><td style="padding:10px 14px"><code>i32 / i64 / u8 / u32</code></td><td style="padding:10px 14px;color:var(--text3)">varies</td><td style="padding:10px 14px;color:var(--text2)">Sized integer types</td></tr>
+          <tr style="border-top:1px solid var(--border)"><td style="padding:10px 14px"><code>f32 / f64</code></td><td style="padding:10px 14px;color:var(--text3)">32/64-bit</td><td style="padding:10px 14px;color:var(--text2)">Floating point numbers</td></tr>
+          <tr style="border-top:1px solid var(--border)"><td style="padding:10px 14px"><code>Bool</code></td><td style="padding:10px 14px;color:var(--text3)">1 byte</td><td style="padding:10px 14px;color:var(--text2)"><code>true</code> or <code>false</code></td></tr>
+          <tr style="border-top:1px solid var(--border)"><td style="padding:10px 14px"><code>Char</code></td><td style="padding:10px 14px;color:var(--text3)">4 bytes</td><td style="padding:10px 14px;color:var(--text2)">Unicode scalar value</td></tr>
+          <tr style="border-top:1px solid var(--border)"><td style="padding:10px 14px"><code>Str</code></td><td style="padding:10px 14px;color:var(--text3)">heap</td><td style="padding:10px 14px;color:var(--text2)">Owned UTF-8 string</td></tr>
+          <tr style="border-top:1px solid var(--border)"><td style="padding:10px 14px"><code>&amp;str</code></td><td style="padding:10px 14px;color:var(--text3)">ptr+len</td><td style="padding:10px 14px;color:var(--text2)">String slice (borrowed)</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="compiler" style="scroll-margin-top:80px">Compiler (xninc)</h2>
+      <p>The Xininx compiler <code>xninc</code> handles compilation, linking, running, testing, formatting, and documentation generation.</p>
+      <h3>Common Commands</h3>
+      <table class="cli-table">
+        <thead><tr><th>Command</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="cli-cmd">xninc run main.xnx</span></td><td>Compile and run in one step</td></tr>
+          <tr><td><span class="cli-cmd">xninc build main.xnx</span></td><td>Compile to binary (debug mode)</td></tr>
+          <tr><td><span class="cli-cmd">xninc build --release</span></td><td>Optimized release build</td></tr>
+          <tr><td><span class="cli-cmd">xninc test ./...</span></td><td>Run all tests recursively</td></tr>
+          <tr><td><span class="cli-cmd">xninc fmt</span></td><td>Format all source files</td></tr>
+          <tr><td><span class="cli-cmd">xninc doc</span></td><td>Generate HTML documentation</td></tr>
+          <tr><td><span class="cli-cmd">xninc check</span></td><td>Type-check without building</td></tr>
+        </tbody>
+      </table>
+      <h3>Compiler Flags</h3>
+      <table class="cli-table">
+        <thead><tr><th>Flag</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="cli-flag">--target &lt;triple&gt;</span></td><td>Compile for a specific target (e.g. <code>x86_64-linux-musl</code>, <code>wasm32-wasi</code>)</td></tr>
+          <tr><td><span class="cli-flag">--opt &lt;level&gt;</span></td><td>Optimization level: <code>none</code>, <code>size</code>, <code>speed</code> (default: <code>speed</code> on release)</td></tr>
+          <tr><td><span class="cli-flag">--emit llvm-ir</span></td><td>Emit LLVM IR instead of binary</td></tr>
+          <tr><td><span class="cli-flag">--emit asm</span></td><td>Emit assembly output</td></tr>
+          <tr><td><span class="cli-flag">-j &lt;N&gt;</span></td><td>Parallel compilation jobs (default: CPU count)</td></tr>
+          <tr><td><span class="cli-flag">--verbose</span></td><td>Show compilation pipeline details</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="stdlib">Standard Library</h2>
+      <p>The Xininx standard library is included with every installation. Import modules with <code>import "std/..."</code>.</p>
+      <div class="callout callout-success">
+        <strong>Full API docs</strong> are auto-generated from source. Run <code>xninc doc</code> in any project to generate browsable HTML docs for your project and all its dependencies.
+      </div>
+      <h3>Core Modules</h3>
+      <ul>
+        <li><code>std/io</code> — File I/O, stdio, buffered readers/writers</li>
+        <li><code>std/web</code> — HTTP/1.1 and HTTP/2 client and server</li>
+        <li><code>std/async</code> — Async runtime, green threads, spawn</li>
+        <li><code>std/async/channel</code> — Typed channels (bounded + unbounded)</li>
+        <li><code>std/collections</code> — HashMap, BTreeMap, Set, Queue, Deque</li>
+        <li><code>std/json</code> — JSON serialization/deserialization with <code>@derive(Json)</code></li>
+        <li><code>std/math</code> — Math functions, constants, random number generation</li>
+        <li><code>std/time</code> — Date, time, duration, instant</li>
+        <li><code>std/env</code> — Environment variables, process args, OS info</li>
+        <li><code>std/path</code> — File path manipulation, directory traversal</li>
+        <li><code>std/regex</code> — Regular expressions, compiled patterns</li>
+        <li><code>std/ffi</code> — Foreign function interface primitives</li>
+      </ul>
+
+      <h2 id="ffi">FFI / Interoperability</h2>
+      <p>Xininx provides zero-overhead FFI with C and C++. Use <code>@extern</code> to declare external functions:</p>
+      <div class="doc-code-block">
+        <div class="dcb-header">
+          <div class="dcb-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+          <span class="dcb-title">ffi_example.xnx</span>
+          <button class="dcb-copy" onclick="copyDocCode(this)">Copy</button>
+        </div>
+        <div class="dcb-body">
+          <div><span class="tok-comment">// Link against libm and call C functions directly</span></div>
+          <div><span class="tok-kw">@extern</span>(<span class="tok-str">"C"</span>) {</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">fn</span> <span class="tok-fn">sqrt</span>(<span class="tok-plain">x</span>: <span class="tok-type">f64</span>) <span class="tok-op">→</span> <span class="tok-type">f64</span></div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">fn</span> <span class="tok-fn">printf</span>(<span class="tok-plain">fmt</span>: <span class="tok-type">*const u8</span>, ...) <span class="tok-op">→</span> <span class="tok-type">i32</span></div>
+          <div>}</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">main</span>() {</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">let</span> <span class="tok-plain">result</span> = <span class="tok-kw">unsafe</span> { <span class="tok-fn">sqrt</span>(<span class="tok-num">16.0</span>) }</div>
+          <div>&nbsp;&nbsp;<span class="tok-fn">println</span>(<span class="tok-plain">result</span>) <span class="tok-comment">// 4.0</span></div>
+          <div>}</div>
+        </div>
+      </div>
+      <div class="callout callout-warning">
+        <strong>Safety note:</strong> FFI calls must be wrapped in <code>unsafe { }</code> blocks. The compiler cannot guarantee safety across the FFI boundary. Always validate inputs and outputs from C code.
+      </div>
+
+      <div style="margin-top:48px;padding-top:32px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div style="font-size:.84rem;color:var(--text3)">Last updated: Feb 28, 2026 · Xininx v3.2.0</div>
+        <div style="display:flex;gap:10px;">
+          <a href="changelog.html" style="font-size:.84rem;color:var(--accent)">📝 Changelog</a>
+          <a href="https://github.com" style="font-size:.84rem;color:var(--accent)">✏️ Edit on GitHub</a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<footer style="background:var(--bg2);border-top:1px solid var(--border);padding:28px clamp(16px,5vw,80px);">
+  <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <p style="font-size:.8rem;color:var(--text4)">© 2026 The Xininx Project · MIT License</p>
+    <div style="display:flex;gap:20px;">
+      <a href="../index.html" style="font-size:.8rem;color:var(--text4)">Home</a>
+      <a href="download.html" style="font-size:.8rem;color:var(--text4)">Downloads</a>
+      <a href="community.html" style="font-size:.8rem;color:var(--text4)">Community</a>
+      <a href="security.html" style="font-size:.8rem;color:var(--text4)">Security</a>
+    </div>
+  </div>
+</footer>
+
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div id="search-overlay">
+  <div class="search-modal">
+    <div class="search-input-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="Search docs…" />
+      <button class="search-close" onclick="closeSearch()">✕</button>
+    </div>
+    <div class="search-results">
+      <div class="search-result-item" onclick="location.href='#intro'"><span class="sri-icon">🚀</span><div><div class="sri-title">Introduction</div><div class="sri-sub">docs#intro</div></div></div>
+      <div class="search-result-item" onclick="location.href='#compiler'"><span class="sri-icon">⚙️</span><div><div class="sri-title">Compiler (xninc)</div><div class="sri-sub">docs#compiler</div></div></div>
+      <div class="search-result-item" onclick="location.href='#stdlib'"><span class="sri-icon">🔌</span><div><div class="sri-title">Standard Library</div><div class="sri-sub">docs#stdlib</div></div></div>
+      <div class="search-result-item" onclick="location.href='#ffi'"><span class="sri-icon">🔗</span><div><div class="sri-title">FFI / Interop</div><div class="sri-sub">docs#ffi</div></div></div>
+    </div>
+    <div class="search-footer"><span>↵ select</span><span>Esc close</span></div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+function copyDocCode(btn) {
+  const block = btn.closest('.doc-code-block').querySelector('.dcb-body');
+  const text = block.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  });
+}
+// Sidebar active link on scroll
+const sections = document.querySelectorAll('h2[id]');
+const sidebarLinks = document.querySelectorAll('.sidebar-link');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+  sidebarLinks.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + cur);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>

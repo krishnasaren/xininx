@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers — Xininx</title>
+
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d7a5f'/><text x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='monospace'>X</text></svg>" />
+
+  <style>
+    .job-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all .25s;
+    }
+    .job-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--card-hover);
+    }
+    .job-meta {
+      font-size: .75rem;
+      color: var(--text4);
+      display: flex;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .job-card h3 {
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="../index.html" class="nav-logo">
+    <div class="nav-logo-icon">X</div>
+    <span class="nav-logo-text">xininx<span class="nav-logo-dot">.</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="download.html">Downloads</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="forge.html">Forge</a></li>
+    <li><a href="learn.html">Learn Xininx</a></li>
+    <li><a href="community.html">Community</a></li>
+  </ul>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <a href="download.html" class="btn-nav-dl">⬇ Download</a>
+    <button class="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-hero" style="background:linear-gradient(135deg,var(--blue-bg),var(--accent-bg));">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><span>Careers</span></div>
+    <h1>💼 Careers</h1>
+    <p>Help build a next-generation systems language used by millions.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-header center">
+      <p class="section-eyebrow">Open Positions</p>
+      <h2 class="section-title">Join the Xininx team</h2>
+      <p class="section-sub">Fully remote · Competitive compensation · Open-source first</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;" class="reveal">
+
+      <div class="job-card">
+        <div class="job-meta"><span>Remote</span><span>Full-time</span><span>Engineering</span></div>
+        <h3>Compiler Engineer</h3>
+        <p>
+          Work on the Xininx compiler, optimizer, and LLVM backend.
+          Strong C++ and systems knowledge required.
+        </p>
+        <a href="#" style="font-weight:700;color:var(--accent)">View role →</a>
+      </div>
+
+      <div class="job-card">
+        <div class="job-meta"><span>Remote</span><span>Full-time</span><span>Platform</span></div>
+        <h3>Backend / Forge Engineer</h3>
+        <p>
+          Build and scale Forge: package registry, dependency resolution,
+          auth, and infrastructure.
+        </p>
+        <a href="#" style="font-weight:700;color:var(--accent)">View role →</a>
+      </div>
+
+      <div class="job-card">
+        <div class="job-meta"><span>Remote</span><span>Contract</span><span>Developer Experience</span></div>
+        <h3>Developer Advocate</h3>
+        <p>
+          Write docs, tutorials, examples, and engage with the community
+          across Discord, GitHub, and conferences.
+        </p>
+        <a href="#" style="font-weight:700;color:var(--accent)">View role →</a>
+      </div>
+
+    </div>
+
+    <div class="callout callout-info reveal" style="margin-top:48px;">
+      <strong>Don’t see your role?</strong>
+      We’re always interested in exceptional engineers.
+      Email <span class="mono">careers@xininx.dev</span>.
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2026 The Xininx Project · MIT License</p>
+      <div class="footer-badge"><span class="fb-dot"></span>Hiring worldwide</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Xininx News &amp; Updates</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d7a5f'/><text x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='monospace'>X</text></svg>" />
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">X</div><span class="nav-logo-text">xininx<span class="nav-logo-dot">.</span></span></a>
+  <ul class="nav-links">
+    <li><a href="download.html">Downloads</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="forge.html">Forge</a></li>
+    <li><a href="learn.html">Learn Xininx</a></li>
+    <li><a href="community.html">Community</a></li>
+  </ul>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <a href="download.html" class="btn-nav-dl">⬇ Download</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="download.html" class="mob-dl-btn">⬇ Download Xininx</a>
+  <a href="../index.html">🏠 Home</a>
+  <a href="docs.html">📖 Docs</a>
+  <a href="community.html">💬 Community</a>
+</div>
+
+<div class="page-hero" style="background:linear-gradient(135deg,var(--accent-bg),var(--blue-bg));">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><span>Blog</span></div>
+    <h1>📰 Blog</h1>
+    <p>Release notes, technical deep-dives, community highlights, tutorials, and news from the Xininx team.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div class="tags-row reveal">
+      <button class="tag-btn active" onclick="filterBlog(this,'all')">All Posts</button>
+      <button class="tag-btn" onclick="filterBlog(this,'release')">Releases</button>
+      <button class="tag-btn" onclick="filterBlog(this,'tutorial')">Tutorials</button>
+      <button class="tag-btn" onclick="filterBlog(this,'internals')">Internals</button>
+      <button class="tag-btn" onclick="filterBlog(this,'community')">Community</button>
+    </div>
+
+    <!-- Featured post -->
+    <div style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:40px;display:grid;grid-template-columns:1fr 1.6fr;" class="reveal" data-cat="release">
+      <div style="background:linear-gradient(135deg,var(--accent-bg),var(--blue-bg));display:grid;place-items:center;font-size:5rem;min-height:240px;">🚀</div>
+      <div style="padding:36px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <span style="background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:6px;text-transform:uppercase;letter-spacing:.06em;">Release</span>
+          <span style="font-size:.78rem;color:var(--accent)">Featured</span>
+        </div>
+        <h2 style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:900;margin-bottom:12px;line-height:1.25;">Xininx 3.2.0: New Async Runtime, 40% Faster Builds</h2>
+        <p style="font-size:.9rem;color:var(--text2);line-height:1.72;margin-bottom:20px;">After 8 months of development, Xininx 3.2.0 ships with a completely rewritten async executor based on work-stealing, parallel dependency resolution in Forge, WASM thread support, dramatically improved error messages, and much more.</p>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--accent-bg);display:grid;place-items:center;font-size:.72rem;color:var(--accent);font-weight:800;">TC</div>
+            <span style="font-size:.82rem;color:var(--text3);">The Xininx Team</span>
+          </div>
+          <span style="font-size:.8rem;color:var(--text4);">Feb 28, 2026</span>
+          <span style="font-size:.8rem;color:var(--text4);">⏱ 8 min read</span>
+          <a href="changelog.html#v320" style="margin-left:auto;font-size:.84rem;font-weight:700;color:var(--accent);">Read post →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blog cards -->
+    <div style="display:flex;flex-direction:column;gap:18px;" id="blog-list">
+
+      <div class="blog-card reveal" data-cat="internals">
+        <div class="blog-card-thumb" style="background:linear-gradient(135deg,var(--blue-bg),var(--bg3))">⚡</div>
+        <div class="blog-card-body">
+          <div class="blog-card-tag">Internals</div>
+          <h3>How We Made the xninc Compiler 40% Faster in 6 Months</h3>
+          <p>A detailed post-mortem on the profiling work, architectural decisions, and specific LLVM optimizations that made Xininx 3.2.0 compile dramatically faster than 3.1.</p>
+          <div class="blog-card-foot">
+            <div class="blog-card-author"><div class="blog-avatar">AK</div>Aria Kovacs</div>
+            <span class="blog-card-date">Feb 18, 2026 · 12 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card reveal" data-cat="tutorial">
+        <div class="blog-card-thumb" style="background:linear-gradient(135deg,var(--accent-bg),var(--bg3))">🌐</div>
+        <div class="blog-card-body">
+          <div class="blog-card-tag">Tutorial</div>
+          <h3>Building a Real-time Chat App with Xininx + WebSockets</h3>
+          <p>Step-by-step guide to building a production-ready chat server handling 10,000 concurrent WebSocket connections using xpress and the ws package from Forge.</p>
+          <div class="blog-card-foot">
+            <div class="blog-card-author"><div class="blog-avatar">JN</div>Jin Nguyen</div>
+            <span class="blog-card-date">Feb 10, 2026 · 18 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card reveal" data-cat="community">
+        <div class="blog-card-thumb" style="background:linear-gradient(135deg,var(--purple-bg),var(--bg3))">🎤</div>
+        <div class="blog-card-body">
+          <div class="blog-card-tag">Community</div>
+          <h3>XininxConf 2026 CFP is Open — Submit Your Talk!</h3>
+          <p>We're accepting talk proposals for XininxConf 2026 in Berlin. Topics: language design, systems programming, web dev, ML, tooling, and community stories. Deadline April 15.</p>
+          <div class="blog-card-foot">
+            <div class="blog-card-author"><div class="blog-avatar">MR</div>Maya Ruiz</div>
+            <span class="blog-card-date">Feb 12, 2026 · 4 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card reveal" data-cat="internals">
+        <div class="blog-card-thumb" style="background:linear-gradient(135deg,var(--orange-bg),var(--bg3))">🔒</div>
+        <div class="blog-card-body">
+          <div class="blog-card-tag">Internals</div>
+          <h3>A Deep Dive into Xininx's Borrow Checker</h3>
+          <p>How the Xininx borrow checker works under the hood, how it differs from Rust's, what trade-offs we made for ergonomics, and how we plan to extend it in v4.0.</p>
+          <div class="blog-card-foot">
+            <div class="blog-card-author"><div class="blog-avatar">SL</div>Sam Lee</div>
+            <span class="blog-card-date">Jan 28, 2026 · 22 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card reveal" data-cat="tutorial">
+        <div class="blog-card-thumb" style="background:linear-gradient(135deg,var(--red-bg),var(--bg3))">🤖</div>
+        <div class="blog-card-body">
+          <div class="blog-card-tag">Tutorial</div>
+          <h3>Training a Neural Network from Scratch in Xininx</h3>
+          <p>Using ml-core to build, train, and deploy a simple image classification model entirely in Xininx — no Python needed. Includes CUDA acceleration and ONNX export.</p>
+          <div class="blog-card-foot">
+            <div class="blog-card-author"><div class="blog-avatar">PR</div>Priya Reddy</div>
+            <span class="blog-card-date">Jan 15, 2026 · 25 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card reveal" data-cat="release">
+        <div class="blog-card-thumb" style="background:linear-gradient(135deg,var(--accent-bg),var(--bg3))">📋</div>
+        <div class="blog-card-body">
+          <div class="blog-card-tag">Release</div>
+          <h3>Xininx 3.1.4 Security Patch Release</h3>
+          <p>Xininx 3.1.4 addresses two security vulnerabilities in the standard library's HTTP client and one potential memory issue in the async channel implementation.</p>
+          <div class="blog-card-foot">
+            <div class="blog-card-author"><div class="blog-avatar">TC</div>The Xininx Team</div>
+            <span class="blog-card-date">Jan 10, 2026 · 3 min read</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Newsletter CTA -->
+    <div style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:16px;padding:40px;text-align:center;margin-top:60px;" class="reveal">
+      <div style="font-size:2.5rem;margin-bottom:16px;">📬</div>
+      <h2 style="font-family:'Fraunces',serif;font-size:1.5rem;font-weight:900;margin-bottom:10px;">Stay up to date</h2>
+      <p style="color:var(--text2);font-size:.92rem;margin-bottom:24px;">Monthly newsletter with releases, tutorials, and community highlights. 85K subscribers. No spam, ever.</p>
+      <div style="display:flex;gap:10px;max-width:400px;margin:0 auto;">
+        <input type="email" placeholder="your@email.com" style="flex:1;padding:11px 16px;border-radius:9px;border:1.5px solid var(--border);background:var(--bg);font-family:inherit;font-size:.9rem;color:var(--text);outline:none;" />
+        <button onclick="this.textContent='✓ Subscribed!'" style="padding:11px 20px;border-radius:9px;background:var(--accent);color:#fff;border:none;font-weight:700;font-size:.9rem;cursor:pointer;">Subscribe</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer style="background:var(--bg2);border-top:1px solid var(--border);padding:28px clamp(16px,5vw,80px);">
+  <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <p style="font-size:.8rem;color:var(--text4)">© 2026 The Xininx Project · MIT License</p>
+    <div style="display:flex;gap:20px;"><a href="../index.html" style="font-size:.8rem;color:var(--text4)">Home</a><a href="community.html" style="font-size:.8rem;color:var(--text4)">Community</a></div>
+  </div>
+</footer>
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="../js/main.js"></script>
+<script>
+function filterBlog(btn, cat) {
+  document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('[data-cat]').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

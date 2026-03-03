@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IDE Extensions — Xininx Editor Support</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d7a5f'/><text x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='monospace'>X</text></svg>" />
+  <style>
+    .ext-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .ext-card {
+      background: var(--card-bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 28px 26px;
+      transition: all .25s; display: flex; flex-direction: column; gap: 14px;
+    }
+    .ext-card:hover { transform: translateY(-3px); box-shadow: var(--card-hover); border-color: var(--border2); }
+    .ext-header { display: flex; align-items: center; gap: 14px; }
+    .ext-logo {
+      width: 54px; height: 54px; border-radius: 14px;
+      display: grid; place-items: center; font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .ext-name { font-weight: 800; font-size: 1.05rem; margin-bottom: 3px; }
+    .ext-editor { font-size: .78rem; color: var(--text3); }
+    .ext-official { font-size: .7rem; font-weight: 700; background: var(--accent); color: #fff; padding: 2px 8px; border-radius: 5px; }
+    .ext-desc { font-size: .87rem; color: var(--text2); line-height: 1.68; }
+    .feature-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip { font-size: .74rem; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--bg3); color: var(--text2); }
+    .ext-footer { display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap; }
+    .ext-install-btn {
+      flex: 1; padding: 10px; border-radius: 9px;
+      background: var(--accent); color: #fff;
+      font-size: .86rem; font-weight: 700;
+      border: none; cursor: pointer; text-align: center;
+      transition: all .2s; text-decoration: none;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ext-install-btn:hover { opacity: .88; }
+    .ext-gh-btn {
+      padding: 10px 16px; border-radius: 9px;
+      border: 1.5px solid var(--border); background: var(--bg3);
+      color: var(--text2); font-size: .84rem; font-weight: 600;
+      cursor: pointer; transition: all .2s; text-decoration: none;
+      display: flex; align-items: center;
+    }
+    .ext-gh-btn:hover { background: var(--bg4); }
+    .lsp-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 24px 0; }
+    .lsp-feat {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: var(--card-bg); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 16px;
+    }
+    .lsp-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .lsp-feat h4 { font-weight: 700; font-size: .9rem; margin-bottom: 4px; }
+    .lsp-feat p { font-size: .82rem; color: var(--text2); line-height: 1.55; }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">X</div><span class="nav-logo-text">xininx<span class="nav-logo-dot">.</span></span></a>
+  <ul class="nav-links">
+    <li><a href="download.html">Downloads</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="forge.html">Forge</a></li>
+    <li><a href="learn.html">Learn Xininx</a></li>
+    <li><a href="community.html">Community</a></li>
+  </ul>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <a href="download.html" class="btn-nav-dl">⬇ Download</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="download.html" class="mob-dl-btn">⬇ Download Xininx</a>
+  <a href="../index.html">🏠 Home</a>
+  <a href="docs.html">📖 Docs</a>
+</div>
+
+<div class="page-hero" style="background:linear-gradient(135deg,var(--purple-bg),var(--blue-bg));">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><span>IDE Extensions</span></div>
+    <h1>🛠️ IDE Extensions</h1>
+    <p>First-class editor support for Xininx. Powered by the official Language Server Protocol (LSP) implementation — <code style="font-size:.9rem;background:rgba(0,0,0,.1);padding:2px 6px;border-radius:4px">xlsp</code>.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- LSP features -->
+    <div class="section-header">
+      <p class="section-eyebrow">Language Server</p>
+      <h2 class="section-title">What xlsp gives you</h2>
+      <p class="section-sub">The Xininx Language Server (<code>xlsp</code>) is included with every Xininx installation and powers all editor extensions.</p>
+    </div>
+    <div class="lsp-features reveal">
+      <div class="lsp-feat"><div class="lsp-icon">🔤</div><div><h4>Autocomplete</h4><p>Context-aware completions for variables, methods, types, and keywords. Sub-100ms response time.</p></div></div>
+      <div class="lsp-feat"><div class="lsp-icon">🏷️</div><div><h4>Type Hints</h4><p>Inline type annotations shown as virtual text. Hover to see full type signatures with docs.</p></div></div>
+      <div class="lsp-feat"><div class="lsp-icon">🔴</div><div><h4>Inline Errors</h4><p>Compiler errors and warnings shown inline as you type, before you save. No waiting.</p></div></div>
+      <div class="lsp-feat"><div class="lsp-icon">🔍</div><div><h4>Go to Definition</h4><p>Jump to any function, type, or variable definition. Works across files and Forge packages.</p></div></div>
+      <div class="lsp-feat"><div class="lsp-icon">📖</div><div><h4>Hover Docs</h4><p>Hover over any symbol to see its full documentation, type signature, and examples.</p></div></div>
+      <div class="lsp-feat"><div class="lsp-icon">🔄</div><div><h4>Rename Refactor</h4><p>Safely rename symbols across your entire project with a single keystroke. Understands scope.</p></div></div>
+      <div class="lsp-feat"><div class="lsp-icon">🧹</div><div><h4>Format on Save</h4><p>Auto-format with <code>xfmt</code> on every save. Configurable via <code>xfmt.toml</code>.</p></div></div>
+      <div class="lsp-feat"><div class="lsp-icon">🔎</div><div><h4>Find References</h4><p>Find all usages of any symbol across the entire project. Works with generics and traits.</p></div></div>
+    </div>
+
+    <!-- Extensions -->
+    <div class="section-header" style="margin-top:72px;">
+      <p class="section-eyebrow">Available Extensions</p>
+      <h2 class="section-title">Choose your editor</h2>
+    </div>
+    <div class="ext-grid reveal">
+
+      <div class="ext-card">
+        <div class="ext-header">
+          <div class="ext-logo" style="background:linear-gradient(135deg,#007acc,#0055a4)">VS</div>
+          <div>
+            <div class="ext-name">Xininx for VS Code <span class="ext-official">Official</span></div>
+            <div class="ext-editor">Visual Studio Code · 480K installs</div>
+          </div>
+        </div>
+        <p class="ext-desc">The official, feature-complete Xininx extension. Backed by xlsp with full autocomplete, diagnostics, debugging via DAP, task runner integration, and an embedded Forge panel.</p>
+        <div class="feature-chips">
+          <span class="chip">Autocomplete</span>
+          <span class="chip">Debug (DAP)</span>
+          <span class="chip">Forge panel</span>
+          <span class="chip">Code actions</span>
+          <span class="chip">Test runner</span>
+        </div>
+        <div class="ext-footer">
+          <a href="#" class="ext-install-btn">⬇ Install from Marketplace</a>
+          <a href="#" class="ext-gh-btn">🐙 GitHub</a>
+        </div>
+      </div>
+
+      <div class="ext-card">
+        <div class="ext-header">
+          <div class="ext-logo" style="background:linear-gradient(135deg,#fc801d,#fca026)">IJ</div>
+          <div>
+            <div class="ext-name">Xininx IntelliJ Plugin <span class="ext-official">Official</span></div>
+            <div class="ext-editor">JetBrains IDEs · 120K installs</div>
+          </div>
+        </div>
+        <p class="ext-desc">Full Xininx support for IntelliJ IDEA, CLion, and all JetBrains IDEs. Deep IDE integration with inspections, quick-fixes, structural search, and run configurations.</p>
+        <div class="feature-chips">
+          <span class="chip">Smart completion</span>
+          <span class="chip">Inspections</span>
+          <span class="chip">Quick-fixes</span>
+          <span class="chip">Run configs</span>
+        </div>
+        <div class="ext-footer">
+          <a href="#" class="ext-install-btn">⬇ Install from JetBrains</a>
+          <a href="#" class="ext-gh-btn">🐙 GitHub</a>
+        </div>
+      </div>
+
+      <div class="ext-card">
+        <div class="ext-header">
+          <div class="ext-logo" style="background:linear-gradient(135deg,#3c3c3c,#5c5c5c)">NV</div>
+          <div>
+            <div class="ext-name">xininx.nvim</div>
+            <div class="ext-editor">Neovim · Community</div>
+          </div>
+        </div>
+        <p class="ext-desc">Neovim plugin via nvim-lspconfig. Ships with Tree-sitter grammar for accurate syntax highlighting and full xlsp integration. Works with Mason, LazyVim, and NvChad.</p>
+        <div class="feature-chips">
+          <span class="chip">Tree-sitter</span>
+          <span class="chip">LSP</span>
+          <span class="chip">Telescope</span>
+          <span class="chip">Mason</span>
+        </div>
+        <div class="ext-footer">
+          <a href="#" class="ext-install-btn">⬇ Install via lazy.nvim</a>
+          <a href="#" class="ext-gh-btn">🐙 GitHub</a>
+        </div>
+      </div>
+
+      <div class="ext-card">
+        <div class="ext-header">
+          <div class="ext-logo" style="background:linear-gradient(135deg,#e8832a,#c36e22)">EM</div>
+          <div>
+            <div class="ext-name">xininx-mode</div>
+            <div class="ext-editor">Emacs · Community</div>
+          </div>
+        </div>
+        <p class="ext-desc">Major mode for Emacs with eglot/lsp-mode support, flycheck integration, and custom faces for Xininx syntax. Available on MELPA.</p>
+        <div class="feature-chips">
+          <span class="chip">eglot</span>
+          <span class="chip">lsp-mode</span>
+          <span class="chip">flycheck</span>
+          <span class="chip">MELPA</span>
+        </div>
+        <div class="ext-footer">
+          <a href="#" class="ext-install-btn">⬇ Install from MELPA</a>
+          <a href="#" class="ext-gh-btn">🐙 GitHub</a>
+        </div>
+      </div>
+
+      <div class="ext-card">
+        <div class="ext-header">
+          <div class="ext-logo" style="background:linear-gradient(135deg,#2f85c6,#1c6aa6)">SL</div>
+          <div>
+            <div class="ext-name">Xininx Sublime</div>
+            <div class="ext-editor">Sublime Text 4 · Community</div>
+          </div>
+        </div>
+        <p class="ext-desc">Syntax highlighting, snippets, and LSP support via LSP-xininx package for Sublime Text 4. Available through Package Control.</p>
+        <div class="feature-chips">
+          <span class="chip">Syntax</span>
+          <span class="chip">Snippets</span>
+          <span class="chip">LSP</span>
+          <span class="chip">Pkg Control</span>
+        </div>
+        <div class="ext-footer">
+          <a href="#" class="ext-install-btn">⬇ Package Control</a>
+          <a href="#" class="ext-gh-btn">🐙 GitHub</a>
+        </div>
+      </div>
+
+      <div class="ext-card">
+        <div class="ext-header">
+          <div class="ext-logo" style="background:linear-gradient(135deg,#888,#555)">⌨️</div>
+          <div>
+            <div class="ext-name">Any LSP Editor</div>
+            <div class="ext-editor">Helix, Zed, Kate, and more</div>
+          </div>
+        </div>
+        <p class="ext-desc">Any editor supporting the Language Server Protocol can use xlsp directly. Start the server with <code>xlsp --stdio</code> and configure your editor's LSP client.</p>
+        <div class="feature-chips">
+          <span class="chip">Helix</span>
+          <span class="chip">Zed</span>
+          <span class="chip">Kate</span>
+          <span class="chip">Any LSP</span>
+        </div>
+        <div class="ext-footer">
+          <a href="docs.html#lsp-setup" class="ext-install-btn">📖 LSP Setup Guide</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Manual LSP setup -->
+    <div style="margin-top:56px;" class="reveal">
+      <h2 style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:900;margin-bottom:16px">Manual LSP Setup</h2>
+      <p style="font-size:.9rem;color:var(--text2);margin-bottom:20px;">If your editor isn't listed above, start xlsp manually and configure it as a generic LSP client:</p>
+      <div class="doc-code-block">
+        <div class="dcb-header">
+          <div class="dcb-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+          <span class="dcb-title">terminal</span>
+        </div>
+        <div class="dcb-body">
+          <div><span class="tok-comment"># Verify xlsp is available (installed with Xininx)</span></div>
+          <div><span class="tok-fn">xlsp</span> <span class="tok-plain">--version</span></div>
+          <div><span class="tok-out">xlsp 3.2.0 (Xininx Language Server)</span></div>
+          <div>&nbsp;</div>
+          <div><span class="tok-comment"># Start in stdio mode (for editors that need a command)</span></div>
+          <div><span class="tok-fn">xlsp</span> <span class="tok-plain">--stdio</span></div>
+          <div>&nbsp;</div>
+          <div><span class="tok-comment"># Start as a TCP server (some editors prefer this)</span></div>
+          <div><span class="tok-fn">xlsp</span> <span class="tok-plain">--tcp --port 7658</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer style="background:var(--bg2);border-top:1px solid var(--border);padding:28px clamp(16px,5vw,80px);">
+  <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <p style="font-size:.8rem;color:var(--text4)">© 2026 The Xininx Project · MIT License</p>
+    <div style="display:flex;gap:20px;"><a href="../index.html" style="font-size:.8rem;color:var(--text4)">Home</a><a href="docs.html" style="font-size:.8rem;color:var(--text4)">Docs</a></div>
+  </div>
+</footer>
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="../js/main.js"></script>
+</body>
+</html>

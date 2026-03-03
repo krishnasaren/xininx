@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Showcase — Projects Built with Xininx</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d7a5f'/><text x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='monospace'>X</text></svg>" />
+  <style>
+    .showcase-full-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .sc-full-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all .25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .sc-full-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--card-hover);
+      border-color: var(--border2);
+    }
+    .sc-banner {
+      height: 120px;
+      display: grid;
+      place-items: center;
+      font-size: 3.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sc-body { padding: 22px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .sc-header { display: flex; align-items: center; gap: 10px; }
+    .sc-project-name { font-weight: 800; font-size: 1.02rem; }
+    .sc-category {
+      font-size: .72rem; font-weight: 700; padding: 2px 9px;
+      border-radius: 99px; text-transform: uppercase; letter-spacing: .05em;
+      margin-left: auto;
+    }
+    .sc-full-card p { font-size: .84rem; color: var(--text2); line-height: 1.65; flex: 1; }
+    .sc-footer { display: flex; align-items: center; gap: 10px; margin-top: auto; flex-wrap: wrap; }
+    .sc-stars { font-size: .78rem; color: var(--orange); font-weight: 600; }
+    .sc-lang { font-size: .76rem; color: var(--text4); }
+    .sc-link { margin-left: auto; font-size: .82rem; font-weight: 700; color: var(--accent); }
+    .sc-link:hover { text-decoration: underline; }
+    .submit-box {
+      background: linear-gradient(135deg, var(--accent-bg), var(--blue-bg));
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 48px;
+      text-align: center;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">X</div><span class="nav-logo-text">xininx<span class="nav-logo-dot">.</span></span></a>
+  <ul class="nav-links">
+    <li><a href="download.html">Downloads</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="forge.html">Forge</a></li>
+    <li><a href="learn.html">Learn Xininx</a></li>
+    <li><a href="community.html">Community</a></li>
+  </ul>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <a href="download.html" class="btn-nav-dl">⬇ Download</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="download.html" class="mob-dl-btn">⬇ Download Xininx</a>
+  <a href="../index.html">🏠 Home</a>
+  <a href="docs.html">📖 Docs</a>
+  <a href="community.html">💬 Community</a>
+</div>
+
+<div class="page-hero" style="background:linear-gradient(135deg,var(--blue-bg),var(--purple-bg));">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><span>Showcase</span></div>
+    <h1>✨ Showcase</h1>
+    <p>Real projects built by the Xininx community — from production web servers to machine learning frameworks, game engines and developer tools.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div class="tags-row reveal">
+      <button class="tag-btn active" onclick="filterShowcase(this,'all')">All Projects</button>
+      <button class="tag-btn" onclick="filterShowcase(this,'web')">Web</button>
+      <button class="tag-btn" onclick="filterShowcase(this,'ml')">AI / ML</button>
+      <button class="tag-btn" onclick="filterShowcase(this,'games')">Games</button>
+      <button class="tag-btn" onclick="filterShowcase(this,'tools')">Tools</button>
+      <button class="tag-btn" onclick="filterShowcase(this,'systems')">Systems</button>
+    </div>
+
+    <div class="showcase-full-grid reveal" id="showcase-grid">
+
+      <div class="sc-full-card" data-cat="web">
+        <div class="sc-banner" style="background:linear-gradient(135deg,var(--accent-bg),var(--bg3))">🌐</div>
+        <div class="sc-body">
+          <div class="sc-header"><span class="sc-project-name">Nexus Web Server</span><span class="sc-category" style="background:var(--accent-bg);color:var(--accent)">Web</span></div>
+          <p>A production-grade HTTP/2 web server delivering 800K req/s on a single thread. Powers several Fortune 500 internal platforms. Full TLS, HTTP/2 push, and WebSocket support.</p>
+          <div class="sc-footer">
+            <span class="sc-stars">⭐ 8.4K</span>
+            <span class="sc-lang">100% Xininx</span>
+            <a href="#" class="sc-link">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-full-card" data-cat="ml">
+        <div class="sc-banner" style="background:linear-gradient(135deg,var(--blue-bg),var(--bg3))">🤖</div>
+        <div class="sc-body">
+          <div class="sc-header"><span class="sc-project-name">XinML</span><span class="sc-category" style="background:var(--blue-bg);color:var(--blue)">AI / ML</span></div>
+          <p>Full machine learning framework with CUDA/Metal GPU acceleration, automatic differentiation, and ONNX model export. Achieves 2× PyTorch speed on transformer inference benchmarks.</p>
+          <div class="sc-footer">
+            <span class="sc-stars">⭐ 12.1K</span>
+            <span class="sc-lang">Xininx + CUDA C</span>
+            <a href="#" class="sc-link">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-full-card" data-cat="games">
+        <div class="sc-banner" style="background:linear-gradient(135deg,var(--purple-bg),var(--bg3))">🎮</div>
+        <div class="sc-body">
+          <div class="sc-header"><span class="sc-project-name">Forge Engine</span><span class="sc-category" style="background:var(--purple-bg);color:var(--purple)">Games</span></div>
+          <p>Entity-Component-System 3D game engine with a built-in physics simulator, PBR renderer, and scripting API. Used by three indie studios in commercial releases.</p>
+          <div class="sc-footer">
+            <span class="sc-stars">⭐ 6.7K</span>
+            <span class="sc-lang">100% Xininx</span>
+            <a href="#" class="sc-link">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-full-card" data-cat="tools">
+        <div class="sc-banner" style="background:linear-gradient(135deg,var(--orange-bg),var(--bg3))">⚙️</div>
+        <div class="sc-body">
+          <div class="sc-header"><span class="sc-project-name">xCLI</span><span class="sc-category" style="background:var(--orange-bg);color:var(--orange)">Tools</span></div>
+          <p>Framework for building polished, production-quality CLI tools. Features: automatic help generation, tab-completion, progress bars, rich terminal output, and structured config files.</p>
+          <div class="sc-footer">
+            <span class="sc-stars">⭐ 4.2K</span>
+            <span class="sc-lang">100% Xininx</span>
+            <a href="#" class="sc-link">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-full-card" data-cat="systems">
+        <div class="sc-banner" style="background:linear-gradient(135deg,var(--red-bg),var(--bg3))">🖥️</div>
+        <div class="sc-body">
+          <div class="sc-header"><span class="sc-project-name">Kernel-X</span><span class="sc-category" style="background:var(--red-bg);color:var(--red)">Systems</span></div>
+          <p>An experimental OS microkernel written entirely in Xininx with no unsafe code. Demonstrates that high-level safety guarantees can coexist with bare-metal kernel development.</p>
+          <div class="sc-footer">
+            <span class="sc-stars">⭐ 9.8K</span>
+            <span class="sc-lang">Xininx + Assembly</span>
+            <a href="#" class="sc-link">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-full-card" data-cat="web">
+        <div class="sc-banner" style="background:linear-gradient(135deg,var(--accent-bg),var(--blue-bg))">📨</div>
+        <div class="sc-body">
+          <div class="sc-header"><span class="sc-project-name">MailFlow</span><span class="sc-category" style="background:var(--accent-bg);color:var(--accent)">Web</span></div>
+          <p>High-throughput transactional email service handling 2M emails/day. Built on Xininx + SMTP + async queues. Fully open source alternative to SendGrid.</p>
+          <div class="sc-footer">
+            <span class="sc-stars">⭐ 3.1K</span>
+            <span class="sc-lang">100% Xininx</span>
+            <a href="#" class="sc-link">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-full-card" data-cat="tools">
+        <div class="sc-banner" style="background:linear-gradient(135deg,var(--blue-bg),var(--purple-bg))">🔍</div>
+        <div class="sc-body">
+          <div class="sc-header"><span class="sc-project-name">ripx</span><span class="sc-category" style="background:var(--blue-bg);color:var(--blue)">Tools</span></div>
+          <p>Blazing-fast text search tool — 2× faster than ripgrep on cold cache benchmarks. Multi-threaded, regex-aware, .gitignore-respecting. Written as a Xininx showcase project.</p>
+          <div class="sc-footer">
+            <span class="sc-stars">⭐ 5.6K</span>
+            <span class="sc-lang">100% Xininx</span>
+            <a href="#" class="sc-link">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-full-card" data-cat="ml">
+        <div class="sc-banner" style="background:linear-gradient(135deg,var(--purple-bg),var(--bg3))">📊</div>
+        <div class="sc-body">
+          <div class="sc-header"><span class="sc-project-name">DataPipeline</span><span class="sc-category" style="background:var(--purple-bg);color:var(--purple)">AI / ML</span></div>
+          <p>Stream-processing framework for real-time ML data pipelines. Handles 1M events/s on commodity hardware with sub-millisecond latency using Xininx's async runtime.</p>
+          <div class="sc-footer">
+            <span class="sc-stars">⭐ 2.9K</span>
+            <span class="sc-lang">100% Xininx</span>
+            <a href="#" class="sc-link">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-full-card" data-cat="systems">
+        <div class="sc-banner" style="background:linear-gradient(135deg,var(--orange-bg),var(--bg3))">🗄️</div>
+        <div class="sc-body">
+          <div class="sc-header"><span class="sc-project-name">StorageX</span><span class="sc-category" style="background:var(--orange-bg);color:var(--orange)">Systems</span></div>
+          <p>Embedded key-value store with ACID guarantees and a B-tree storage engine. Under 500KB binary size. Embeds into any Xininx project with a single <code>forge add storagex</code>.</p>
+          <div class="sc-footer">
+            <span class="sc-stars">⭐ 3.7K</span>
+            <span class="sc-lang">100% Xininx</span>
+            <a href="#" class="sc-link">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Submit your project -->
+    <div class="submit-box reveal">
+      <div style="font-size:3rem;margin-bottom:16px">🚀</div>
+      <h2 style="font-family:'Fraunces',serif;font-size:1.8rem;font-weight:900;margin-bottom:10px;">Built something with Xininx?</h2>
+      <p style="color:var(--text2);font-size:.95rem;margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto;">Submit your project to the showcase! Open source projects are prioritized, but commercial projects are welcome too. Requirements: must be substantially written in Xininx and publicly visible.</p>
+      <a href="https://github.com" class="btn-hero-primary" style="display:inline-flex;padding:12px 28px;">Submit Your Project →</a>
+    </div>
+
+  </div>
+</section>
+
+<footer style="background:var(--bg2);border-top:1px solid var(--border);padding:28px clamp(16px,5vw,80px);">
+  <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <p style="font-size:.8rem;color:var(--text4)">© 2026 The Xininx Project · MIT License</p>
+    <div style="display:flex;gap:20px;"><a href="../index.html" style="font-size:.8rem;color:var(--text4)">Home</a><a href="community.html" style="font-size:.8rem;color:var(--text4)">Community</a></div>
+  </div>
+</footer>
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="../js/main.js"></script>
+<script>
+function filterShowcase(btn, cat) {
+  document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.sc-full-card').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'flex' : 'none';
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn Xininx — Tutorials, Guides &amp; Resources</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d7a5f'/><text x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='monospace'>X</text></svg>" />
+  <style>
+    .track-card {
+      background: var(--card-bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 28px; transition: all .25s;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .track-card:hover { transform: translateY(-4px); box-shadow: var(--card-hover); border-color: var(--border2); }
+    .track-header { display: flex; align-items: flex-start; gap: 14px; }
+    .track-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 1.4rem; flex-shrink: 0; }
+    .track-title { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 900; margin-bottom: 4px; }
+    .track-subtitle { font-size: .82rem; color: var(--text3); }
+    .track-steps { display: flex; flex-direction: column; gap: 6px; }
+    .track-step {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px; border-radius: 8px;
+      background: var(--bg3); font-size: .84rem; color: var(--text2);
+      cursor: pointer; transition: background .15s;
+    }
+    .track-step:hover { background: var(--bg4); }
+    .track-step .ts-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--accent-bg); color: var(--accent);
+      display: grid; place-items: center; font-size: .72rem; font-weight: 800;
+      flex-shrink: 0;
+    }
+    .track-step .ts-done { background: var(--accent); color: #fff; }
+    .track-cta { margin-top: auto; }
+    .cheatsheet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .cheat-card { background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 14px; overflow: hidden; }
+    .cheat-header { padding: 12px 16px; background: rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.05); font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: rgba(255,255,255,.4); }
+    .cheat-body { padding: 16px 18px; font-family: 'JetBrains Mono', monospace; font-size: .8rem; line-height: 1.9;color : #ffffff; }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .video-card { background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; transition: all .25s; cursor: pointer; }
+    .video-card:hover { transform: translateY(-3px); box-shadow: var(--card-hover); }
+    .video-thumb { height: 140px; background: linear-gradient(135deg, var(--bg3), var(--bg4)); display: grid; place-items: center; font-size: 2.8rem; position: relative; }
+    .play-btn { position: absolute; width: 48px; height: 48px; border-radius: 50%; background: rgba(0,0,0,.5); display: grid; place-items: center; color: #fff; font-size: 1.2rem; }
+    .video-body { padding: 16px; }
+    .video-body h4 { font-weight: 700; font-size: .9rem; margin-bottom: 6px; }
+    .video-meta { display: flex; gap: 10px; font-size: .76rem; color: var(--text4); }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">X</div><span class="nav-logo-text">xininx<span class="nav-logo-dot">.</span></span></a>
+  <ul class="nav-links">
+    <li><a href="download.html">Downloads</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="forge.html">Forge</a></li>
+    <li><a href="learn.html" class="active">Learn Xininx</a></li>
+    <li><a href="community.html">Community</a></li>
+  </ul>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <a href="download.html" class="btn-nav-dl">⬇ Download</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="download.html" class="mob-dl-btn">⬇ Download Xininx</a>
+  <a href="../index.html">🏠 Home</a>
+  <a href="docs.html">📖 Docs</a>
+  <a href="forge.html">🔨 Forge</a>
+  <a href="learn.html">🎓 Learn</a>
+  <a href="community.html">💬 Community</a>
+</div>
+
+<div class="page-hero" style="background:linear-gradient(135deg,var(--accent-bg),var(--purple-bg));">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><span>Learn Xininx</span></div>
+    <h1>🎓 Learn Xininx</h1>
+    <p>Structured learning paths from complete beginner to systems programmer. Free, open, and always up-to-date.</p>
+  </div>
+</div>
+
+<section class="section" id="start">
+  <div class="container">
+
+    <!-- Learning tracks -->
+    <div class="section-header">
+      <p class="section-eyebrow">Learning Paths</p>
+      <h2 class="section-title">Choose your path</h2>
+      <p class="section-sub">Pick a track that matches your experience. Each is self-contained and sequenced.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;" class="reveal">
+
+      <div class="track-card">
+        <div class="track-header">
+          <div class="track-icon" style="background:var(--accent-bg)">🌱</div>
+          <div>
+            <div class="track-title">Absolute Beginner</div>
+            <div class="track-subtitle">No prior programming needed · 6 hours</div>
+          </div>
+        </div>
+        <div class="track-steps">
+          <div class="track-step"><span class="ts-num ts-done">✓</span> What is programming?</div>
+          <div class="track-step"><span class="ts-num">1</span> Installing Xininx</div>
+          <div class="track-step"><span class="ts-num">2</span> Your first program</div>
+          <div class="track-step"><span class="ts-num">3</span> Variables &amp; types</div>
+          <div class="track-step"><span class="ts-num">4</span> Functions &amp; control flow</div>
+          <div class="track-step"><span class="ts-num">5</span> Build a calculator app</div>
+        </div>
+        <div class="track-cta">
+          <a href="#" class="btn-hero-primary" style="display:inline-flex;padding:10px 20px;font-size:.88rem;">Start Learning →</a>
+        </div>
+      </div>
+
+      <div class="track-card">
+        <div class="track-header">
+          <div class="track-icon" style="background:var(--blue-bg)">⚡</div>
+          <div>
+            <div class="track-title">Coming from Python / JS</div>
+            <div class="track-subtitle">For scripting devs · 4 hours</div>
+          </div>
+        </div>
+        <div class="track-steps">
+          <div class="track-step"><span class="ts-num">1</span> Syntax differences</div>
+          <div class="track-step"><span class="ts-num">2</span> Static typing in practice</div>
+          <div class="track-step"><span class="ts-num">3</span> No null — Option types</div>
+          <div class="track-step"><span class="ts-num">4</span> Structs vs classes</div>
+          <div class="track-step"><span class="ts-num">5</span> Async: same idea, better</div>
+          <div class="track-step"><span class="ts-num">6</span> Build a REST API</div>
+        </div>
+        <div class="track-cta">
+          <a href="#" class="btn-hero-primary" style="display:inline-flex;padding:10px 20px;font-size:.88rem;">Start Learning →</a>
+        </div>
+      </div>
+
+      <div class="track-card">
+        <div class="track-header">
+          <div class="track-icon" style="background:var(--purple-bg)">🔒</div>
+          <div>
+            <div class="track-title">Systems Programmer</div>
+            <div class="track-subtitle">C / C++ / Rust devs · 3 hours</div>
+          </div>
+        </div>
+        <div class="track-steps">
+          <div class="track-step"><span class="ts-num">1</span> Ownership model</div>
+          <div class="track-step"><span class="ts-num">2</span> Borrow checker rules</div>
+          <div class="track-step"><span class="ts-num">3</span> Memory layout &amp; control</div>
+          <div class="track-step"><span class="ts-num">4</span> FFI &amp; unsafe blocks</div>
+          <div class="track-step"><span class="ts-num">5</span> SIMD &amp; intrinsics</div>
+          <div class="track-step"><span class="ts-num">6</span> Write a memory allocator</div>
+        </div>
+        <div class="track-cta">
+          <a href="#" class="btn-hero-primary" style="display:inline-flex;padding:10px 20px;font-size:.88rem;">Start Learning →</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Quick reference cheatsheet -->
+    <div class="section-header" style="margin-top:80px;" id="tour">
+      <p class="section-eyebrow">Quick Reference</p>
+      <h2 class="section-title">Language Cheatsheet</h2>
+      <p class="section-sub">The most common Xininx syntax at a glance.</p>
+    </div>
+    <div class="cheatsheet-grid reveal">
+      <div class="cheat-card">
+        <div class="cheat-header">// Variables &amp; Types</div>
+        <div class="cheat-body">
+          <div><span class="tok-kw">let</span> <span class="tok-plain">x</span> = <span class="tok-num">42</span>                  <span class="tok-comment">// immutable</span></div>
+          <div><span class="tok-kw">let</span> <span class="tok-kw">mut</span> <span class="tok-plain">y</span> = <span class="tok-str">"hello"</span>        <span class="tok-comment">// mutable</span></div>
+          <div><span class="tok-kw">let</span> <span class="tok-plain">z</span>: <span class="tok-type">f64</span> = <span class="tok-num">3.14</span>          <span class="tok-comment">// annotated</span></div>
+          <div><span class="tok-kw">const</span> <span class="tok-plain">MAX</span>: <span class="tok-type">Int</span> = <span class="tok-num">100</span>      <span class="tok-comment">// constant</span></div>
+        </div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-header">// Functions</div>
+        <div class="cheat-body">
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">add</span>(<span class="tok-plain">a</span>: <span class="tok-type">Int</span>, <span class="tok-plain">b</span>: <span class="tok-type">Int</span>) <span class="tok-op">→</span> <span class="tok-type">Int</span> = <span class="tok-plain">a</span> + <span class="tok-plain">b</span></div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">greet</span>(<span class="tok-plain">name</span>: <span class="tok-type">Str</span>) {</div>
+          <div>&nbsp;&nbsp;<span class="tok-fn">println</span>(<span class="tok-str">"Hi \{name}!"</span>)</div>
+          <div>}</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">let</span> <span class="tok-plain">double</span> = |<span class="tok-plain">x</span>| <span class="tok-plain">x</span> * <span class="tok-num">2</span>  <span class="tok-comment">// closure</span></div>
+        </div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-header">// Control Flow</div>
+        <div class="cheat-body">
+          <div><span class="tok-kw">if</span> <span class="tok-plain">x</span> &gt; <span class="tok-num">0</span> { <span class="tok-fn">println</span>(<span class="tok-str">"pos"</span>) } <span class="tok-kw">else</span> { <span class="tok-fn">println</span>(<span class="tok-str">"neg"</span>) }</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">for</span> <span class="tok-plain">i</span> <span class="tok-kw">in</span> <span class="tok-num">0</span>..<span class="tok-num">10</span> { <span class="tok-fn">println</span>(<span class="tok-plain">i</span>) }</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">while</span> <span class="tok-plain">x</span> &gt; <span class="tok-num">0</span> { <span class="tok-plain">x</span> -= <span class="tok-num">1</span> }</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">loop</span> { <span class="tok-kw">break</span> <span class="tok-kw">if</span> <span class="tok-plain">done</span> }</div>
+        </div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-header">// Structs &amp; Enums</div>
+        <div class="cheat-body">
+          <div><span class="tok-kw">struct</span> <span class="tok-type">Point</span> { <span class="tok-plain">x</span>: <span class="tok-type">f64</span>, <span class="tok-plain">y</span>: <span class="tok-type">f64</span> }</div>
+          <div><span class="tok-kw">let</span> <span class="tok-plain">p</span> = <span class="tok-type">Point</span> { <span class="tok-plain">x</span>: <span class="tok-num">1.0</span>, <span class="tok-plain">y</span>: <span class="tok-num">2.0</span> }</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">enum</span> <span class="tok-type">Color</span> { <span class="tok-type">Red</span>, <span class="tok-type">Green</span>, <span class="tok-type">Blue</span> }</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">match</span> <span class="tok-plain">color</span> {</div>
+          <div>&nbsp;&nbsp;<span class="tok-type">Red</span> <span class="tok-op">→</span> <span class="tok-fn">println</span>(<span class="tok-str">"red"</span>),</div>
+          <div>&nbsp;&nbsp;<span class="tok-plain">_</span> <span class="tok-op">→</span> <span class="tok-fn">println</span>(<span class="tok-str">"other"</span>),</div>
+          <div>}</div>
+        </div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-header">// Error Handling</div>
+        <div class="cheat-body">
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">parse</span>(<span class="tok-plain">s</span>: <span class="tok-type">Str</span>) <span class="tok-op">→</span> <span class="tok-type">Result&lt;Int&gt;</span> {</div>
+          <div>&nbsp;&nbsp;<span class="tok-plain">s</span>.<span class="tok-fn">toInt</span>().<span class="tok-fn">ok_or</span>(<span class="tok-str">"parse fail"</span>)</div>
+          <div>}</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">let</span> <span class="tok-plain">n</span> = <span class="tok-fn">parse</span>(<span class="tok-str">"42"</span>)?  <span class="tok-comment">// propagate</span></div>
+          <div>&nbsp;</div>
+          <div><span class="tok-kw">let</span> <span class="tok-plain">n</span> = <span class="tok-fn">parse</span>(<span class="tok-str">"42"</span>) <span class="tok-kw">else</span> |<span class="tok-plain">_</span>| <span class="tok-num">0</span></div>
+        </div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-header">// Async</div>
+        <div class="cheat-body">
+          <div><span class="tok-kw">fn</span> <span class="tok-fn">fetch</span>(<span class="tok-plain">url</span>: <span class="tok-type">Str</span>) <span class="tok-op">→</span> <span class="tok-type">Async&lt;Str&gt;</span> {</div>
+          <div>&nbsp;&nbsp;<span class="tok-kw">let</span> <span class="tok-plain">r</span> = <span class="tok-kw">await</span> <span class="tok-fn">web.get</span>(<span class="tok-plain">url</span>)</div>
+          <div>&nbsp;&nbsp;<span class="tok-plain">r</span>.<span class="tok-fn">text</span>()</div>
+          <div>}</div>
+          <div>&nbsp;</div>
+          <div><span class="tok-comment">// Concurrent fetch</span></div>
+          <div><span class="tok-kw">let</span> <span class="tok-plain">all</span> = <span class="tok-kw">await</span> [<span class="tok-fn">fetch</span>(<span class="tok-plain">a</span>), <span class="tok-fn">fetch</span>(<span class="tok-plain">b</span>)].<span class="tok-fn">all</span>()</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video tutorials -->
+    <div class="section-header" style="margin-top:80px;" id="videos">
+      <p class="section-eyebrow">Videos</p>
+      <h2 class="section-title">Video Tutorials</h2>
+      <p class="section-sub">Community-produced video series covering Xininx at every level.</p>
+    </div>
+    <div class="video-grid reveal">
+      <div class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,var(--accent-bg),var(--bg3))">🌱<div class="play-btn">▶</div></div>
+        <div class="video-body">
+          <h4>Xininx in 100 Seconds</h4>
+          <div class="video-meta"><span>⏱ 1:42</span><span>👁 820K views</span><span>⭐ Official</span></div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,var(--blue-bg),var(--bg3))">⚡<div class="play-btn">▶</div></div>
+        <div class="video-body">
+          <h4>Build a REST API in 30 Minutes</h4>
+          <div class="video-meta"><span>⏱ 28:14</span><span>👁 340K views</span><span>🎓 Tutorial</span></div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,var(--purple-bg),var(--bg3))">🔒<div class="play-btn">▶</div></div>
+        <div class="video-body">
+          <h4>Understanding the Borrow Checker</h4>
+          <div class="video-meta"><span>⏱ 45:20</span><span>👁 210K views</span><span>🧠 Advanced</span></div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,var(--orange-bg),var(--bg3))">🌊<div class="play-btn">▶</div></div>
+        <div class="video-body">
+          <h4>Async Xininx: From Zero to Hero</h4>
+          <div class="video-meta"><span>⏱ 1:12:04</span><span>👁 180K views</span><span>🎓 Tutorial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cookbook -->
+    <div class="section-header" style="margin-top:80px;" id="cookbook">
+      <p class="section-eyebrow">Cookbook</p>
+      <h2 class="section-title">Common Recipes</h2>
+      <p class="section-sub">Practical patterns for real-world Xininx development.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;" class="reveal">
+      <a href="#" style="display:flex;align-items:center;gap:12px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text2);font-size:.88rem;font-weight:500;transition:all .2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">🌐 Build a Web Server</a>
+      <a href="#" style="display:flex;align-items:center;gap:12px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text2);font-size:.88rem;font-weight:500;transition:all .2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">🗄️ Connect to PostgreSQL</a>
+      <a href="#" style="display:flex;align-items:center;gap:12px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text2);font-size:.88rem;font-weight:500;transition:all .2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">🔐 JWT Authentication</a>
+      <a href="#" style="display:flex;align-items:center;gap:12px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text2);font-size:.88ss;font-weight:500;transition:all .2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">📄 Parse JSON &amp; CSV</a>
+      <a href="#" style="display:flex;align-items:center;gap:12px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text2);font-size:.88rem;font-weight:500;transition:all .2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">⚡ Parallel File Processing</a>
+      <a href="#" style="display:flex;align-items:center;gap:12px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text2);font-size:.88rem;font-weight:500;transition:all .2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">🧪 Write Unit &amp; Integration Tests</a>
+      <a href="#" style="display:flex;align-items:center;gap:12px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text2);font-size:.88rem;font-weight:500;transition:all .2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">🌍 Compile to WebAssembly</a>
+      <a href="#" style="display:flex;align-items:center;gap:12px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text2);font-size:.88rem;font-weight:500;transition:all .2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">🔗 Call C Libraries (FFI)</a>
+      <a href="#" style="display:flex;align-items:center;gap:12px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text2);font-size:.88rem;font-weight:500;transition:all .2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">🏗️ Build a CLI Tool</a>
+      <a href="#" style="display:flex;align-items:center;gap:12px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text2);font-size:.88rem;font-weight:500;transition:all .2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">🤖 Train a Neural Network</a>
+      <a href="#" style="display:flex;align-items:center;gap:12px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text2);font-size:.88rem;font-weight:500;transition:all .2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">📡 WebSocket Server</a>
+      <a href="#" style="display:flex;align-items:center;gap:12px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text2);font-size:.88rem;font-weight:500;transition:all .2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">🐳 Containerize Your App</a>
+    </div>
+
+  </div>
+</section>
+
+<div class="cta-band">
+  <h2>Ready to try it out? <em>Zero friction.</em></h2>
+  <p>Run Xininx right in your browser — no installation needed.</p>
+  <div class="cta-actions">
+    <a href="playground.html" class="btn-hero-primary">🧪 Open Playground</a>
+    <a href="download.html" class="btn-hero-secondary">⬇ Download Xininx</a>
+  </div>
+</div>
+
+<footer style="background:var(--bg2);border-top:1px solid var(--border);padding:28px clamp(16px,5vw,80px);">
+  <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <p style="font-size:.8rem;color:var(--text4)">© 2026 The Xininx Project · MIT License</p>
+    <div style="display:flex;gap:20px;"><a href="../index.html" style="font-size:.8rem;color:var(--text4)">Home</a><a href="docs.html" style="font-size:.8rem;color:var(--text4)">Docs</a><a href="community.html" style="font-size:.8rem;color:var(--text4)">Community</a></div>
+  </div>
+</footer>
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="../js/main.js"></script>
+</body>
+</html>

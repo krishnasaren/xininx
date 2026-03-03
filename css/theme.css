@@ -1,0 +1,115 @@
+/* ═══════════════════════════════════════════════
+   XININX — THEME TOKENS
+   Default: LIGHT theme
+═══════════════════════════════════════════════ */
+
+:root,
+[data-theme="light"] {
+  /* Backgrounds */
+  --bg:        #f8f9fc;
+  --bg2:       #ffffff;
+  --bg3:       #f0f2f7;
+  --bg4:       #e6e9f2;
+  --bg5:       #dde1ef;
+
+  /* Text */
+  --text:      #111827;
+  --text2:     #374151;
+  --text3:     #6b7280;
+  --text4:     #9ca3af;
+
+  /* Accents */
+  --accent:       #0d7a5f;
+  --accent-light: #10b981;
+  --accent-glow:  rgba(13,122,95,.15);
+  --accent-bg:    rgba(13,122,95,.08);
+
+  --blue:         #1d6fd8;
+  --blue-bg:      rgba(29,111,216,.08);
+
+  --purple:       #7c3aed;
+  --purple-bg:    rgba(124,58,237,.08);
+
+  --orange:       #d97706;
+  --orange-bg:    rgba(217,119,6,.08);
+
+  --red:          #dc2626;
+  --red-bg:       rgba(220,38,38,.08);
+
+  /* UI */
+  --border:       rgba(0,0,0,.08);
+  --border2:      rgba(0,0,0,.12);
+  --card-bg:      #ffffff;
+  --card-shadow:  0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+  --card-hover:   0 4px 20px rgba(0,0,0,.1), 0 1px 4px rgba(0,0,0,.06);
+  --nav-bg:       rgba(255,255,255,.92);
+  --nav-shadow:   0 1px 0 rgba(0,0,0,.08);
+
+  /* Code */
+  --code-bg:      #1e2433;
+  --code-border:  rgba(0,0,0,.15);
+
+  /* Tokens (always on dark code bg) */
+  --tok-comment:  #6272a4;
+  --tok-kw:       #bd93f9;
+  --tok-fn:       #50fa7b;
+  --tok-str:      #f1fa8c;
+  --tok-num:      #ff79c6;
+  --tok-type:     #8be9fd;
+  --tok-op:       #ff79c6;
+  --tok-plain:    #f8f8f2;
+  --tok-prompt:   #6272a4;
+  --tok-out:      #50fa7b;
+}
+
+[data-theme="dark"] {
+  --bg:        #0d1117;
+  --bg2:       #161b22;
+  --bg3:       #1c2333;
+  --bg4:       #243048;
+  --bg5:       #2d3a56;
+
+  --text:      #e6edf3;
+  --text2:     #b0bbc8;
+  --text3:     #7d8fa3;
+  --text4:     #4d5d72;
+
+  --accent:       #3dd68c;
+  --accent-light: #5eead4;
+  --accent-glow:  rgba(61,214,140,.2);
+  --accent-bg:    rgba(61,214,140,.08);
+
+  --blue:         #58a6ff;
+  --blue-bg:      rgba(88,166,255,.08);
+
+  --purple:       #a78bfa;
+  --purple-bg:    rgba(167,139,250,.08);
+
+  --orange:       #fbbf24;
+  --orange-bg:    rgba(251,191,36,.08);
+
+  --red:          #f87171;
+  --red-bg:       rgba(248,113,113,.08);
+
+  --border:       rgba(255,255,255,.07);
+  --border2:      rgba(255,255,255,.12);
+  --card-bg:      #161b22;
+  --card-shadow:  0 1px 3px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.2);
+  --card-hover:   0 4px 24px rgba(0,0,0,.4);
+  --nav-bg:       rgba(13,17,23,.92);
+  --nav-shadow:   0 1px 0 rgba(255,255,255,.06);
+
+  --code-bg:      #0d1117;
+  --code-border:  rgba(255,255,255,.07);
+
+  --tok-comment:  #6272a4;
+  --tok-kw:       #bd93f9;
+  --tok-fn:       #50fa7b;
+  --tok-str:      #f1fa8c;
+  --tok-num:      #ff79c6;
+  --tok-type:     #8be9fd;
+  --tok-op:       #ff79c6;
+  --tok-plain:    #f8f8f2;
+  --tok-prompt:   #6272a4;
+  --tok-out:      #50fa7b;
+}

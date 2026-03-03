@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog — Xininx Release Notes</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d7a5f'/><text x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='monospace'>X</text></svg>" />
+  <style>
+    .changelog-layout { display: grid; grid-template-columns: 200px 1fr; gap: 0; max-width: 1100px; margin: 0 auto; padding: 0 clamp(16px,4vw,60px); }
+    .cl-nav { padding: 32px 16px; border-right: 1px solid var(--border); position: sticky; top: 62px; max-height: calc(100vh - 62px); overflow-y: auto; }
+    .cl-nav-link { display: block; padding: 6px 10px; font-size: .83rem; font-weight: 600; color: var(--text3); border-radius: 6px; transition: all .15s; margin-bottom: 2px; }
+    .cl-nav-link:hover { color: var(--accent); background: var(--accent-bg); }
+    .cl-nav-link.new { color: var(--accent); }
+    .cl-content { padding: 48px 0 48px 48px; }
+    .release-block { margin-bottom: 72px; }
+    .release-block:last-child { margin-bottom: 0; }
+    .release-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    .release-version {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem; font-weight: 900; letter-spacing: -.02em; color: var(--text);
+    }
+    .release-meta { display: flex; flex-direction: column; gap: 5px; padding-top: 4px; }
+    .release-date { font-size: .82rem; color: var(--text4); }
+    .release-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .change-section { margin-bottom: 22px; }
+    .change-section-title {
+      font-size: .78rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: .1em; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .change-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+    .change-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: .88rem; color: var(--text2); line-height: 1.6;
+    }
+    .change-item::before {
+      content: '•'; font-size: 1.2rem; line-height: 1.2;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .change-item.new::before    { color: var(--accent); }
+    .change-item.fix::before    { color: var(--blue); }
+    .change-item.break::before  { color: var(--red); }
+    .change-item.perf::before   { color: var(--orange); }
+    .change-item.sec::before    { color: var(--red); }
+    .change-item code { font-family: 'JetBrains Mono', monospace; font-size: .83em; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; color: var(--accent); }
+    .release-divider { height: 1px; background: var(--border); margin: 48px 0; }
+    @media (max-width: 800px) { .changelog-layout { grid-template-columns: 1fr; } .cl-nav { display: none; } .cl-content { padding-left: 0; } }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">X</div><span class="nav-logo-text">xininx<span class="nav-logo-dot">.</span></span></a>
+  <ul class="nav-links">
+    <li><a href="download.html">Downloads</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="forge.html">Forge</a></li>
+    <li><a href="learn.html">Learn Xininx</a></li>
+    <li><a href="community.html">Community</a></li>
+  </ul>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <a href="download.html" class="btn-nav-dl">⬇ Download</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="download.html" class="mob-dl-btn">⬇ Download</a>
+  <a href="../index.html">🏠 Home</a>
+  <a href="docs.html">📖 Docs</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><span>Changelog</span></div>
+    <h1>📝 Changelog</h1>
+    <p>Full release notes for every Xininx version. Subscribe to the <a href="blog.html" style="color:var(--accent)">blog</a> for release announcements.</p>
+  </div>
+</div>
+
+<div style="padding: 0;">
+  <div class="changelog-layout">
+
+    <!-- Version nav -->
+    <nav class="cl-nav">
+      <a href="#v320" class="cl-nav-link new">v3.2.0 <span style="font-size:.7rem;background:var(--accent);color:#fff;padding:1px 6px;border-radius:4px;margin-left:4px">Latest</span></a>
+      <a href="#v314" class="cl-nav-link">v3.1.4</a>
+      <a href="#v313" class="cl-nav-link">v3.1.3</a>
+      <a href="#v310" class="cl-nav-link">v3.1.0</a>
+      <a href="#v305" class="cl-nav-link">v3.0.5 <span style="font-size:.7rem;background:var(--blue);color:#fff;padding:1px 6px;border-radius:4px;margin-left:2px">LTS</span></a>
+      <a href="#v300" class="cl-nav-link">v3.0.0</a>
+      <a href="#v298" class="cl-nav-link">v2.9.8</a>
+    </nav>
+
+    <!-- Content -->
+    <div class="cl-content">
+
+      <!-- v3.2.0 -->
+      <div class="release-block" id="v320">
+        <div class="release-header">
+          <div class="release-version">3.2.0</div>
+          <div class="release-meta">
+            <span class="release-date">📅 February 28, 2026</span>
+            <div class="release-badges">
+              <span class="v-badge v-stable">● Stable</span>
+              <span style="background:var(--orange-bg);color:var(--orange);font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:99px;">Major Release</span>
+            </div>
+          </div>
+          <a href="download.html" class="btn-hero-primary" style="display:inline-flex;padding:8px 18px;font-size:.84rem;margin-left:auto">⬇ Download</a>
+        </div>
+
+        <div class="change-section">
+          <div class="change-section-title" style="color:var(--accent)">⚡ New Features</div>
+          <ul class="change-list">
+            <li class="change-item new">Completely rewritten async executor based on work-stealing. Up to 3× throughput improvement on I/O-heavy workloads.</li>
+            <li class="change-item new">WASM thread support via <code>wasm32-wasi-threads</code> target. Use <code>spawn</code> in browser contexts.</li>
+            <li class="change-item new">Structured concurrency primitives: <code>TaskGroup</code>, <code>withTimeout</code>, <code>withCancel</code>.</li>
+            <li class="change-item new">New <code>@derive(Json)</code> macro generates zero-allocation JSON serializers at compile time.</li>
+            <li class="change-item new">Pattern matching guards now support arbitrary boolean expressions, not just equality checks.</li>
+            <li class="change-item new">Forge now resolves and installs dependencies in parallel across all CPU cores.</li>
+            <li class="change-item new">Added <code>xninc bench</code> command for running and comparing micro-benchmarks.</li>
+          </ul>
+        </div>
+
+        <div class="change-section">
+          <div class="change-section-title" style="color:var(--orange)">⚡ Performance</div>
+          <ul class="change-list">
+            <li class="change-item perf">Compile times reduced by ~40% across the board via improved LLVM IR generation and better incremental caching.</li>
+            <li class="change-item perf">Standard library collections (<code>HashMap</code>, <code>Vec</code>) rewritten with SIMD-accelerated algorithms on x86_64 and ARM64.</li>
+            <li class="change-item perf">Forge dependency install time for 100 packages: 1.2s (down from 8.4s in 3.1).</li>
+            <li class="change-item perf">String interpolation generates zero intermediate allocations in the common case.</li>
+          </ul>
+        </div>
+
+        <div class="change-section">
+          <div class="change-section-title" style="color:var(--blue)">🐛 Bug Fixes</div>
+          <ul class="change-list">
+            <li class="change-item fix">Fixed borrow checker false positive when returning a reference from a nested <code>match</code> arm inside a loop.</li>
+            <li class="change-item fix">Fixed <code>xninc fmt</code> incorrectly indenting multiline string literals containing <code>{}</code>.</li>
+            <li class="change-item fix">Fixed panic in async runtime when a <code>Sender</code> is dropped while the channel buffer is full.</li>
+            <li class="change-item fix">Fixed <code>forge publish</code> failing silently when <code>README.md</code> was missing.</li>
+            <li class="change-item fix">Windows: fixed PATH not being updated correctly by the installer when multiple Xininx versions are present.</li>
+          </ul>
+        </div>
+
+        <div class="change-section">
+          <div class="change-section-title" style="color:var(--red)">⚠️ Breaking Changes</div>
+          <ul class="change-list">
+            <li class="change-item break"><code>async::spawn</code> now requires the spawned function to return <code>Async&lt;()&gt;</code>. Update callers returning other types to wrap with <code>.map(|_| ())</code>.</li>
+            <li class="change-item break">The <code>Channel::unbounded()</code> constructor is renamed to <code>Channel::new()</code>. The old name still compiles but emits a deprecation warning.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="release-divider"></div>
+
+      <!-- v3.1.4 -->
+      <div class="release-block" id="v314">
+        <div class="release-header">
+          <div class="release-version">3.1.4</div>
+          <div class="release-meta">
+            <span class="release-date">📅 January 10, 2026</span>
+            <div class="release-badges"><span class="v-badge v-stable">● Stable</span></div>
+          </div>
+          <a href="#" class="btn-hero-secondary" style="display:inline-flex;padding:8px 18px;font-size:.84rem;margin-left:auto">⬇ Download</a>
+        </div>
+        <div class="change-section">
+          <div class="change-section-title" style="color:var(--red)">🔒 Security</div>
+          <ul class="change-list">
+            <li class="change-item sec">CVE-2026-0042: Fixed potential out-of-bounds read in <code>std/web</code> HTTP chunked transfer decoding. CVSS 6.1 (Medium). Thanks to @h4x0r_blue for the report.</li>
+            <li class="change-item sec">CVE-2026-0038: Fixed integer overflow in <code>std/io</code> buffered reader when reading files larger than 4 GB on 32-bit platforms.</li>
+          </ul>
+        </div>
+        <div class="change-section">
+          <div class="change-section-title" style="color:var(--blue)">🐛 Bug Fixes</div>
+          <ul class="change-list">
+            <li class="change-item fix">Fixed <code>xninc doc</code> generating incorrect anchor links for methods with generic parameters.</li>
+            <li class="change-item fix">Fixed <code>forge update</code> not respecting version range constraints in <code>forge.toml</code>.</li>
+            <li class="change-item fix">Fixed a regression introduced in 3.1.3 where <code>xninc check</code> would emit spurious unused-variable warnings for bindings in <code>if let</code> chains.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="release-divider"></div>
+
+      <!-- v3.1.0 -->
+      <div class="release-block" id="v310">
+        <div class="release-header">
+          <div class="release-version">3.1.0</div>
+          <div class="release-meta">
+            <span class="release-date">📅 October 14, 2025</span>
+            <div class="release-badges"><span class="v-badge v-stable">● Stable</span></div>
+          </div>
+          <a href="#" class="btn-hero-secondary" style="display:inline-flex;padding:8px 18px;font-size:.84rem;margin-left:auto">⬇ Download</a>
+        </div>
+        <div class="change-section">
+          <div class="change-section-title" style="color:var(--accent)">⚡ New Features</div>
+          <ul class="change-list">
+            <li class="change-item new">Introduced <code>@test</code> attribute and <code>xninc test</code> built-in test runner. No external dependency needed.</li>
+            <li class="change-item new">Added <code>xninc lsp</code> command to start the language server. VS Code extension updated to use it.</li>
+            <li class="change-item new">New <code>std/regex</code> module with compile-time regex validation via the <code>re!</code> macro.</li>
+            <li class="change-item new">Forge workspace support: manage multiple related packages in one repo with a root <code>forge.toml</code>.</li>
+            <li class="change-item new">ARM64 Linux binaries are now fully supported and published as first-class releases.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="release-divider"></div>
+
+      <!-- v3.0.5 LTS -->
+      <div class="release-block" id="v305">
+        <div class="release-header">
+          <div class="release-version">3.0.5</div>
+          <div class="release-meta">
+            <span class="release-date">📅 September 5, 2025</span>
+            <div class="release-badges">
+              <span class="v-badge v-lts">⬢ LTS</span>
+              <span style="background:var(--blue-bg);color:var(--blue);font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:99px;">Support until Sep 2028</span>
+            </div>
+          </div>
+          <a href="#" class="btn-hero-secondary" style="display:inline-flex;padding:8px 18px;font-size:.84rem;margin-left:auto">⬇ Download</a>
+        </div>
+        <div class="callout callout-info" style="margin-bottom:20px;">
+          <strong>Long-Term Support release.</strong> v3.0.x receives security patches and critical bug fixes only until September 2028. Recommended for production systems that cannot upgrade frequently.
+        </div>
+        <div class="change-section">
+          <div class="change-section-title" style="color:var(--blue)">🐛 Bug Fixes (LTS patch)</div>
+          <ul class="change-list">
+            <li class="change-item fix">Backported CVE-2026-0042 and CVE-2026-0038 security fixes from 3.1.4.</li>
+            <li class="change-item fix">Fixed <code>xninc build --release</code> failing on musl targets when LTO is enabled.</li>
+            <li class="change-item fix">Fixed memory leak in the <code>std/web</code> TLS session cache when connections are closed abruptly.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="release-divider"></div>
+
+      <!-- v3.0.0 -->
+      <div class="release-block" id="v300">
+        <div class="release-header">
+          <div class="release-version">3.0.0</div>
+          <div class="release-meta">
+            <span class="release-date">📅 June 1, 2025</span>
+            <div class="release-badges">
+              <span class="v-badge v-stable">● Stable</span>
+              <span style="background:var(--purple-bg);color:var(--purple);font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:99px;">Major Release</span>
+            </div>
+          </div>
+        </div>
+        <div class="change-section">
+          <div class="change-section-title" style="color:var(--accent)">🎉 Highlights</div>
+          <ul class="change-list">
+            <li class="change-item new">New async runtime (v1): first-class async/await syntax, green threads, and typed channels.</li>
+            <li class="change-item new">Forge package manager v2 with lockfile support and the public registry at forge.xininx.dev.</li>
+            <li class="change-item new">Complete standard library rewrite: <code>std/web</code>, <code>std/io</code>, <code>std/json</code>, <code>std/time</code>, <code>std/collections</code>.</li>
+            <li class="change-item new">Generics with variance annotations and associated types.</li>
+            <li class="change-item break">v3.0 is NOT backward-compatible with v2.x. Migration guide available at <a href="docs.html" style="color:var(--accent)">docs/migration</a>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="release-divider"></div>
+
+      <!-- v2.9.8 EOL -->
+      <div class="release-block" id="v298">
+        <div class="release-header">
+          <div class="release-version" style="color:var(--text3)">2.9.8</div>
+          <div class="release-meta">
+            <span class="release-date">📅 March 15, 2024</span>
+            <div class="release-badges"><span class="v-badge v-eol">○ End of Life</span></div>
+          </div>
+        </div>
+        <div class="callout callout-warning">
+          <strong>⚠️ End of Life.</strong> Xininx 2.x is no longer maintained and does not receive security patches. Please upgrade to Xininx 3.x. See the <a href="docs.html" style="color:var(--accent)">migration guide</a>.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer style="background:var(--bg2);border-top:1px solid var(--border);padding:28px clamp(16px,5vw,80px);">
+  <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <p style="font-size:.8rem;color:var(--text4)">© 2026 The Xininx Project · MIT License</p>
+    <div style="display:flex;gap:20px;"><a href="../index.html" style="font-size:.8rem;color:var(--text4)">Home</a><a href="download.html" style="font-size:.8rem;color:var(--text4)">Downloads</a><a href="blog.html" style="font-size:.8rem;color:var(--text4)">Blog</a></div>
+  </div>
+</footer>
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community — Xininx</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d7a5f'/><text x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='monospace'>X</text></svg>" />
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">X</div><span class="nav-logo-text">xininx<span class="nav-logo-dot">.</span></span></a>
+  <ul class="nav-links">
+    <li><a href="download.html">Downloads</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="forge.html">Forge</a></li>
+    <li><a href="learn.html">Learn Xininx</a></li>
+    <li><a href="community.html" class="active">Community</a></li>
+  </ul>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <a href="download.html" class="btn-nav-dl">⬇ Download</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="download.html" class="mob-dl-btn">⬇ Download Xininx</a>
+  <a href="../index.html">🏠 Home</a>
+  <a href="docs.html">📖 Docs</a>
+  <a href="forge.html">🔨 Forge</a>
+  <a href="learn.html">🎓 Learn</a>
+  <a href="community.html">💬 Community</a>
+</div>
+
+<div class="page-hero" style="background:linear-gradient(135deg,var(--blue-bg),var(--purple-bg));">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><span>Community</span></div>
+    <h1>🤝 Community</h1>
+    <p>Join 3.2 million developers building with Xininx worldwide. Forums, Discord, GitHub, conferences — there's a place for everyone.</p>
+  </div>
+</div>
+
+<section class="section" id="forum">
+  <div class="container">
+
+    <!-- Community links -->
+    <div class="section-header center">
+      <p class="section-eyebrow">Connect</p>
+      <h2 class="section-title">Find your people</h2>
+    </div>
+    <div class="community-grid reveal">
+      <div class="comm-card">
+        <span class="comm-icon">💬</span>
+        <h3>Forum</h3>
+        <p>The central hub for Xininx Q&amp;A, project sharing, language discussion, and community announcements. Search before you post!</p>
+        <span class="comm-count">200K+ members · 50K+ threads · 180K+ replies</span>
+        <a href="#" class="comm-link">Visit forum.xininx.dev →</a>
+      </div>
+      <div class="comm-card" id="discord">
+        <span class="comm-icon">🎮</span>
+        <h3>Discord</h3>
+        <p>Real-time community chat. Channels for #help, #showcase, #language-design, #jobs, #off-topic, and regular voice events with the core team.</p>
+        <span class="comm-count">28K online now · 140K total members</span>
+        <a href="#" class="comm-link">Join Discord →</a>
+      </div>
+      <div class="comm-card" id="github">
+        <span class="comm-icon">🐙</span>
+        <h3>GitHub</h3>
+        <p>Xininx is fully open source. The compiler, standard library, Forge, and all official tools are developed in the open. PRs welcome!</p>
+        <span class="comm-count">92K ⭐ stars · 3.4K forks · 2.1K contributors</span>
+        <a href="#" class="comm-link">github.com/xininx →</a>
+      </div>
+      <div class="comm-card">
+        <span class="comm-icon">🐦</span>
+        <h3>Social Media</h3>
+        <p>Follow us on Twitter/X, Mastodon, and Reddit for news, tips, community highlights, and release announcements.</p>
+        <span class="comm-count">@xininxlang · 85K followers</span>
+        <a href="#" class="comm-link">Follow @xininxlang →</a>
+      </div>
+      <div class="comm-card" id="newsletter">
+        <span class="comm-icon">📰</span>
+        <h3>Newsletter</h3>
+        <p>Monthly digest: release notes, community projects, performance tips, blog posts, job listings, and upcoming events.</p>
+        <span class="comm-count">85K subscribers · Published monthly</span>
+        <a href="#" class="comm-link">Subscribe free →</a>
+      </div>
+      <div class="comm-card">
+        <span class="comm-icon">📺</span>
+        <h3>YouTube</h3>
+        <p>Official Xininx YouTube channel with tutorials, conference talks, live coding sessions, and language deep-dives.</p>
+        <span class="comm-count">44K subscribers · 180+ videos</span>
+        <a href="#" class="comm-link">Subscribe on YouTube →</a>
+      </div>
+    </div>
+
+    <!-- Roadmap -->
+    <div class="section-header" style="margin-top:80px;" id="roadmap">
+      <p class="section-eyebrow">What's Next</p>
+      <h2 class="section-title">Roadmap</h2>
+      <p class="section-sub">Where Xininx is headed — and how you can help shape it.</p>
+    </div>
+    <div class="roadmap-timeline reveal">
+      <div class="roadmap-item">
+        <div class="roadmap-dot done">✓</div>
+        <div class="roadmap-body">
+          <h3>v3.2.0 — Async Runtime Rewrite <span class="roadmap-eta eta-done">Released Feb 2026</span></h3>
+          <p>New structured concurrency model, 40% faster compile times, WASM thread support, improved error messages, and parallel dependency resolution in Forge.</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot active">●</div>
+        <div class="roadmap-body">
+          <h3>v3.3.0 — Effect System (Beta) <span class="roadmap-eta eta-active">In Progress</span></h3>
+          <p>Algebraic effects for first-class side-effect tracking. Replaces ad-hoc monadic patterns with a composable, zero-cost effect system. Expected Q2 2026.</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot" style="background:var(--bg2)">◯</div>
+        <div class="roadmap-body">
+          <h3>v3.4.0 — Dependent Types Preview <span class="roadmap-eta eta-planned">Planned Q3 2026</span></h3>
+          <p>Constrained integer types, size-checked arrays, and a lightweight form of dependent types for more expressive APIs without runtime overhead.</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot" style="background:var(--bg2)">◯</div>
+        <div class="roadmap-body">
+          <h3>v4.0 — Xininx Next <span class="roadmap-eta eta-planned">Planned 2027</span></h3>
+          <p>Major milestone. Full effect system, compile-time computation overhaul, a new incremental compilation model, and improved IDE tooling. RFC process opens Q4 2026.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conference -->
+    <div id="conf" style="margin-top:80px;">
+      <div style="background:linear-gradient(135deg,var(--accent-bg),var(--blue-bg));border:1.5px solid var(--border);border-radius:20px;padding:48px clamp(24px,4vw,64px);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;" class="reveal">
+        <div>
+          <p class="section-eyebrow">Conference</p>
+          <h2 class="section-title" style="font-size:2rem">XininxConf 2026</h2>
+          <p style="color:var(--text2);font-size:1rem;line-height:1.7;margin-bottom:20px;">Our annual community conference. Two days of talks on language design, real-world Xininx, performance, and community stories. Berlin, Germany.</p>
+          <div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:24px;">
+            <div style="font-size:.84rem;color:var(--text2);">📅 <strong>June 20–22, 2026</strong></div>
+            <div style="font-size:.84rem;color:var(--text2);">📍 <strong>Berlin, Germany</strong></div>
+            <div style="font-size:.84rem;color:var(--text2);">🎤 <strong>CFP Open</strong> until April 15</div>
+            <div style="font-size:.84rem;color:var(--text2);">🎟️ <strong>Tickets</strong> from €149</div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="#" class="btn-hero-primary" style="display:inline-flex;padding:11px 22px;font-size:.9rem;">🎤 Submit a Talk</a>
+            <a href="#" class="btn-hero-secondary" style="display:inline-flex;padding:11px 22px;font-size:.9rem;">🎟️ Get Tickets</a>
+          </div>
+        </div>
+        <div style="text-align:center;font-size:5rem;display:none;" class="hide-mobile">🏛️</div>
+      </div>
+    </div>
+
+    <!-- Contributing -->
+    <div style="margin-top:72px;">
+      <div class="section-header">
+        <p class="section-eyebrow">Open Source</p>
+        <h2 class="section-title">Contribute to Xininx</h2>
+        <p class="section-sub">Xininx is built by hundreds of contributors. Here's how to get involved.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;" class="reveal">
+        <div style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:14px;padding:24px;">
+          <div style="font-size:1.8rem;margin-bottom:12px;">🐛</div>
+          <h3 style="font-weight:700;margin-bottom:8px;font-size:.98rem;">Report Bugs</h3>
+          <p style="font-size:.84rem;color:var(--text2);line-height:1.6;margin-bottom:14px;">Found a bug in the compiler, standard library, or Forge? Open an issue on GitHub with a minimal reproduction.</p>
+          <a href="#" style="font-size:.83rem;font-weight:700;color:var(--accent)">Open an issue →</a>
+        </div>
+        <div style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:14px;padding:24px;">
+          <div style="font-size:1.8rem;margin-bottom:12px;">📖</div>
+          <h3 style="font-weight:700;margin-bottom:8px;font-size:.98rem;">Improve Docs</h3>
+          <p style="font-size:.84rem;color:var(--text2);line-height:1.6;margin-bottom:14px;">Documentation improvements are one of the highest-value contributions. Every page has an "Edit on GitHub" link.</p>
+          <a href="#" style="font-size:.83rem;font-weight:700;color:var(--accent)">Edit docs →</a>
+        </div>
+        <div style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:14px;padding:24px;">
+          <div style="font-size:1.8rem;margin-bottom:12px;">🔧</div>
+          <h3 style="font-weight:700;margin-bottom:8px;font-size:.98rem;">Send a PR</h3>
+          <p style="font-size:.84rem;color:var(--text2);line-height:1.6;margin-bottom:14px;">Look for issues tagged <strong>good-first-issue</strong>. Read our Contributing Guide before submitting. All PRs are reviewed within 3 days.</p>
+          <a href="#" style="font-size:.83rem;font-weight:700;color:var(--accent)">Contributing guide →</a>
+        </div>
+        <div style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:14px;padding:24px;">
+          <div style="font-size:1.8rem;margin-bottom:12px;">📦</div>
+          <h3 style="font-weight:700;margin-bottom:8px;font-size:.98rem;">Publish Packages</h3>
+          <p style="font-size:.84rem;color:var(--text2);line-height:1.6;margin-bottom:14px;">Every package you publish to Forge makes the ecosystem richer. Share your libraries with 3.2M developers.</p>
+          <a href="forge.html#publish" style="font-size:.83rem;font-weight:700;color:var(--accent)">Publish to Forge →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer style="background:var(--bg2);border-top:1px solid var(--border);padding:28px clamp(16px,5vw,80px);">
+  <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <p style="font-size:.8rem;color:var(--text4)">© 2026 The Xininx Project · MIT License</p>
+    <div style="display:flex;gap:20px;"><a href="../index.html" style="font-size:.8rem;color:var(--text4)">Home</a><a href="docs.html" style="font-size:.8rem;color:var(--text4)">Docs</a><a href="blog.html" style="font-size:.8rem;color:var(--text4)">Blog</a></div>
+  </div>
+</footer>
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="../js/main.js"></script>
+</body>
+</html>
