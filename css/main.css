@@ -22,9 +22,11 @@ img { max-width: 100%; display: block; }
 button { font-family: inherit; cursor: pointer; }
 
 /* ── Scrollbar ─────────────────────────────── */
-::-webkit-scrollbar { width: 7px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
 
 /* ══════════════════════════════════════════════
    ANNOUNCEMENT BAR
@@ -642,6 +644,22 @@ tr:hover td { background: var(--bg3); }
 .v-pre     { background: var(--orange-bg); color: var(--orange); }
 .v-eol     { background: var(--bg3); color: var(--text4); }
 
+
+
+
+/*aded for mobile table view */
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Keep table usable on small screens */
+.table-scroll table {
+  min-width: 720px; /* forces horizontal scroll instead of squishing */
+}
+
 /* ══════════════════════════════════════════════
    CODE EXAMPLES / PLAYGROUND
 ══════════════════════════════════════════════ */
@@ -720,6 +738,8 @@ tr:hover td { background: var(--bg3); }
   display: flex;
   border-bottom: 1px solid rgba(255,255,255,.06);
   background: rgba(255,255,255,.03);
+  overflow-x: auto;
+  white-space: nowrap;
 }
 .fp-tab {
   padding: 10px 18px; font-size: .79rem; font-weight: 600;
@@ -1042,6 +1062,15 @@ footer {
   .hero-cta { flex-direction: column; align-items: flex-start; }
   .quick-install { flex-direction: column; align-items: stretch; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
+
+  .version-table-wrap::after {
+    content: "← swipe →";
+    display: block;
+    text-align: right;
+    font-size: .72rem;
+    color: var(--text4);
+    padding: 6px 14px;
+  }
 }
 
 
